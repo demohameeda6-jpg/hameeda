@@ -1,0 +1,3 @@
+<a class="card" href="{% url 'calculators_detail' c.cat c.slug %}" data-s="{{ c.title|lower }} {{ c.summary|lower }} {{ c.kw }}">
+  <small>{{ c.category }}</small><b>{{ c.title }}</b><span>{{ c.summary }}</span>
+</a>

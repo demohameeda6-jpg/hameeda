@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: hameeda
+spec:
+  replicas: 3
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: web } }
+  template:
+    metadata:
+      labels: { app: web, tier: app }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/path: /metrics, prometheus.io/port: "8000" }
+    spec:
+      serviceAccountName: hameeda-app
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      topologySpreadConstraints:
+        - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: web } } }
+      initContainers:
+        - name: migrate
+          image: registry.example.com/hameeda/web:IMAGE_TAG
+          command: ["python", "manage.py", "migrate", "--noinput"]
+          envFrom: [{ configMapRef: { name: hameeda-config } }, { secretRef: { name: hameeda-secrets } }]
+          securityContext: &sc { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: &vm [{ name: tmp, mountPath: /tmp }, { name: logs, mountPath: /srv/logs }, { name: var, mountPath: /srv/var }]
+      containers:
+        - name: web
+          image: registry.example.com/hameeda/web:IMAGE_TAG
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: hameeda-config } }, { secretRef: { name: hameeda-secrets } }]
+          resources: { requests: { cpu: 500m, memory: 768Mi }, limits: { cpu: "2", memory: 1536Mi } }
+          readinessProbe: { httpGet: { path: /readyz, port: 8000 }, periodSeconds: 10, failureThreshold: 3 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 20, failureThreshold: 3 }
+          lifecycle: { preStop: { exec: { command: ["sleep", "10"] } } }
+          securityContext: *sc
+          volumeMounts: *vm
+      volumes: [{ name: tmp, emptyDir: {} }, { name: logs, emptyDir: {} }, { name: var, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: web, namespace: hameeda }
+spec:
+  selector: { app: web }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: web, namespace: hameeda }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: web }
+  minReplicas: 3
+  maxReplicas: 30
+  metrics: [{ type: Resource, resource: { name: cpu, target: { type: Utilization, averageUtilization: 65 } } }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: web, namespace: hameeda }
+spec: { minAvailable: 2, selector: { matchLabels: { app: web } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hameeda
+  namespace: hameeda
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    nginx.ingress.kubernetes.io/proxy-body-size: 12m
+    nginx.ingress.kubernetes.io/limit-rps: "50"
+    nginx.ingress.kubernetes.io/server-snippet: |
+      location = /metrics { deny all; }
+      location /media/inbound/ { deny all; }
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: [app.hameeda.ai], secretName: hameeda-tls }]
+  rules:
+    - host: app.hameeda.ai
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: web, port: { number: 80 } } } }] }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: hameeda-app, namespace: hameeda }

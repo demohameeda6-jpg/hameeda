@@ -1,0 +1,30 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ LAYOUT_DIR }}">
+<head>
+    <title>{% trans "Signup" %}</title>
+</head>
+<body>
+
+<h2>{% trans "Create Account" %}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>{% trans "Username" %}</label>
+    <input type="text" name="username" required>
+
+    <label>{% trans "Email" %}</label>
+    <input type="email" name="email" required>
+
+    <label>{% trans "Password" %}</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">{% trans "Signup" %}</button>
+</form>
+
+<p>{% trans "Already have an account?" %} <a href="{% url 'login' %}">{% trans "Login" %}</a></p>
+
+{% include "partials/locale_widgets.html" %}
+</body>
+</html>

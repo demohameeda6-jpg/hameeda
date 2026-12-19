@@ -1,0 +1,17 @@
+# syntax=docker/dockerfile:1.7
+FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
+ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 HF_HOME=/models PIP_NO_CACHE_DIR=1
+RUN apt-get update && apt-get install -y --no-install-recommends python3.11 python3.11-venv python3-pip tini curl \
+    && rm -rf /var/lib/apt/lists/* && python3.11 -m venv /venv \
+    && groupadd -g 10002 infer && useradd -u 10002 -g infer -m -s /usr/sbin/nologin infer
+ENV PATH=/venv/bin:$PATH
+COPY inference/requirements.txt /tmp/requirements.txt
+RUN pip install --extra-index-url https://download.pytorch.org/whl/cu124 -r /tmp/requirements.txt
+WORKDIR /srv
+COPY --chown=infer:infer inference/app ./app
+RUN mkdir -p /models && chown infer:infer /models
+USER infer
+EXPOSE 9000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=180s CMD curl -fsS http://127.0.0.1:9000/healthz || exit 1
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "9000", "--workers", "1", "--no-server-header"]

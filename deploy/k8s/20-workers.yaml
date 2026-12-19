@@ -1,0 +1,134 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worker-webhooks, namespace: hameeda }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: worker-webhooks } }
+  template:
+    metadata: { labels: { app: worker-webhooks, tier: app } }
+    spec: &worker
+      serviceAccountName: hameeda-app
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 120
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: worker
+          image: registry.example.com/hameeda/web:IMAGE_TAG
+          command: ["celery", "-A", "backend", "worker", "-Q", "webhooks,default", "-c", "8", "--without-gossip", "--without-mingle"]
+          envFrom: [{ configMapRef: { name: hameeda-config } }, { secretRef: { name: hameeda-secrets } }]
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { cpu: "1", memory: 1Gi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: logs, mountPath: /srv/logs }, { name: var, mountPath: /srv/var }]
+      volumes: [{ name: tmp, emptyDir: {} }, { name: logs, emptyDir: {} }, { name: var, emptyDir: {} }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worker-ai, namespace: hameeda }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: worker-ai } }
+  template:
+    metadata: { labels: { app: worker-ai, tier: app } }
+    spec:
+      serviceAccountName: hameeda-app
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 260
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: worker
+          image: registry.example.com/hameeda/web:IMAGE_TAG
+          command: ["celery", "-A", "backend", "worker", "-Q", "ai", "-P", "threads", "-c", "24", "--without-gossip", "--without-mingle"]
+          envFrom: [{ configMapRef: { name: hameeda-config } }, { secretRef: { name: hameeda-secrets } }]
+          resources: { requests: { cpu: 500m, memory: 1Gi }, limits: { cpu: "2", memory: 2Gi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: logs, mountPath: /srv/logs }, { name: var, mountPath: /srv/var }]
+      volumes: [{ name: tmp, emptyDir: {} }, { name: logs, emptyDir: {} }, { name: var, emptyDir: {} }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worker-outbound, namespace: hameeda }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: worker-outbound } }
+  template:
+    metadata: { labels: { app: worker-outbound, tier: app } }
+    spec:
+      serviceAccountName: hameeda-app
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: worker
+          image: registry.example.com/hameeda/web:IMAGE_TAG
+          command: ["celery", "-A", "backend", "worker", "-Q", "outbound", "-P", "threads", "-c", "24", "--without-gossip", "--without-mingle"]
+          envFrom: [{ configMapRef: { name: hameeda-config } }, { secretRef: { name: hameeda-secrets } }]
+          resources: { requests: { cpu: 200m, memory: 512Mi }, limits: { cpu: "1", memory: 1Gi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: logs, mountPath: /srv/logs }, { name: var, mountPath: /srv/var }]
+      volumes: [{ name: tmp, emptyDir: {} }, { name: logs, emptyDir: {} }, { name: var, emptyDir: {} }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worker-batch, namespace: hameeda }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: worker-batch } }
+  template:
+    metadata: { labels: { app: worker-batch, tier: app } }
+    spec:
+      serviceAccountName: hameeda-app
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: worker
+          image: registry.example.com/hameeda/web:IMAGE_TAG
+          command: ["celery", "-A", "backend", "worker", "-Q", "ai_batch,scheduled,maintenance,celery", "-c", "4", "--without-gossip"]
+          envFrom: [{ configMapRef: { name: hameeda-config } }, { secretRef: { name: hameeda-secrets } }]
+          resources: { requests: { cpu: 250m, memory: 1Gi }, limits: { cpu: "2", memory: 3Gi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: logs, mountPath: /srv/logs }, { name: var, mountPath: /srv/var }]
+      volumes: [{ name: tmp, emptyDir: {} }, { name: logs, emptyDir: {} }, { name: var, emptyDir: {} }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: beat, namespace: hameeda }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: beat } }
+  template:
+    metadata: { labels: { app: beat, tier: app } }
+    spec:
+      serviceAccountName: hameeda-app
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: beat
+          image: registry.example.com/hameeda/web:IMAGE_TAG
+          command: ["celery", "-A", "backend", "beat", "-s", "/srv/var/celerybeat-schedule", "--pidfile="]
+          envFrom: [{ configMapRef: { name: hameeda-config } }, { secretRef: { name: hameeda-secrets } }]
+          resources: { requests: { cpu: 50m, memory: 256Mi }, limits: { cpu: 500m, memory: 512Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: var, mountPath: /srv/var }, { name: logs, mountPath: /srv/logs }]
+      volumes: [{ name: tmp, emptyDir: {} }, { name: var, emptyDir: {} }, { name: logs, emptyDir: {} }]
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: worker-ai, namespace: hameeda }
+spec:
+  scaleTargetRef: { name: worker-ai }
+  minReplicaCount: 3
+  maxReplicaCount: 40
+  triggers:
+    - type: redis
+      metadata: { addressFromEnv: REDIS_HOST_PORT, passwordFromEnv: REDIS_PASSWORD, listName: ai, listLength: "20" }
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: worker-outbound, namespace: hameeda }
+spec:
+  scaleTargetRef: { name: worker-outbound }
+  minReplicaCount: 2
+  maxReplicaCount: 20
+  triggers:
+    - type: redis
+      metadata: { addressFromEnv: REDIS_HOST_PORT, passwordFromEnv: REDIS_PASSWORD, listName: outbound, listLength: "50" }

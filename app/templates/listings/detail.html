@@ -1,0 +1,114 @@
+{% extends "listings/base.html" %}
+{% block title %}{{ listing }} — form{% endblock %}
+{% block head %}
+<style>
+.detail-wrap { max-width: 680px; margin: 0 auto; }
+.detail-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+.dc-header { padding: 1.6rem 2rem; border-bottom: 1px solid var(--border); }
+.dc-header .top { display: flex; justify-content: space-between; align-items: flex-start; }
+.dc-header h2 { font-family: 'Libre Baskerville', serif; font-size: 1.4rem; margin-top: .6rem; }
+.dc-body { padding: 1.8rem 2rem; }
+.price-strip {
+  background: var(--accent-light);
+  border: 1px solid #f4c5a8;
+  border-radius: 9px;
+  padding: 1.1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.price-strip .big { font-family: 'Libre Baskerville', serif; font-size: 1.8rem; color: var(--accent); font-weight: 700; }
+.price-strip .sub { font-size: .8rem; color: #7a3010; margin-top: .15rem; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1.5rem; }
+.di .lbl { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: .2rem; }
+.di .val { font-size: .97rem; font-weight: 500; }
+.sep { border: none; border-top: 1px dashed var(--border); margin: 1.4rem 0; }
+.dc-footer { display: flex; gap: .6rem; padding: 1.2rem 2rem; border-top: 1px solid var(--border); background: var(--bg); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="detail-wrap">
+  <div class="ph">
+    <h1>Property Detail</h1>
+    <div class="ph-actions">
+      <a href="/{{ listing.pk }}/edit/" class="btn btn-ghost">Edit</a>
+      <a href="/" class="btn btn-ghost">← All</a>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <div class="dc-header">
+      <div class="top">
+        <div>
+          <span class="badge badge-{{ listing.property_type }}">{{ listing.get_property_type_display }}</span>
+          {% if listing.bhk_type %}<span class="badge badge-bhk">{{ listing.bhk_type }}</span>{% endif %}
+        </div>
+        <small style="color:var(--muted);font-size:.78rem;">{{ listing.listing_date|default:"Date not set" }}</small>
+      </div>
+      <h2>{{ listing.address|default:listing.location|default:"No address provided" }}</h2>
+    </div>
+
+    <div class="dc-body">
+      {% if listing.expected_rate %}
+      <div class="price-strip">
+        <div>
+          <div class="big">₹{{ listing.expected_rate|floatformat:0 }}</div>
+          <div class="sub">Expected Rate</div>
+        </div>
+        {% if listing.rate_per_sqft %}
+        <div style="text-align:right;">
+          <div style="font-size:1.1rem;font-weight:700;color:var(--ink);">₹{{ listing.rate_per_sqft|floatformat:0 }}</div>
+          <div style="font-size:.75rem;color:var(--muted);">per sq.ft</div>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <div class="detail-grid">
+        {% if listing.location %}
+        <div class="di" style="grid-column:1/-1;">
+          <div class="lbl">Location</div>
+          <div class="val">
+            {% if listing.location|slice:":4" == "http" %}
+              <a href="{{ listing.location }}" target="_blank" style="color:var(--flat-c);">📍 Open in Google Maps</a>
+            {% else %}
+              {{ listing.location }}
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+
+        {% if listing.reference %}
+        <div class="di"><div class="lbl">Reference</div><div class="val">{{ listing.reference }}</div></div>
+        {% endif %}
+
+        
+        {% if listing.property_type == 'flat' %}
+          {% if listing.super_area  %}<div class="di"><div class="lbl">Super Area</div><div class="val">{{ listing.super_area }} sqft</div></div>{% endif %}
+          {% if listing.carpet_area %}<div class="di"><div class="lbl">Carpet Area</div><div class="val">{{ listing.carpet_area }} sqft</div></div>{% endif %}
+          {% if listing.area_built_up %}<div class="di"><div class="lbl">Area Built Up</div><div class="val">{{ listing.area_built_up }} sqft</div></div>{% endif %}
+          {% if listing.builder     %}<div class="di"><div class="lbl">Builder</div><div class="val">{{ listing.builder }}</div></div>{% endif %}
+
+        {% elif listing.property_type == 'kothi' %}
+          {% if listing.size %}<div class="di"><div class="lbl">Size</div><div class="val">{{ listing.size }} sqyd</div></div>{% endif %}
+          {% if listing.dimension_l and listing.dimension_w %}
+            <div class="di"><div class="lbl">Dimension</div><div class="val">{{ listing.dimension_l }} × {{ listing.dimension_w }} ft</div></div>
+          {% endif %}
+          {% if listing.area_built_up %}<div class="di"><div class="lbl">Area Built Up</div><div class="val">{{ listing.area_built_up }} sqft</div></div>{% endif %}
+
+        {% elif listing.property_type == 'plot' %}
+          {% if listing.size %}<div class="di"><div class="lbl">Plot Size</div><div class="val">{{ listing.size }} sqyd</div></div>{% endif %}
+          {% if listing.dimension_l and listing.dimension_w %}
+            <div class="di"><div class="lbl">Dimension</div><div class="val">{{ listing.dimension_l }} × {{ listing.dimension_w }} ft</div></div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="dc-footer">
+      <a href="/propertyform/{{ listing.pk }}/edit/" class="btn btn-primary">Edit</a>
+      <a href="/propertyform/{{ listing.pk }}/delete/" class="btn btn-danger">Delete</a>
+      <a href="/propertyform/" class="btn btn-ghost">All Listings</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

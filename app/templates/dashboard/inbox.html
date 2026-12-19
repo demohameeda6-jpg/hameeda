@@ -1,0 +1,25 @@
+{% load i18n %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ LAYOUT_DIR }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Document" %}</title>
+</head>
+<body>
+    <h2>{% trans "Inbox" %}</h2>
+
+<ul>
+  {% for conv in conversations %}
+    <li>
+      <a href="{% url 'conversation_view' conv.id %}">
+        {{ conv.sender }} ({{ conv.channel.email }})
+      </a>
+    </li>
+  {% empty %}
+    <li>{% trans "No conversations" %}</li>
+  {% endfor %}
+</ul>
+
+{% include "partials/locale_widgets.html" %}
+</body>
+</html>

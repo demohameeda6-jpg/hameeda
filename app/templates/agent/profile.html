@@ -1,0 +1,379 @@
+{% load i18n static %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ LAYOUT_DIR }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ name }}{% if where %} – {% blocktrans %}Properties in {{ where }}{% endblocktrans %}{% endif %} | Hameeda</title>
+<meta name="description" content="{{ summary|default:name }}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ name }}{% if where %} · {{ where }}{% endif %}">
+<meta property="og:description" content="{{ summary|default:name }}">
+{% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+{% if not profile.is_public %}<meta name="robots" content="noindex">{% endif %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#4f46e5; --primary-d:#4338ca; --glow:rgba(79,70,229,.12); --tint:#eef2ff;
+  --surface:#fff; --bg:#f6f7fb; --text:#0f172a; --muted:#64748b; --label:#475569; --border:#e2e8f0;
+  --wa:#15803d; --wa-d:#166534; --red:#b91c1c; --star:#f59e0b;
+  --card-r:14px; --btn-r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+[hidden]{display:none!important}
+
+
+.banner{background:linear-gradient(120deg,#4338ca 0%,#6d28d9 45%,#2563eb 100%);color:#fff;border-radius:0 0 28px 28px;max-width:1132px;margin:0 auto;padding:26px 28px 24px;position:relative}
+.top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.photo{width:84px;height:84px;border-radius:22px;border:3px solid rgba(255,255,255,.55);overflow:hidden;flex-shrink:0;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.who{flex:1;min-width:230px}
+.who h1{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.who .place{font-size:14px;font-weight:600;opacity:.92;margin-top:6px}
+.rate{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:600}
+.stars{color:var(--star);letter-spacing:2px;white-space:nowrap}
+.stars .off{color:#cbd5e1}
+.banner .stars .off{color:rgba(255,255,255,.4)}
+.stats{display:flex;gap:30px;text-align:center}
+.stats b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.stats span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
+.pill-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:99px;border:0;font-weight:700;font-size:15px;cursor:pointer;transition:transform .12s,filter .12s}
+.pill-btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.pill-btn.wa{background:#22c55e;color:#fff}
+.pill-btn.call{background:#e0e7ff;color:#3730a3}
+.pill-btn.sell{background:#fff;color:#0f766e}
+.pill-btn.share{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.brand{position:absolute;top:12px;right:16px;background:rgba(255,255,255,.95);border-radius:99px;padding:5px 12px;display:none}
+.owner-bar{max-width:1088px;margin:12px auto 0;padding:10px 16px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.owner-bar a{color:var(--primary);text-decoration:underline}
+
+
+.wrap{max-width:1088px;margin:0 auto;padding:18px 16px 40px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--card-r);padding:22px}
+.card h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.about{font-size:15.5px;line-height:1.75;color:#1e293b;overflow-wrap:anywhere}
+.lead{color:var(--label);line-height:1.7;margin-bottom:16px}
+.lead b{color:var(--text)}
+
+
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;gap:7px;align-items:center;border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+.chip small{color:var(--muted);font-weight:600;font-size:12.5px}
+.chip:hover{border-color:var(--primary)}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}.chip.on small{color:#c7d2fe}
+.view{display:flex;border:1px solid var(--border);border-radius:99px;overflow:hidden;flex-shrink:0}
+.view button{border:0;background:var(--surface);width:38px;height:34px;cursor:pointer;color:var(--label)}
+.view button.on{background:var(--primary);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.pc:hover{border-color:var(--primary);box-shadow:0 6px 18px var(--glow)}
+.pc .im{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#eef2ff,#c7d2fe);flex-shrink:0}
+.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .im .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:34px;opacity:.55}
+.badge{position:absolute;top:8px;left:8px;background:rgba(15,23,42,.78);color:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px}
+.pc .tx{padding:11px 13px 13px}
+.pc h3{font-size:14.5px;line-height:1.3;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .meta{color:var(--label);font-size:13px;margin-top:3px;display:flex;gap:5px;align-items:center}
+.pc .meta i{font-size:11px}
+.pc .pr{color:var(--primary);font-weight:800;font-size:15.5px;margin-top:6px}
+.grid.list{grid-template-columns:1fr}
+.grid.list .pc{flex-direction:row}
+.grid.list .pc .im{width:200px;aspect-ratio:auto;min-height:130px}
+.grid.list .pc .tx{flex:1;display:flex;flex-direction:column;justify-content:center}
+.more{display:block;margin:16px auto 0;border:1.5px solid var(--border);background:var(--surface);border-radius:99px;padding:10px 26px;font-weight:700;cursor:pointer}
+.more:hover{border-color:var(--primary);color:var(--primary)}
+.empty{color:var(--muted);text-align:center;padding:26px 0}
+
+
+.score{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.score .n{font-size:40px;font-weight:800;line-height:1}
+.score small{display:block;color:var(--muted);font-weight:600}
+.rv{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fbfcff}
+.rv p{color:#1e293b;line-height:1.6;overflow-wrap:anywhere}
+.rv .by{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+.rv .by b{font-size:14px}
+
+
+details{border-top:1px solid var(--border)}
+details:first-of-type{border-top:0}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;font-weight:700;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);font-size:20px;font-weight:500}
+details[open] summary::after{content:"–"}
+details p{color:var(--label);padding:0 0 15px;line-height:1.65}
+
+
+.fl{margin-bottom:14px}
+.fl label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.fl input,.fl textarea,.fl select{width:100%;border:1.5px solid var(--border);border-radius:var(--btn-r);background:var(--surface);padding:0 14px;height:48px;font-size:15.5px}
+.fl textarea{height:96px;padding:12px 14px;resize:vertical}
+.fl input:focus,.fl textarea:focus,.fl select:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px var(--glow)}
+.fl.bad input,.fl.bad textarea{border-color:var(--red)}
+.err{color:var(--red);font-size:13px;margin-top:6px;font-weight:600}
+.b{display:flex;align-items:center;justify-content:center;gap:9px;height:48px;border-radius:var(--btn-r);border:0;font-weight:700;font-size:15.5px;cursor:pointer;width:100%}
+.b.main{background:var(--primary);color:#fff}.b.main:hover{background:var(--primary-d)}
+.b.wa{background:var(--wa);color:#fff}.b.wa:hover{background:var(--wa-d)}
+.b.call{background:var(--tint);color:var(--primary)}.b.call:hover{background:#e0e7ff}
+.b:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.thanks{text-align:center;padding:12px 0}
+.thanks i{font-size:40px;color:var(--wa);margin-bottom:8px}
+.thanks b{display:block;font-size:18px}.thanks p{color:var(--muted);margin-top:4px}
+
+
+.kv{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--border);font-size:14.5px}
+.kv span{color:var(--muted);font-weight:600}.kv b{text-align:right;font-weight:700}
+.side .btns{display:grid;gap:10px;margin-bottom:14px}
+
+
+.foot{text-align:center;padding:30px 0 0;color:var(--muted);font-size:14px}
+.foot nav{display:flex;justify-content:center;gap:20px;margin:0 0 20px}
+.foot nav a:hover{color:var(--primary)}
+.foot .made{display:flex;align-items:center;justify-content:center;gap:10px}
+.foot .made img{height:34px;width:auto}
+
+@media(max-width:960px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;order:-1}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta{justify-content:flex-start}
+}
+@media(max-width:640px){
+  .banner{border-radius:0 0 22px 22px;padding:20px 16px}
+  .who h1{font-size:25px}
+  .stats{gap:22px;width:100%}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .grid.list .pc{flex-direction:column}.grid.list .pc .im{width:100%;aspect-ratio:4/3}
+  .wrap{padding:14px 12px 32px}.card{padding:18px}
+  .pill-btn{flex:1;justify-content:center;padding:0 12px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="top">
+    <div class="photo" aria-hidden="true">{% if profile.photo_src %}<img src="{{ profile.photo_src }}" alt="">{% else %}{{ initial }}{% endif %}</div>
+    <div class="who">
+      <h1>{{ name }}</h1>
+      {% if place_line %}<div class="place">{{ place_line }}</div>{% endif %}
+      {% if avg %}
+      <div class="rate"><span class="stars" aria-hidden="true">{% for i in "12345" %}{% if forloop.counter <= avg_stars %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}</span>
+        <span>{{ avg }} · {% blocktrans count n=review_count %}{{ n }} client review{% plural %}{{ n }} client reviews{% endblocktrans %}</span></div>
+      {% endif %}
+    </div>
+    <div class="stats">
+      <div><b>{{ n_cards }}</b><span>{% trans "Listings" %}</span></div>
+      {% if profile.experience_years %}<div><b>{{ profile.experience_years }}</b><span>{% trans "Yrs exp" %}</span></div>{% endif %}
+      <div><b>{{ review_count }}</b><span>{% trans "Reviews" %}</span></div>
+    </div>
+  </div>
+  <div class="cta">
+    {% if wa_link %}<a class="pill-btn wa" href="{{ wa_link }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
+    <a class="pill-btn call" href="{{ tel_link }}"><i class="fa-solid fa-phone"></i>{% trans "Call" %}</a>
+    <a class="pill-btn sell" href="{{ wa_sell }}" target="_blank" rel="noopener"><i class="fa-solid fa-tag"></i>{% trans "Sell your property" %}</a>{% endif %}
+    <button type="button" class="pill-btn share" id="share"><i class="fa-solid fa-share-nodes"></i>{% trans "Share" %}</button>
+  </div>
+</header>
+
+{% if owner_view %}
+<div class="owner-bar"><span><i class="fa-solid fa-eye"></i> {% if profile.is_public %}{% trans "This is how visitors see your page." %}{% else %}{% trans "Your page is hidden. Only you can see it." %}{% endif %}</span>
+  <a href="{% url 'agent_profile_edit' %}">{% trans "Edit profile" %}</a></div>
+{% endif %}
+
+<div class="wrap">
+  <div class="cols">
+    <main class="main">
+
+      {% if profile.bio %}
+      <section class="card">
+        <h2>{% trans "About" %}</h2>
+        <p class="about">{{ profile.bio|linebreaksbr }}</p>
+      </section>
+      {% endif %}
+
+      <section class="card" id="properties">
+        <h2>{% if where %}{% blocktrans %}Properties for sale and rent in {{ where }}{% endblocktrans %}{% else %}{% trans "Properties for sale and rent" %}{% endif %} · {{ n_cards }}</h2>
+        {% if cards %}
+          {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+          <div class="bar">
+            <div class="chips" id="chips" role="tablist">
+              <button type="button" class="chip on" data-f="all">{% trans "All" %} <small>{{ n_cards }}</small></button>
+              {% if n_sale %}<button type="button" class="chip" data-f="deal:sale">{% trans "For sale" %} <small>{{ n_sale }}</small></button>{% endif %}
+              {% if n_rent %}<button type="button" class="chip" data-f="deal:rent">{% trans "For rent" %} <small>{{ n_rent }}</small></button>{% endif %}
+              {% for t in type_filters %}<button type="button" class="chip" data-f="type:{{ t.key }}">{{ t.label }} <small>{{ t.count }}</small></button>{% endfor %}
+            </div>
+            <div class="view" role="group" aria-label="{% trans 'Layout' %}">
+              <button type="button" class="on" id="v-grid" aria-label="{% trans 'Grid' %}"><i class="fa-solid fa-table-cells-large"></i></button>
+              <button type="button" id="v-list" aria-label="{% trans 'List' %}"><i class="fa-solid fa-list"></i></button>
+            </div>
+          </div>
+          <div class="grid" id="grid">
+            {% for c in cards %}
+            <a class="pc" href="{% url 'property_detail' c.uuid %}" data-deal="{{ c.deal }}" data-type="{{ c.ptype_label }}">
+              <div class="im">
+                {% if c.image %}<img src="{{ c.image }}" alt="" loading="lazy">{% else %}<div class="ph"><i class="fa-solid fa-building"></i></div>{% endif %}
+                <span class="badge">{{ c.deal_label }}</span>
+              </div>
+              <div class="tx">
+                <h3>{{ c.title }}</h3>
+                <div class="meta"><i class="fa-solid fa-location-dot"></i>{{ c.place }}</div>
+                <div class="meta">{{ c.spec }}</div>
+                <div class="pr">{{ c.price }}</div>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+          <div class="empty" id="none" hidden>{% trans "No properties in this category." %}</div>
+          <button type="button" class="more" id="more" hidden>{% trans "Show more properties" %}</button>
+        {% else %}
+          <p class="empty">{% trans "No properties listed right now." %}</p>
+        {% endif %}
+      </section>
+
+      <section class="card" id="reviews">
+        <h2>{% trans "What clients say" %}</h2>
+        {% if reviews %}
+        <div class="score"><span class="n">{{ avg }}</span>
+          <div><span class="stars" aria-hidden="true">{% for i in "12345" %}{% if forloop.counter <= avg_stars %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}</span>
+          <small>{% blocktrans count n=review_count %}{{ n }} client review{% plural %}{{ n }} client reviews{% endblocktrans %}</small></div></div>
+        {% for r in reviews %}
+        <div class="rv">
+          <p>“{{ r.text }}”</p>
+          <div class="by"><b>{{ r.name }}</b><span class="stars" aria-label="{{ r.rating }} / 5">{% for i in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}</span></div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="empty" style="padding:6px 0 0">{% blocktrans %}No reviews yet. Be the first to review {{ name }}.{% endblocktrans %}</p>
+        {% endif %}
+      </section>
+
+      <section class="card">
+        <h2>{% blocktrans %}Questions about {{ name }}{% endblocktrans %}</h2>
+        {% for q, a in faq %}
+        <details><summary>{{ q }}</summary><p>{{ a }}</p></details>
+        {% endfor %}
+      </section>
+
+      <section class="card" id="review-form">
+        <h2>{% blocktrans %}Worked with {{ name }}? Leave a review{% endblocktrans %}</h2>
+        <form id="rf" action="{% url 'agent_review' profile.slug %}" method="post" novalidate>
+          {% csrf_token %}
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fl" id="r-name"><label for="rv-name">{% trans "Your name" %}</label><input id="rv-name" name="name" type="text" maxlength="120" autocomplete="name" required><div class="err" hidden></div></div>
+          <div class="fl"><label for="rv-rating">{% trans "Rating" %}</label>
+            <select id="rv-rating" name="rating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div>
+          <div class="fl" id="r-text"><label for="rv-text">{% trans "Your experience" %}</label><textarea id="rv-text" name="text" maxlength="600" placeholder="{% trans 'A line or two about working together…' %}" required></textarea><div class="err" hidden></div></div>
+          <button type="submit" class="b main" id="rv-submit">{% trans "Submit review" %}</button>
+          <div class="err" id="rv-error" role="alert" hidden></div>
+        </form>
+        <div class="thanks" id="rv-thanks" role="status" hidden>
+          <i class="fa-solid fa-circle-check"></i>
+          <b>{% trans "Thank you!" %}</b>
+          <p>{% blocktrans %}Your review will appear once {{ name }} approves it.{% endblocktrans %}</p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side">
+      <section class="card">
+        <h2>{% trans "Get in touch" %}</h2>
+        {% if wa_link %}
+        <div class="btns">
+          <a class="b wa" href="{{ wa_link }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
+          <a class="b call" href="{{ tel_link }}"><i class="fa-solid fa-phone"></i>{% trans "Call now" %}</a>
+        </div>
+        {% else %}
+        <p class="lead" style="margin-bottom:8px">{% trans "Open any property and use “Request a call back”." %}</p>
+        {% endif %}
+        {% if areas %}<div class="kv"><span>{% trans "Areas" %}</span><b>{{ areas|join:" · " }}</b></div>{% endif %}
+        {% if profile.experience_years %}<div class="kv"><span>{% trans "Experience" %}</span><b>{% blocktrans count n=profile.experience_years %}{{ n }} year{% plural %}{{ n }} years{% endblocktrans %}</b></div>{% endif %}
+        {% if languages %}<div class="kv"><span>{% trans "Speaks" %}</span><b>{{ languages|join:", " }}</b></div>{% endif %}
+        <div class="kv"><span>{% trans "Live listings" %}</span><b>{{ n_cards }}</b></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <nav>
+      <a href="{% url 'privacy_policy' %}">{% trans "Privacy" %}</a>
+      <a href="{% url 'terms_of_service' %}">{% trans "Terms" %}</a>
+      <a href="{% url 'cookie_policy' %}">{% trans "Cookies" %}</a>
+    </nav>
+    <div class="made">{% trans "Made with" %} <a href="{% url 'index' %}"><img src="{% static 'logo.png' %}" alt="Hameeda"></a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const LIMIT={{ max_cards }};
+
+  const cards=$$('#grid .pc'), more=$('#more'), none=$('#none'), grid=$('#grid');
+  let filter='all', expanded=false;
+  function match(c){
+    if(filter==='all') return true;
+    const [k,v]=filter.split(/:(.+)/);
+    return k==='deal' ? c.dataset.deal===v : c.dataset.type===v;
+  }
+  function render(){
+    const hits=cards.filter(match);
+    cards.forEach(c=>c.hidden=true);
+    hits.forEach((c,i)=>{c.hidden = !expanded && i>=LIMIT;});
+    if(none) none.hidden = hits.length>0;
+    if(more){ more.hidden = expanded || hits.length<=LIMIT; }
+  }
+  $$('#chips .chip').forEach(b=>b.addEventListener('click',()=>{
+    $$('#chips .chip').forEach(x=>x.classList.toggle('on',x===b));
+    filter=b.dataset.f; expanded=false; render();
+  }));
+  if(more) more.addEventListener('click',()=>{expanded=true;render();});
+  const vg=$('#v-grid'), vl=$('#v-list');
+  function setView(list){ if(!grid) return; grid.classList.toggle('list',list); vg.classList.toggle('on',!list); vl.classList.toggle('on',list); }
+  if(vg){ vg.addEventListener('click',()=>setView(false)); vl.addEventListener('click',()=>setView(true)); }
+  if(cards.length) render();
+
+  const sh=$('#share');
+  sh.addEventListener('click',async()=>{
+    const data={title:document.title,url:location.href.split('#')[0]};
+    try{ if(navigator.share){ await navigator.share(data); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+    try{ await navigator.clipboard.writeText(data.url); const t=sh.innerHTML; sh.innerHTML='<i class="fa-solid fa-check"></i>{% trans "Link copied" %}'; setTimeout(()=>sh.innerHTML=t,1800); }catch(e){ window.prompt('{% trans "Copy this link" %}',data.url); }
+  });
+
+  const form=$('#rf'); if(!form) return;
+  const submit=$('#rv-submit'), topErr=$('#rv-error');
+  function clear(){ $$('#rf .fl').forEach(f=>{f.classList.remove('bad'); const e=f.querySelector('.err'); if(e){e.hidden=true;e.textContent='';}}); topErr.hidden=true; }
+  function bad(field,msg){
+    const box=$('#r-'+field);
+    if(box){ box.classList.add('bad'); const e=box.querySelector('.err'); e.textContent=msg; e.hidden=false; box.querySelector('input,textarea').focus(); }
+    else{ topErr.textContent=msg; topErr.hidden=false; }
+  }
+  form.addEventListener('submit',async ev=>{
+    ev.preventDefault(); clear();
+    if(!form.name.value.trim()) return bad('name','{% trans "Please enter your name." %}');
+    if(form.text.value.trim().length<5) return bad('text','{% trans "Please write a line about your experience." %}');
+    submit.disabled=true;
+    try{
+      const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'X-Requested-With':'XMLHttpRequest'}});
+      const d=await r.json().catch(()=>({}));
+      if(d.ok){ form.hidden=true; $('#rv-thanks').hidden=false; }
+      else bad(d.field||'', d.error||'{% trans "Something went wrong. Please try again." %}');
+    }catch(e){ bad('','{% trans "Network problem. Please try again." %}'); }
+    submit.disabled=false;
+  });
+})();
+</script>
+</body>
+</html>

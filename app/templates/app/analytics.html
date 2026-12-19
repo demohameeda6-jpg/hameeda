@@ -1,0 +1,90 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Analytics" %} - Hameeda{% endblock %}{% block h1 %}{% trans "Analytics" %}{% endblock %}
+{% block css %}<style>
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ahead h2{font-size:20px}.ahead p{color:var(--muted);margin-top:2px}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface);gap:2px}
+.seg button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:7px 14px;border-radius:9px;cursor:pointer}
+.seg button:hover{color:var(--text)}.seg button.on{background:var(--primary);color:#fff;box-shadow:0 4px 12px var(--glow)}
+.kpi .d{font-size:12px;font-weight:700;display:inline-flex;gap:4px;align-items:center;padding:2px 8px;border-radius:99px;margin-top:2px}
+.d.up{background:#dcfce7;color:#15803d}.d.down{background:#fee2e2;color:#b91c1c}.d.flat{background:var(--bg);color:var(--muted)}
+body.dark .d.up{background:rgba(22,163,74,.2);color:#86efac}body.dark .d.down{background:rgba(239,68,68,.2);color:#fca5a5}
+.kpi .sub2{color:var(--muted);font-size:12px;margin-top:6px}
+.chartwrap{position:relative;padding-inline-start:34px}
+.yax{position:absolute;inset:0 auto 22px 0;width:30px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:10.5px;color:var(--muted)}
+.plot{position:relative;height:230px;display:flex;align-items:flex-end;gap:4px;border-bottom:1px solid var(--border)}
+.plot .gl{position:absolute;inset-inline:0;border-top:1px dashed var(--border);pointer-events:none}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;cursor:default;min-width:0}
+.col .stk{width:100%;max-width:38px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden;transition:opacity .15s,transform .15s;min-height:0}
+.col:hover .stk{transform:translateY(-2px)}.plot:hover .col:not(:hover) .stk{opacity:.55}
+.col.today .stk{box-shadow:0 0 0 2px var(--glow)}
+.col.zero:after{content:"";width:60%;max-width:20px;height:2px;border-radius:2px;background:var(--border);position:absolute;bottom:0}
+.xax{display:flex;gap:4px;margin-top:6px;height:16px}.xax span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:visible;min-width:0}.xax span.t{color:var(--primary);font-weight:700}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--text);color:var(--surface);padding:8px 11px;border-radius:10px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;white-space:nowrap}
+.tip b{display:block;margin-bottom:3px}.tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:6px}
+.legt{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}.legt b{color:var(--text)}.legt i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.dl{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center}.dl .rows{display:grid;gap:10px;min-width:150px}
+.dl .r{display:flex;justify-content:space-between;gap:14px;font-size:13px}.dl .r span{display:flex;align-items:center;gap:8px;color:var(--muted)}.dl .r i{width:10px;height:10px;border-radius:3px}.dl .r b{color:var(--text)}
+.spl{margin-bottom:16px}.spl:last-child{margin-bottom:0}.spl .row{justify-content:space-between}.spl .tr{height:9px;background:var(--border);border-radius:9px;margin-top:7px;overflow:hidden}.spl .tr div{height:100%;border-radius:9px;transition:width .4s}
+.noData{display:none;text-align:center;color:var(--muted);padding:70px 10px}.noData i{font-size:28px;color:var(--primary);margin-bottom:10px;display:block}
+@media(max-width:600px){.plot{gap:2px}.ahead .seg button{padding:7px 10px}}
+</style>{% endblock %}
+{% block body %}
+<div class="ahead"><div><h2>{% trans "Performance overview" %}</h2><p id="range">&nbsp;</p></div>
+<div class="seg" id="seg" role="tablist"><button data-d="7" role="tab">7 {% trans "days" %}</button><button data-d="14" role="tab">14 {% trans "days" %}</button><button data-d="30" role="tab" class="on">30 {% trans "days" %}</button><button data-d="90" role="tab">90 {% trans "days" %}</button></div></div>
+
+<div class="grid g4">
+<div class="card kpi"><div class="l"><span class="ic"><i class="fas fa-bolt"></i></span>{% trans "Messages" %}</div><div class="v" id="a-msg">–</div><span class="d flat" id="a-delta">–</span><div class="sub2" id="a-avg"></div></div>
+<div class="card kpi"><div class="l"><span class="ic"><i class="fas fa-comments"></i></span>{% trans "Conversations" %}</div><div class="v" id="a-conv">–</div><div class="sub2">{% trans "All time" %}</div></div>
+<div class="card kpi"><div class="l"><span class="ic"><i class="fas fa-reply"></i></span>{% trans "Reply rate" %}</div><div class="v" id="a-rate">–</div><div class="sub2" id="a-replied"></div></div>
+<div class="card kpi"><div class="l"><span class="ic"><i class="fas fa-fire"></i></span>{% trans "Hot Leads" %}</div><div class="v" id="a-hot">–</div><div class="sub2" id="a-peak"></div></div></div>
+
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>{% trans "Message volume" %}<span class="legt"><span><i style="background:var(--blue)"></i>Email <b id="t-em">0</b></span><span><i style="background:var(--pink)"></i>Instagram <b id="t-ig">0</b></span><span><i style="background:var(--green)"></i>WhatsApp <b id="t-wa">0</b></span></span></h3>
+ <div class="noData" id="noData"><i class="fas fa-chart-simple"></i>{% trans "No messages in this period yet" %}</div>
+ <div class="chartwrap" id="cw"><div class="yax" id="yax"></div><div class="plot" id="plot"></div><div class="xax" id="xax"></div><div class="tip" id="tip"></div></div></div>
+<div class="card"><h3>{% trans "Lead quality" %}</h3><div class="dl"><div id="donut"></div><div class="rows" id="lrows"></div></div></div></div>
+<div class="card" style="margin-top:16px"><h3>{% trans "Channel split" %}</h3><div id="split"></div></div>
+{% endblock %}
+{% block js %}<script>
+(function(){
+ const T={today:"{% trans 'Today' as m %}{{ m|escapejs }}",vs:"{% trans 'vs previous period' as m %}{{ m|escapejs }}",newl:"{% trans 'New' as m %}{{ m|escapejs }}",avg:"{% trans 'per day on average' as m %}{{ m|escapejs }}",
+  rep:"{% trans 'replied' as m %}{{ m|escapejs }}",peak:"{% trans 'Busiest day' as m %}{{ m|escapejs }}",msgs:"{% trans 'messages' as m %}{{ m|escapejs }}",hot:"{% trans 'Hot Leads' as m %}{{ m|escapejs }}",warm:"{% trans 'Warm Leads' as m %}{{ m|escapejs }}",cold:"{% trans 'Cold Leads' as m %}{{ m|escapejs }}",
+  none:"{% trans 'No leads yet' as m %}{{ m|escapejs }}"};
+ const $=id=>document.getElementById(id);let days=30;
+ const fmtD=(iso,y)=>new Date(iso+'T00:00:00').toLocaleDateString(undefined,y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
+ const nice=m=>{if(m<=4)return 4;const p=Math.pow(10,Math.floor(Math.log10(m))),n=m/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
+ function chart(s){
+  const n=s.labels.length,tot=s.labels.map((_,i)=>s.email[i]+s.instagram[i]+s.whatsapp[i]),max=nice(Math.max(...tot,1)),plot=$('plot'),tip=$('tip');
+  $('noData').style.display=Math.max(...tot)?'none':'block';$('cw').style.display=Math.max(...tot)?'':'none';
+  $('yax').innerHTML=[max,max/2,0].map(v=>`<span>${Math.round(v*10)/10}</span>`).join('');
+  const step=n<=10?1:n<=16?2:n<=35?Math.ceil(n/10):Math.ceil(n/12);
+  plot.innerHTML='<span class="gl" style="bottom:50%"></span><span class="gl" style="bottom:100%"></span>'+s.labels.map((l,i)=>{
+   const h=tot[i]/max*100,e=tot[i]?s.email[i]*100/tot[i]:0,w=tot[i]?s.whatsapp[i]*100/tot[i]:0,g=Math.max(0,100-e-w);
+   return `<div class="col${i===n-1?' today':''}${tot[i]?'':' zero'}" data-i="${i}"><div class="stk" style="height:${h}%"><div style="height:${e}%;background:var(--blue)"></div><div style="height:${g}%;background:var(--pink)"></div><div style="height:${w}%;background:var(--green)"></div></div></div>`}).join('');
+  $('xax').innerHTML=s.labels.map((l,i)=>{const show=(n-1-i)%step===0;return `<span class="${i===n-1?'t':''}">${show?(i===n-1?T.today:l):''}</span>`}).join('');
+  plot.onmousemove=e=>{const c=e.target.closest('.col');if(!c){tip.style.display='none';return}const i=+c.dataset.i;
+   tip.innerHTML=`<b>${fmtD(s.dates[i],true)}${i===n-1?' · '+T.today:''}</b><div><i style="background:var(--blue)"></i>Email: ${s.email[i]}</div><div><i style="background:var(--pink)"></i>Instagram: ${s.instagram[i]}</div><div><i style="background:var(--green)"></i>WhatsApp: ${s.whatsapp[i]}</div>`;
+   tip.style.display='block';const r=plot.getBoundingClientRect(),cr=c.getBoundingClientRect(),w=tip.offsetWidth;
+   let x=cr.left-r.left+34+cr.width/2-w/2;x=Math.max(34,Math.min(x,r.width+34-w));tip.style.left=x+'px';tip.style.top='8px'};
+  plot.onmouseleave=()=>tip.style.display='none'};
+ function render(d){
+  const s=d.stats,p=d.period,pl=p.leads;
+  $('range').textContent=fmtD(p.from,true)+' – '+fmtD(p.to,true);
+  $('a-msg').textContent=p.messages.toLocaleString();$('a-conv').textContent=s.conversations.toLocaleString();$('a-rate').textContent=p.reply_rate+'%';$('a-hot').textContent=pl.hot;
+  const dl=$('a-delta');let cls='flat',txt='–';
+  if(p.prev_messages>0){const c=Math.round((p.messages-p.prev_messages)*100/p.prev_messages);cls=c>0?'up':c<0?'down':'flat';txt=(c>0?'▲ +':c<0?'▼ ':'')+c+'% '+T.vs}
+  else if(p.messages>0){cls='up';txt='▲ '+T.newl}
+  dl.className='d '+cls;dl.textContent=txt;
+  $('a-avg').textContent=p.avg_per_day+' '+T.avg;$('a-replied').textContent=p.replied+' / '+p.messages+' '+T.rep;
+  $('a-peak').textContent=p.peak?T.peak+': '+fmtD(p.peak_date)+' ('+p.peak+')':'';
+  $('t-em').textContent=p.email;$('t-ig').textContent=p.instagram;$('t-wa').textContent=p.whatsapp;
+  chart(d.series);
+  const lt=pl.hot+pl.warm+pl.cold;HG.donut($('donut'),[{v:pl.hot,c:'var(--red)'},{v:pl.warm,c:'var(--amber)'},{v:pl.cold,c:'var(--blue)'}]);
+  $('lrows').innerHTML=[[T.hot,pl.hot,'var(--red)'],[T.warm,pl.warm,'var(--amber)'],[T.cold,pl.cold,'var(--blue)']].map(x=>`<div class="r"><span><i style="background:${x[2]}"></i>${x[0]}</span><b>${x[1]}${lt?' · '+Math.round(x[1]*100/lt)+'%':''}</b></div>`).join('');
+  const t=Math.max(1,p.messages);
+  $('split').innerHTML=[['Email',p.email,'var(--blue)'],['Instagram',p.instagram,'var(--pink)'],['WhatsApp',p.whatsapp,'var(--green)']].map(x=>`<div class="spl"><div class="row"><b>${x[0]}</b><span>${x[1]} ${T.msgs} · ${Math.round(x[1]*100/t)}%</span></div><div class="tr"><div style="width:${x[1]*100/t}%;background:${x[2]}"></div></div></div>`).join('')}
+ document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{days=+b.dataset.d;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));HG.refresh()}));
+ HG.load(()=>"{% url 'api_live' %}?days="+days,render);
+})();
+</script>{% endblock %}

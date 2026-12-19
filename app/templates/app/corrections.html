@@ -1,0 +1,25 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Corrections" %} - Hameeda{% endblock %}{% block h1 %}<a href="{% url 'conversations' %}" style="color:var(--muted)"><i class="fas fa-arrow-left"></i></a> {% trans "Corrections" %}{% endblock %}
+{% block css %}<style>.cr{padding:14px 4px;border-bottom:1px solid var(--border)}.cr:last-child{border:0}.cr .q{white-space:pre-wrap;font-size:13px;padding:8px 10px;border-radius:10px;margin-top:6px}
+.cr .bad{background:#fef2f2;color:#7f1d1d}.cr .good{background:#f0fdf4;color:#14532d}.cr .rule{background:var(--glow)}body.dark .cr .bad{background:rgba(239,68,68,.12);color:#fecaca}body.dark .cr .good{background:rgba(22,163,74,.12);color:#bbf7d0}
+.cr .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px}.cr .meta .acts{margin-inline-start:auto;display:flex;gap:8px}.cr.off{opacity:.55}</style>{% endblock %}
+{% block body %}
+<p class="sub">{% trans "Replies you corrected in the inbox. Hameeda reads the active ones before every reply and will not repeat what you marked as wrong." %}</p>
+<div class="card">{% for c in rows %}
+<div class="cr{% if not c.active %} off{% endif %}" id="c{{ c.id }}">
+<div class="meta">{% if c.conversation %}<a href="{% url 'conversation_view' c.conversation_id %}"><b>{{ c.conversation.display_name }}</b></a>{% else %}<b>{% trans "Deleted chat" %}</b>{% endif %}
+<span>{{ c.created_at|date:"d M Y, H:i" }}</span>{% if c.sent_to_buyer %}<span class="chip green">{% trans "Sent to buyer" %}</span>{% endif %}{% if not c.active %}<span class="chip gray">{% trans "Off" %}</span>{% endif %}
+<span class="acts"><button type="button" class="btn o sm" data-act="{% if c.active %}off{% else %}on{% endif %}" data-id="{{ c.id }}">{% if c.active %}{% trans "Switch off" %}{% else %}{% trans "Switch on" %}{% endif %}</button>
+<button type="button" class="btn del sm" data-act="delete" data-id="{{ c.id }}"><i class="fas fa-trash-can"></i></button></span></div>
+<div class="q bad"><b>{% trans "Hameeda said" %}:</b> {{ c.original_text|truncatechars:400 }}</div>
+{% if c.corrected_text %}<div class="q good"><b>{% trans "Correct answer" %}:</b> {{ c.corrected_text }}</div>{% endif %}
+{% if c.rule %}<div class="q rule"><b>{% trans "Don't say this again" %}:</b> {{ c.rule }}</div>{% endif %}
+</div>{% empty %}<div class="empty"><i class="fas fa-pen-to-square" style="font-size:22px;margin-bottom:8px;display:block"></i>{% trans "No corrections yet. Open a chat and press Correct under any Hameeda reply." %}</div>{% endfor %}</div>
+{% endblock %}
+{% block js %}<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;
+ if(b.dataset.act==='delete'&&!confirm("{% trans 'Delete this correction?' as m %}{{ m|escapejs }}"))return;b.disabled=true;
+ try{const r=await fetch("{% url 'api_correction_action' 0 %}".replace('/0/','/'+b.dataset.id+'/'),{method:'POST',credentials:'same-origin',headers:{'X-CSRFToken':HG.csrf()},body:new URLSearchParams({action:b.dataset.act})});
+  if(r.ok){location.reload();return}}catch(x){}
+ b.disabled=false;alert("{% trans 'Something went wrong. Please try again.' as m %}{{ m|escapejs }}")});
+</script>{% endblock %}

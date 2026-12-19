@@ -1,0 +1,42 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% if leads_page %}{% trans "Leads" %}{% else %}{% trans "Conversations" %}{% endif %} - Hameeda{% endblock %}{% block h1 %}{% if leads_page %}{% trans "Leads" %}{% else %}{% trans "Conversations" %}{% endif %}{% endblock %}
+{% block body %}
+<div class="card">
+<div class="fchips" id="chips"></div>
+<div class="row" style="flex-wrap:wrap;margin-bottom:12px">
+<input class="f" id="q" placeholder="{% trans 'Search' %}…" style="flex:1;min-width:200px">
+<select class="f" id="lf"><option value="">{% trans "All leads" %}</option><option value="hot">{% trans "Hot Leads" %}</option><option value="warm">{% trans "Warm Leads" %}</option><option value="cold">{% trans "Cold Leads" %}</option></select>
+<button type="button" class="fchip" id="needsBtn" title="{% trans 'Chats Hameeda handed over to you' %}"><i class="fas fa-bell"></i> {% trans "Needs you" %} <b id="needsN">0</b></button>
+<a class="btn o sm" href="{% url 'corrections' %}"><i class="fas fa-pen-to-square"></i> {% trans "Corrections" %}</a></div>
+<div class="bar-sel" id="selbar" hidden><input type="checkbox" id="selAll" aria-label="select all"><span id="selInfo"></span>
+<button type="button" class="btn del sm" id="delSel" disabled><i class="fas fa-trash-can"></i> {% trans "Delete selected" %}</button></div>
+<div id="list"></div><div class="pager" id="pager"></div></div>
+
+<div class="mo" id="delModal"><div class="mb">
+<h3><i class="fas fa-triangle-exclamation" style="color:var(--red)"></i> <span id="delTitle"></span></h3>
+<div class="warnbox"><i class="fas fa-circle-exclamation" style="margin-top:2px"></i><div id="delText"></div></div>
+<div class="acts"><button type="button" class="btn o" id="delCancel">{% trans "Cancel" %}</button><button type="button" class="btn danger" id="delOk"><i class="fas fa-trash-can"></i> {% trans "Delete" %}</button></div></div></div>
+{% endblock %}
+{% block js %}<script>
+const U="{% url 'conversation_view' 0 %}",API="{% url 'api_conversations' %}",DEL="{% url 'api_delete_conversations' %}";
+const L={sel:"{% trans 'selected' as m %}{{ m|escapejs }}",t1:"{% trans 'Delete this conversation?' as m %}{{ m|escapejs }}",tN:"{% trans 'Delete selected conversations?' as m %}{{ m|escapejs }}",
+ x:"{% trans 'The conversation, all its messages and any scheduled follow-up will be permanently deleted. Meetings already booked stay in Booking Meets. This cannot be undone.' as m %}{{ m|escapejs }}",
+ fail:"{% trans 'Something went wrong. Please try again.' as m %}{{ m|escapejs }}"};
+lf.value=new URLSearchParams(location.search).get('lead')||'';
+let page=1,chan='',pending=[],needs=new URLSearchParams(location.search).get('needs')==='1';
+needsBtn.onclick=()=>{needs=!needs;page=1;HG.refresh()};
+const boxes=()=>[...list.querySelectorAll('.selbox')];
+function sync(){const n=boxes().filter(b=>b.checked).length,tot=boxes().length;selbar.hidden=!tot;selInfo.textContent=n?n+' '+L.sel:'';delSel.disabled=!n;selAll.checked=tot>0&&n===tot;selAll.indeterminate=n>0&&n<tot}
+HG.load(()=>API+'?'+new URLSearchParams({q:q.value,platform:chan,lead:lf.value,page,needs:needs?'1':''}),d=>{
+ page=d.page;needsN.textContent=d.needs_you||0;needsBtn.classList.toggle('on',needs);HG.chips(chips,d.counts,chan,k=>{chan=k;page=1;HG.refresh()});
+ list.innerHTML=HG.rows(d.rows,U,true);HG.pager(pager,d.page,d.pages,d.total,p=>{page=p;HG.refresh();window.scrollTo({top:0,behavior:'smooth'})});sync()});
+let tm;[q,lf].forEach(e=>e.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{page=1;HG.refresh()},250)}));
+selAll.onchange=()=>{boxes().forEach(b=>b.checked=selAll.checked);sync()};
+list.addEventListener('change',e=>{if(e.target.classList.contains('selbox'))sync()});
+delSel.onclick=()=>{pending=boxes().filter(b=>b.checked).map(b=>b.value);delTitle.textContent=pending.length===1?L.t1:L.tN;delText.textContent=L.x;HG.modal('delModal',true)};
+delCancel.onclick=()=>{HG.modal('delModal',false);pending=[]};
+delOk.onclick=async()=>{if(!pending.length)return;delOk.disabled=true;const body=new URLSearchParams();pending.forEach(i=>body.append('ids',i));
+ try{const r=await fetch(DEL,{method:'POST',credentials:'same-origin',headers:{'X-CSRFToken':HG.csrf()},body});HG.modal('delModal',false);pending=[];
+  if(r.ok)HG.refresh();else alert(L.fail)}catch(e){HG.modal('delModal',false);alert(L.fail)}
+ delOk.disabled=false};
+</script>{% endblock %}

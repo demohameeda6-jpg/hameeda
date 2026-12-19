@@ -1,0 +1,10 @@
+{% extends "calculators/base.html" %}
+{% block title %}{{ category.name }} calculators{% endblock %}
+{% block desc %}{{ category.blurb }} {{ items|length }} free {{ category.name|lower }} calculators.{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'calculators_index' %}">Calculators</a><span>/</span>{{ category.name }}</nav>
+<h1>{{ category.name }} calculators</h1>
+<p class="lede">{{ category.blurb }}</p>
+<div class="chips">{% for c in categories %}<a href="{% url 'calculators_category' c.slug %}"{% if c.slug == category.slug %} class="on"{% endif %}>{{ c.name }}</a>{% endfor %}</div>
+<div class="cards" style="margin-top:22px">{% for c in items %}{% include "calculators/_card.html" %}{% endfor %}</div>
+{% endblock %}

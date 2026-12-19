@@ -1,0 +1,24 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Add-ons - Hameeda" %}{% endblock %}{% block h1 %}{% trans "Add-ons & Integrations" %}{% endblock %}
+{% block css %}<style>
+.ic-card{display:flex;flex-direction:column;gap:14px}.ic-card .top2{display:flex;gap:12px;align-items:center}.ic-card .top2 .n{flex:1;min-width:0}.ic-card .top2 b{display:block;font-size:15px}.ic-card .top2 small{color:var(--muted)}
+.ic-card p{color:var(--muted);font-size:13px}.ic-card ul{list-style:none;display:grid;gap:6px;font-size:13px}.ic-card li i{color:var(--green);margin-inline-end:8px}
+.ic-card .acts{display:flex;gap:8px;margin-top:auto}.ic-card .acts .btn:first-child{flex:1}.ic-card.soon{opacity:.92}
+.info3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:26px}.info3 .card+.card{margin-top:0}.info3 h4{margin:12px 0 6px}.info3 p{color:var(--muted);font-size:13px}
+</style>{% endblock %}
+{% block body %}
+<p class="sub">{% trans "Connect your property listings, products, and data sources" %}</p>
+<div class="grid g3" id="grid">
+<div class="card ic-card"><div class="top2"><div class="ico green"><i class="fas fa-file-csv"></i></div><div class="n"><b>{% trans "CSV" %}</b><small>{% trans "Manual" %}</small></div><span class="chip green">{% trans "Available" %}</span></div>
+<p>{% trans "Upload your property and product listings via CSV files and automate responses to inquiries." %}</p><ul><li><i class="fas fa-check-circle"></i>{% trans "Property & product sync" %}</li><li><i class="fas fa-check-circle"></i>{% trans "Automated negotiations" %}</li><li><i class="fas fa-check-circle"></i>{% trans "Price alert notifications" %}</li><li><i class="fas fa-check-circle"></i>{% trans "Buyer qualification" %}</li></ul><div class="acts"><a class="btn" href="{% url 'upload_csv_file' %}"><i class="fas fa-plug"></i> {% trans "Connect" %}</a><a class="btn o" href="{% url 'property_template_csv' %}" title="CSV"><i class="fas fa-download"></i></a></div></div>
+<div class="card ic-card"><div class="top2"><div class="ico blue"><i class="fas fa-house-circle-check"></i></div><div class="n"><b>{% trans "Add Property" %}</b><small>{% trans "Manual" %}</small></div><span class="chip green">{% trans "Available" %}</span></div>
+<p>{% trans "Add one property at a time with a simple form and upload its photos from your device." %}</p><ul><li><i class="fas fa-check-circle"></i>{% trans "Upload several photos" %}</li><li><i class="fas fa-check-circle"></i>{% trans "Edit or remove photos any time" %}</li><li><i class="fas fa-check-circle"></i>{% trans "Photos show on the public property page" %}</li></ul><div class="acts"><a class="btn" href="{% url 'property_add' %}"><i class="fas fa-plus"></i> {% trans "Add property" %}</a><a class="btn o" href="{% url 'upload_csv_file' %}" title="{% trans 'All properties' %}"><i class="fas fa-list"></i></a></div></div>
+<div class="card ic-card soon"><div class="top2"><div class="ico purple"><i class="fas fa-puzzle-piece"></i></div><div class="n"><b>{% trans "More options" %}</b><small>{% trans "Integrations" %}</small></div><span class="chip gray">{% trans "Coming Soon" %}</span></div>
+<p>{% trans "More integrations are on the way. Stay tuned!" %}</p><div class="acts"><button class="btn" disabled><i class="fas fa-hourglass-half"></i> {% trans "Coming Soon" %}</button></div></div>
+</div>
+<div class="info3">
+<div class="card"><div class="ico blue"><i class="fas fa-shield-alt"></i></div><h4>{% trans "Secure Integration" %}</h4><p>{% trans "All connections are encrypted and your credentials are stored securely. We never access your data without permission." %}</p></div>
+<div class="card"><div class="ico green"><i class="fas fa-sync-alt"></i></div><h4>{% trans "Real-time Sync" %}</h4><p>{% trans "Your data stays up-to-date with automatic synchronization across all connected platforms." %}</p></div>
+<div class="card"><div class="ico purple"><i class="fas fa-headset"></i></div><h4>{% trans "24/7 Support" %}</h4><p>{% trans "Need help setting up an integration? Our support team is available around the clock to assist you." %}</p></div>
+</div>
+{% endblock %}

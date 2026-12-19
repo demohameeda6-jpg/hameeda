@@ -1,0 +1,32 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Connect Email" %}{% endblock %}{% block h1 %}{% trans "Connect your Email" %}{% endblock %}
+{% block css %}<style>
+.opt{display:flex;align-items:center;gap:14px;padding:16px;border:1.5px solid var(--border);border-radius:14px;cursor:pointer;background:var(--surface);width:100%;text-align:start;font:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:var(--primary)}.opt.sel{border-color:var(--primary);background:var(--glow)}.opt:disabled{opacity:.55;cursor:not-allowed}
+.opt .n{flex:1}.opt b{display:block}.opt small{color:var(--muted)}.chk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px}.opt.sel .chk{background:var(--primary);border-color:var(--primary)}
+.perm{list-style:none;display:grid;gap:8px;margin:12px 0 16px}.perm li{display:flex;gap:10px;align-items:center}.perm i{color:var(--green)}
+.note{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--muted);font-size:12.5px;margin-bottom:16px}
+.gbtn{background:#fff;color:#1f2937;border:1px solid #d1d5db}.gbtn:hover{background:#f9fafb}
+</style>{% endblock %}
+{% block body %}
+<p class="sub">{% trans "Link your mailbox to start managing conversations seamlessly." %}</p>
+<div class="card" style="max-width:640px">
+<h3><span><i class="fas fa-envelope" style="color:var(--blue)"></i> {% trans "Email" %}</span><span class="hint" style="margin:0">{% trans "Integrations" %}</span></h3>
+<p style="font-weight:600;margin-bottom:10px">{% trans "Choose a provider" %}</p>
+<div class="grid" style="gap:10px">
+<button type="button" class="opt" id="gmailCard"><span class="ico" style="background:#fee2e2;color:#dc2626"><i class="fa-brands fa-google"></i></span><span class="n"><b>{% trans "Gmail" %}</b><small>{% trans "Google Workspace" %}</small></span><span class="chk"><i class="fas fa-check"></i></span></button>
+<button type="button" class="opt" disabled title="{% trans 'Coming soon' %}"><span class="ico"><i class="fas fa-envelope"></i></span><span class="n"><b>{% trans "Custom Email" %}</b><small>{% trans "IMAP / SMTP" %}</small></span><span class="chip gray">{% trans "Soon" %}</span></button></div>
+<div class="note" id="infoBox" style="display:none;margin-top:14px"><i class="fas fa-circle-info"></i> {% trans "You'll be asked to sign in with Google and grant read/send access to your inbox. We only request the permissions we need." %}</div>
+<button class="btn full" id="continueBtn" style="margin-top:16px" disabled>{% trans "Continue" %}</button></div>
+
+<div class="mo" id="gmailModal"><div class="mb"><h3><i class="fa-brands fa-google" style="color:#dc2626"></i> {% trans "Connect Gmail" %} <small class="hint">{% trans "via Google OAuth 2.0" %}</small></h3>
+<p class="hint">{% trans "We'll request the following permissions:" %}</p>
+<ul class="perm"><li><i class="fas fa-check-circle"></i>{% trans "Read and send emails on your behalf" %}</li><li><i class="fas fa-check-circle"></i>{% trans "Access your email address and profile" %}</li><li><i class="fas fa-check-circle"></i>{% trans "Manage email labels and threads" %}</li></ul>
+<div class="note">{% trans "Your credentials are never stored. Access can be revoked at any time from your Google account settings. Make sure 2-factor authentication is enabled." %}</div>
+<a class="btn gbtn full" href="{% url 'connect_gmail' %}"><i class="fa-brands fa-google" style="color:#dc2626"></i> {% trans "Sign in with Google" %}</a></div></div>
+{% endblock %}
+{% block js %}<script>
+const gc=document.getElementById('gmailCard'),cb=document.getElementById('continueBtn');
+gc.onclick=()=>{gc.classList.add('sel');infoBox.style.display='block';cb.disabled=false};
+cb.onclick=()=>HG.modal('gmailModal',true);
+</script>{% endblock %}

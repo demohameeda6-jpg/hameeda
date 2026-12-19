@@ -1,0 +1,107 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "AI Customization - Hameeda" %}{% endblock %}{% block h1 %}{% trans "AI Customization" %}{% endblock %}
+{% block css %}<style>
+.sg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}.sg .card+.card{margin-top:0}
+.feat{display:grid;gap:10px;margin-top:6px}.feat div{padding:10px 12px;border:1px solid var(--border);border-radius:10px}.feat h4{font-size:13px;display:flex;gap:8px;align-items:center}.feat h4 i{color:var(--green)}.feat p{color:var(--muted);font-size:12.5px;margin-top:2px}
+.tip{display:flex;gap:14px;align-items:flex-start;margin-top:16px;background:var(--glow);border-color:transparent}.tip h4{margin-bottom:4px}.tip p{color:var(--muted)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.reply{white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:14px;min-height:20px}
+@media(max-width:560px){.sg{grid-template-columns:1fr}}
+</style>{% endblock %}
+{% block body %}
+<p class="sub">{% trans "Configure your AI assistant's personality, behavior, and responses" %}</p>
+<form method="POST" id="aiForm">{% csrf_token %}
+<div class="sg">
+
+<div class="card"><div class="head"><div class="ico blue"><i class="fas fa-id-card"></i></div><div><h3>{% trans "Identity & Branding" %}</h3><p>{% trans "Define how your AI presents itself to customers" %}</p></div></div>
+<div class="fg"><label><i class="fas fa-user-circle"></i>{% trans "Assistant Name" %}</label>
+<input type="text" name="agent_name" class="f" value="{{ settings.agent_name|default:'Hameeda AI' }}" placeholder="{% trans 'e.g., Hameeda AI' %}" maxlength="50" required>
+<div class="cnt"><span data-for="agent_name">0</span>/50</div><p class="hint">{% trans "This name will appear in all customer interactions, emails, and chat conversations." %}</p></div>
+<div class="fg"><label><i class="fas fa-signature"></i>{% trans "Email Signature" %}</label>
+<textarea name="signature" class="f" maxlength="500" placeholder="{% trans 'Best regards, Hameeda AI Your AI Shopping Assistant' %}">{{ settings.signature }}</textarea>
+<div class="cnt"><span data-for="signature">0</span>/500</div><p class="hint">{% trans "Added automatically to the first AI email reply of each conversation only. Supports line breaks and emojis." %}</p></div></div>
+
+<div class="card"><div class="head"><div class="ico purple"><i class="fas fa-comments"></i></div><div><h3>{% trans "Personality & Communication Style" %}</h3><p>{% trans "Shape how your AI communicates with customers" %}</p></div></div>
+<div class="fg"><label><i class="fas fa-palette"></i>{% trans "Response Tone" %}</label>
+<select name="tone" class="f">
+<option value="professional" {% if settings.tone == "professional" %}selected{% endif %}>{% trans "Professional - Formal, business-appropriate language" %}</option>
+<option value="friendly" {% if settings.tone == "friendly" %}selected{% endif %}>{% trans "Friendly - Warm, approachable, and conversational" %}</option>
+<option value="casual" {% if settings.tone == "casual" %}selected{% endif %}>{% trans "Casual - Relaxed, informal, and personable" %}</option>
+<option value="empathetic" {% if settings.tone == "empathetic" %}selected{% endif %}>{% trans "Empathetic - Understanding, supportive, and caring" %}</option>
+<option value="enthusiastic" {% if settings.tone == "enthusiastic" %}selected{% endif %}>{% trans "Enthusiastic - Energetic, positive, and encouraging" %}</option>
+<option value="luxury" {% if settings.tone == "luxury" %}selected{% endif %}>{% trans "Luxury - Polished, refined, premium concierge style" %}</option>
+<option value="persuasive" {% if settings.tone == "persuasive" %}selected{% endif %}>{% trans "Sales-focused - Confident, guides customers to the next step" %}</option>
+<option value="direct" {% if settings.tone == "direct" %}selected{% endif %}>{% trans "Direct - Brief, straight to the point" %}</option></select>
+<p class="hint">{% trans "This affects vocabulary, sentence structure, and overall communication style. It is applied in every language." %}</p></div>
+<div class="fg"><label><i class="fas fa-brain"></i>{% trans "AI Personality Traits" %}</label>
+<textarea name="personality" class="f" maxlength="1000" placeholder="Helpful, patient, detail-oriented. Focuses on understanding customer needs before making recommendations.">{{ settings.personality }}</textarea>
+<div class="cnt"><span data-for="personality">0</span>/1000</div><p class="hint">{% trans "Describe behavioral traits, values, and approaches to customer interaction." %}</p></div></div>
+
+<div class="card"><div class="head"><div class="ico green"><i class="fas fa-sliders-h"></i></div><div><h3>{% trans "Response Behavior" %}</h3><p>{% trans "Control response length and detail level" %}</p></div></div>
+<div class="fg"><label><i class="fas fa-text-width"></i>{% trans "Response Length" %}</label>
+<select name="response_length" class="f">
+<option value="concise" {% if settings.response_length == "concise" %}selected{% endif %}>{% trans "Concise - Brief, to-the-point responses" %}</option>
+<option value="balanced" {% if settings.response_length == "balanced" %}selected{% endif %}>{% trans "Balanced - Moderate detail with clear explanations" %}</option>
+<option value="detailed" {% if settings.response_length == "detailed" %}selected{% endif %}>{% trans "Detailed - Comprehensive responses with examples" %}</option></select>
+<p class="hint">{% trans "Shorter responses work better for quick queries, longer for complex questions." %}</p></div>
+</div>
+
+<div class="card"><div class="head"><div class="ico orange"><i class="fas fa-cogs"></i></div><div><h3>{% trans "Advanced Settings" %}</h3><p>{% trans "Fine-tune AI behavior and capabilities" %}</p></div></div>
+<div class="tg"><div><b>{% trans "Auto-Greetings" %}</b><small>{% trans "Start the first reply of each conversation with a short, warm greeting" %}</small></div><label class="sw"><input type="checkbox" name="auto_greeting" {% if settings.auto_greeting %}checked{% endif %}><span></span></label></div>
+<div class="tg"><div><b>{% trans "Smart Follow-ups" %}</b><small>{% trans "AI suggests follow-up questions to keep conversations flowing" %}</small></div><label class="sw"><input type="checkbox" name="smart_followups" {% if settings.smart_followups %}checked{% endif %}><span></span></label></div>
+<div class="tg"><div><b>{% trans "Emoji Support" %}</b><small>{% trans "Allow AI to use emojis for more expressive communication" %}</small></div><label class="sw"><input type="checkbox" name="emoji_support" {% if settings.emoji_support %}checked{% endif %}><span></span></label></div></div>
+
+<div class="card"><div class="head"><div class="ico orange"><i class="fas fa-bell"></i></div><div><h3>{% trans "Alerts & Reports" %}</h3><p>{% trans "How Hameeda introduces you, and where it alerts you when a buyer needs you" %}</p></div></div>
+<div class="fg"><label><i class="fas fa-user-tie"></i>{% trans "Your name (for the introduction)" %}</label>
+<input type="text" name="office_name" class="f" value="{{ settings.office_name }}" maxlength="100" placeholder="{{ office_default|default:'e.g. Asha Verma' }}">
+<p class="hint">{% blocktrans with n=intro_name %}Every new chat starts with: "Hi, I'm {{ n }}, the assistant for <b>your name</b>'s office." Empty = the name on your public profile.{% endblocktrans %}</p></div>
+<div class="fg"><label><i class="fas fa-envelope"></i>{% trans "Alert email" %}</label>
+<input type="email" name="alert_email" class="f" value="{{ settings.alert_email }}" maxlength="254" placeholder="{{ request.user.email }}">
+<p class="hint">{% trans "Empty = your account email." %}</p></div>
+<div class="fg"><label><i class="fa-brands fa-whatsapp"></i>{% trans "Alert WhatsApp number" %}</label>
+<input type="tel" name="alert_whatsapp" class="f" value="{{ settings.alert_whatsapp }}" maxlength="40" placeholder="+91 98xxxxxxxx">
+<p class="hint">{% trans "Your own phone (not the business number). Alerts are sent from your connected WhatsApp Business number." %}</p></div>
+<div class="tg"><div><b>{% trans "Daily summary" %}</b><small>{% trans "Every evening: enquiries, visits booked, chats Hameeda could not answer" %}</small></div><label class="sw"><input type="checkbox" name="daily_summary" {% if settings.daily_summary %}checked{% endif %}><span></span></label></div>
+<div class="tg"><div><b>{% trans "Weekly listing check" %}</b><small>{% trans "Reminder about listings not updated in 30 days" %}</small></div><label class="sw"><input type="checkbox" name="weekly_listing_check" {% if settings.weekly_listing_check %}checked{% endif %}><span></span></label></div>
+<p class="hint">{% trans "Hameeda hands a chat to you with an instant alert when the buyer asks for you, wants to negotiate, asks something it cannot answer, sounds upset or confused, is ready to buy, or books a visit." %}</p></div>
+
+<div class="card" style="grid-column:1/-1"><div class="head"><div class="ico purple"><i class="fas fa-file-alt"></i></div><div><h3>{% trans "Custom Instructions" %}</h3><p>{% trans "Add specific guidelines for your AI assistant" %}</p></div></div>
+<div class="fg" style="margin:0"><label><i class="fas fa-tasks"></i>{% trans "Business Context & Guidelines" %}</label>
+<textarea name="custom_instructions" class="f" maxlength="2000" style="min-height:160px" placeholder="- Always ask for the customer's budget first&#10;- Mention that site visits are free&#10;- Never promise a price without checking the listing">{{ settings.custom_instructions }}</textarea>
+<div class="cnt"><span data-for="custom_instructions">0</span>/2000</div><p class="hint">{% trans "Provide specific dos and don'ts, business rules, or special handling instructions." %}</p></div></div>
+</div>
+
+<div class="bar">
+<button type="submit" class="btn"><i class="fas fa-save"></i> {% trans "Save Changes" %}</button>
+<button type="button" class="btn o" id="resetBtn"><i class="fas fa-undo"></i> {% trans "Reset to Defaults" %}</button>
+<button type="button" class="btn o" onclick="HG.modal('testModal',true)"><i class="fas fa-flask"></i> {% trans "Test AI Response" %}</button>
+</div></form>
+
+<div class="mo" id="testModal"><div class="mb"><h3><i class="fas fa-flask" style="color:var(--primary)"></i> {% trans "Test AI Response" %}</h3>
+<p class="hint" style="margin:-8px 0 12px">{% trans "Type a customer message to test your AI. The test uses the settings currently shown in the form (tone, language, signature...), even before you save." %}</p>
+<div id="testLog" style="max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+<textarea class="f" id="testText" rows="3"></textarea>
+<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn o" type="button" id="testClear">{% trans "Clear chat" %}</button><button class="btn o" type="button" onclick="HG.modal('testModal',false)">&times;</button><button class="btn" type="button" id="testGo"><i class="fas fa-paper-plane"></i> {% trans "Send" %}</button></div></div></div>
+{% endblock %}
+{% block js %}<script>
+const form=document.getElementById('aiForm');
+function counts(){form.querySelectorAll('[data-for]').forEach(s=>{const f=form.elements[s.dataset.for];s.textContent=f?f.value.length:0})}
+form.addEventListener('input',counts);counts();
+document.getElementById('resetBtn').onclick=()=>{
+ if(!confirm("{% trans 'Reset to Defaults' as m %}{{ m|escapejs }}?"))return;
+ const d={agent_name:'Your Property Assistant',signature:'Warm regards,\nYour Property Assistant',tone:'friendly',personality:'',response_length:'concise',custom_instructions:''};
+ Object.entries(d).forEach(([k,v])=>form.elements[k].value=v);
+ form.elements.auto_greeting.checked=false;['smart_followups','emoji_support'].forEach(k=>form.elements[k].checked=true);counts()};
+function formState(){const o={};['tone','response_length','agent_name','signature','personality','custom_instructions'].forEach(k=>{if(form.elements[k])o[k]=form.elements[k].value});
+ ['auto_greeting','smart_followups','emoji_support'].forEach(k=>{if(form.elements[k])o['f_'+k]=form.elements[k].checked?'1':'0'});return o}
+const KEY='hg_test_chat_{{ request.user.id }}';let testChat=[];
+try{testChat=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){testChat=[]}
+const saveChat=()=>{try{localStorage.setItem(KEY,JSON.stringify(testChat.slice(-40)))}catch(e){}};
+function bubble(role,text){const d=document.createElement('div');d.textContent=text;d.style.cssText='white-space:pre-wrap;padding:8px 12px;border-radius:12px;max-width:85%;'+(role==='user'?'align-self:flex-end;background:var(--primary);color:#fff':'align-self:flex-start;background:#f1f1f1;color:#222');testLog.appendChild(d);testLog.scrollTop=testLog.scrollHeight;return d}
+testChat.forEach(m=>bubble(m.role,m.content));
+testClear.onclick=()=>{testChat.length=0;testLog.innerHTML='';saveChat()};
+testText.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();testGo.click()}});
+testGo.onclick=async()=>{const v=testText.value.trim();if(!v)return;const b=testGo;b.disabled=true;testText.value='';bubble('user',v);const wait=bubble('assistant','…');
+ try{const x=await fetch("{% url 'api_ai_test' %}",{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-CSRFToken':HG.csrf()},body:new URLSearchParams({text:v,history:JSON.stringify(testChat),...formState()})});const d=await x.json();
+  if(d.success){wait.textContent=d.reply;testChat.push({role:'user',content:v},{role:'assistant',content:d.reply});saveChat()}else wait.textContent=d.message||'Error'}
+ catch(e){wait.textContent="{% trans 'Network error' as m %}{{ m|escapejs }}"}b.disabled=false};
+</script>{% endblock %}

@@ -1,0 +1,1278 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ LAYOUT_DIR }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Conversation Details - Hameeda" %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f9fafb;
+            --bg-secondary: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --blue-50: #eff6ff;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+            --orange-500: #f97316;
+            --purple-500: #a855f7;
+            --red-500: #ef4444;
+            --yellow-500: #f59e0b;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        body.dark {
+            --bg-primary: #030712;
+            --bg-secondary: #111827;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --border: #1f2937;
+            --blue-50: rgba(59, 130, 246, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+   .dashboard {
+    min-height: 100vh;
+}
+
+        
+        .sidebar {
+            width: 256px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            border-right: 1px solid var(--border);
+            padding: 8px;
+            position: fixed;
+            height: 100vh;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        body.dark .sidebar {
+            background: rgba(17, 24, 39, 0.85);
+        }
+
+        .sidebar.collapsed {
+            width: 64px;
+        }
+
+        .logo-section {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 64px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .logo-container img {
+            max-width: 180px;
+            height: auto;
+            transition: all 0.3s;
+        }
+
+        .sidebar.collapsed .logo-container img {
+            max-width: 40px;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-bottom: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            gap: 12px;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: var(--blue-50);
+            color: var(--blue-600);
+            border-left: 2px solid var(--blue-500);
+        }
+
+        .nav-link i {
+            width: 16px;
+            font-size: 16px;
+        }
+
+        .nav-link span {
+            transition: opacity 0.3s;
+        }
+
+        .sidebar.collapsed .nav-link span {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-top: 1px solid var(--border);
+            padding: 0;
+        }
+
+        .toggle-btn {
+            width: 100%;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn:hover {
+            background: var(--bg-primary);
+        }
+
+        .toggle-btn i {
+            transition: transform 0.3s;
+        }
+
+        .sidebar.collapsed .toggle-btn i {
+            transform: rotate(180deg);
+        }
+
+.main-content {
+    width: 100%;
+}
+
+
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--blue-500);
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--blue-500), var(--purple-500));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-details h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .contact-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .platform-badge.email {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--blue-600);
+        }
+
+        .platform-badge.instagram {
+            background: linear-gradient(45deg, rgba(240, 148, 51, 0.1), rgba(220, 39, 67, 0.1));
+            color: #e1306c;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.hot {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--red-500);
+        }
+
+        .status-badge.warm {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--orange-500);
+        }
+
+        .status-badge.cold {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--green-600);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-primary);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        
+.conversation-container {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    height: calc(100vh - 81px);
+}
+
+        
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+            border-right: 1px solid var(--border);
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.customer {
+            flex-direction: row;
+        }
+
+        .message.agent {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .message.customer .message-avatar {
+            background: linear-gradient(135deg, var(--blue-500), var(--purple-500));
+            color: white;
+        }
+
+        .message.agent .message-avatar {
+            background: var(--green-500);
+            color: white;
+        }
+
+        .message-content {
+            max-width: 70%;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .message.agent .message-content {
+            align-items: flex-end;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 16px;
+            line-height: 1.5;
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+
+        .message.customer .message-bubble {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 4px;
+            color: var(--text-primary);
+        }
+
+        .message.agent .message-bubble {
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-subject {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .message.agent .message-subject {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: var(--text-secondary);
+            padding: 0 4px;
+        }
+
+        .message.agent .message-time {
+            text-align: right;
+        }
+
+        
+        .date-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 8px 0;
+        }
+
+        .date-divider::before,
+        .date-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .date-divider span {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        
+        .compose-area {
+            padding: 16px 24px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        .compose-box {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .compose-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            resize: none;
+            max-height: 120px;
+            transition: all 0.2s;
+        }
+
+        .compose-input:focus {
+            outline: none;
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        
+        .sidebar-panel {
+            background: var(--bg-secondary);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-section {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .panel-title i {
+            color: var(--blue-500);
+        }
+
+        
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .analytics-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.2s;
+        }
+
+        .analytics-card:hover {
+            border-color: var(--blue-500);
+        }
+
+        .analytics-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .analytics-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .analytics-value.small {
+            font-size: 18px;
+        }
+
+        
+        .summary-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(168, 85, 247, 0.05));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .summary-box h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--blue-600);
+        }
+
+        .summary-box p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            border-color: var(--blue-500);
+            background: var(--bg-secondary);
+        }
+
+        .action-btn i {
+            width: 18px;
+            color: var(--blue-500);
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+            color: white;
+            border: none;
+        }
+
+        .action-btn.primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .action-btn.danger {
+            color: var(--red-500);
+        }
+
+        .action-btn.danger:hover {
+            border-color: var(--red-500);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .contact-info-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-500);
+            flex-shrink: 0;
+        }
+
+        .contact-info-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .contact-info-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .contact-info-value {
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -26px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--blue-500);
+            border: 3px solid var(--bg-secondary);
+        }
+
+        .timeline-content {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .timeline-content strong {
+            color: var(--text-primary);
+        }
+
+        .timeline-time {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        
+        @media (max-width: 1200px) {
+            .conversation-container {
+                grid-template-columns: 1fr 320px;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .conversation-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-panel {
+                display: none;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 64px;
+            }
+
+            .sidebar .logo-container img {
+                max-width: 40px;
+            }
+
+            .sidebar .nav-link span {
+                opacity: 0;
+                width: 0;
+            }
+
+            .main-content {
+                margin-left: 64px;
+            }
+
+            .header-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .contact-meta {
+                flex-wrap: wrap;
+            }
+        }
+
+        
+        .loading-message {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border);
+            border-top-color: var(--blue-500);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: var(--text-secondary);
+            opacity: 0.3;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        
+        
+
+        
+        <div class="main-content">
+            
+            <div class="header">
+                <div class="header-left">
+                    <button class="back-btn" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="header-info">
+                        <div class="contact-avatar">
+                            {{ contact_initial }}
+                        </div>
+                        <div class="contact-details">
+                            <h2>{{ contact_name }}</h2>
+                            <div class="contact-meta">
+                                <span class="platform-badge {{ conversation.platform }}">
+                                    {% if conversation.platform == "email" %}
+                                        <i class="fas fa-envelope"></i> Email
+                                    {% else %}
+                                        <i class="fab fa-instagram"></i> Instagram
+                                    {% endif %}
+                                </span>
+                                <span class="status-badge {{ lead_status|lower }}">
+                                    {{ lead_status }}
+                                </span>
+                                <span>{{ messages|length }} messages</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" title="{% trans 'Star conversation' %}">
+                        <i class="far fa-star"></i>
+                    </button>
+                    <button class="icon-btn" title="{% trans 'More options' %}">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <button class="icon-btn" onclick="toggleDarkMode()">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    <div class="user-avatar">
+                        {{ request.user.username|first|upper }}
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="conversation-container">
+                
+                <div class="chat-area">
+                    <div class="messages-container" id="messagesContainer">
+                        {% if not messages %}
+                            <div class="empty-state">
+                                <i class="fas fa-comments"></i>
+                                <h3>{% trans "No messages yet" %}</h3>
+                                <p>{% trans "Start the conversation by sending a message" %}</p>
+                            </div>
+                        {% else %}
+ {% for message in messages %}
+
+    {% ifchanged message.timestamp.date %}
+        <div class="date-divider">
+            <span>{{ message.timestamp|date:"F d, Y" }}</span>
+        </div>
+    {% endifchanged %}
+
+    <div class="message {{ message.sender }}">
+        <div class="message-avatar">
+            {% if message.sender == "customer" %}
+                {{ contact_initial }}
+            {% else %}
+                <i class="fas fa-robot"></i>
+            {% endif %}
+        </div>
+
+        <div class="message-content">
+            <div class="message-bubble">
+                {% if message.subject and conversation.platform == "email" %}
+                    <div class="message-subject">
+                        {{ message.subject }}
+                    </div>
+                {% endif %}
+                {{ message.body|linebreaks }}
+            </div>
+            <div class="message-time">
+                {{ message.timestamp|date:"g:i A" }}
+            </div>
+        </div>
+    </div>
+
+{% endfor %}
+
+                        {% endif %}
+                    </div>
+
+                    
+                    <div class="compose-area">
+                        <form class="compose-box" onsubmit="sendMessage(event)">
+                            <textarea 
+                                class="compose-input" 
+                                placeholder="{% trans 'Type your message...' %}"
+                                rows="1"
+                                id="messageInput"
+                            ></textarea>
+                            <button type="submit" class="send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                
+                <div class="sidebar-panel">
+                    
+                    <div class="panel-section">
+                        <h3 class="panel-title">
+                            <i class="fas fa-chart-line"></i>
+                            {% trans "Conversation Analytics" %}
+                        </h3>
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <div class="analytics-label">
+                                    <i class="fas fa-comment"></i>
+                                    {% trans "Messages" %}
+                                </div>
+                                <div class="analytics-value">{{ messages|length }}</div>
+                            </div>
+                            <div class="analytics-card">
+                                <div class="analytics-label">
+                                    <i class="fas fa-clock"></i>
+                                    {% trans "Avg Response" %}
+                                </div>
+                                <div class="analytics-value small">{{ avg_response_time }}</div>
+                            </div>
+                            <div class="analytics-card">
+                                <div class="analytics-label">
+                                    <i class="fas fa-calendar"></i>
+                                    {% trans "Duration" %}
+                                </div>
+                                <div class="analytics-value small">{{ conversation_duration }}</div>
+                            </div>
+                            <div class="analytics-card">
+                                <div class="analytics-label">
+                                    <i class="fas fa-fire"></i>
+                                    {% trans "Engagement" %}
+                                </div>
+                                <div class="analytics-value small">{{ engagement_score }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="panel-section">
+                        <h3 class="panel-title">
+                            <i class="fas fa-brain"></i>
+                            {% trans "AI Summary" %}
+                        </h3>
+                        <div class="summary-box">
+                            <h4>{% trans "Conversation Overview" %}</h4>
+                            <p>{{ ai_summary|default:"This conversation is about property inquiries and customer interest in available listings. The customer has shown interest in pricing and location details." }}</p>
+                        </div>
+                    </div>
+
+                    
+                    <div class="panel-section">
+                        <h3 class="panel-title">
+                            <i class="fas fa-user"></i>
+                            {% trans "Contact Information" %}
+                        </h3>
+                        <div class="contact-info-list">
+                            {% if conversation.platform == "email" %}
+                                <div class="contact-info-item">
+                                    <div class="contact-info-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="contact-info-text">
+                                        <div class="contact-info-label">{% trans "Email" %}</div>
+                                        <div class="contact-info-value">{{ conversation.sender }}</div>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="contact-info-item">
+                                    <div class="contact-info-icon">
+                                        <i class="fab fa-instagram"></i>
+                                    </div>
+                                    <div class="contact-info-text">
+                                        <div class="contact-info-label">{% trans "Instagram" %}</div>
+                                        <div class="contact-info-value">{% if conversation.sender_name %}{{ conversation.sender_name }} (@{{ conversation.sender_username|default:"Unknown" }}){% else %}@{{ conversation.sender_username|default:"Unknown" }}{% endif %}</div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon">
+                                    <i class="fas fa-tag"></i>
+                                </div>
+                                <div class="contact-info-text">
+                                    <div class="contact-info-label">{% trans "Status" %}</div>
+                                    <div class="contact-info-value">{{ lead_status }}</div>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon">
+                                    <i class="fas fa-calendar-plus"></i>
+                                </div>
+                                <div class="contact-info-text">
+                                    <div class="contact-info-label">{% trans "First Contact" %}</div>
+                                    <div class="contact-info-value">{{ conversation.created_at|date:"M d, Y" }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="panel-section">
+                        <h3 class="panel-title">
+                            <i class="fas fa-bolt"></i>
+                            {% trans "Quick Actions" %}
+                        </h3>
+                        <div class="action-buttons">
+                            <button class="action-btn primary">
+                                <i class="fas fa-paper-plane"></i>
+                                {% trans "Send Follow-up" %}
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-user-plus"></i>
+                                {% trans "Add to CRM" %}
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-bell"></i>
+                                {% trans "Set Reminder" %}
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                                {% trans "Export Conversation" %}
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-archive"></i>
+                                {% trans "Archive" %}
+                            </button>
+                        </div>
+                    </div>
+
+                    
+                    <div class="panel-section">
+                        <h3 class="panel-title">
+                            <i class="fas fa-history"></i>
+                            {% trans "Activity Timeline" %}
+                        </h3>
+                        <div class="timeline">
+                            {% for event in timeline %}
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <strong>{{ event.title }}</strong><br>
+                                        {{ event.description }}
+                                    </div>
+                                    <div class="timeline-time">{{ event.time|date:"M d, g:i A" }}</div>
+                                </div>
+                            {% empty %}
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <strong>{% trans "Conversation started" %}</strong><br>
+                                        {% trans "First message received" %}
+                                    </div>
+                                    <div class="timeline-time">{{ conversation.created_at|date:"M d, g:i A" }}</div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    
+                    <div class="panel-section">
+                        <h3 class="panel-title">
+                            <i class="fas fa-tags"></i>
+                            {% trans "Tags" %}
+                        </h3>
+                        <div class="tags-list">
+                            {% for tag in tags %}
+                                <span class="tag">{{ tag }}</span>
+                            {% empty %}
+                                <span class="tag">{% trans "Property Inquiry" %}</span>
+                                <span class="tag">{{ lead_status }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark');
+            const icon = document.getElementById('themeIcon');
+            if (document.body.classList.contains('dark')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark');
+            document.getElementById('themeIcon').classList.remove('fa-moon');
+            document.getElementById('themeIcon').classList.add('fa-sun');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById('messagesContainer');
+            if (container) {
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        const messageInput = document.getElementById('messageInput');
+        if (messageInput) {
+            messageInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            });
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+
+            if (message) {
+
+                console.log('Sending message:', message);
+
+                input.value = '';
+                input.style.height = 'auto';
+
+                alert('Message sent! (In production, this would actually send the message)');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            scrollToBottom();
+        });
+
+</script>
+{% include "partials/locale_widgets.html" %}
+</body>
+</html>

@@ -1,0 +1,121 @@
+{% load i18n %}
+
+<style>
+  .hg-loc-btn{position:fixed;bottom:16px;inset-inline-end:16px;z-index:99990;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;color:#111;font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+  .hg-loc-btn:hover{background:#f5f5f5}
+  .hg-loc-panel,.hg-loc-modal{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#111;box-sizing:border-box}
+  .hg-loc-panel *,.hg-loc-modal *{box-sizing:border-box}
+  .hg-loc-panel{position:fixed;bottom:64px;inset-inline-end:16px;z-index:99991;width:270px;padding:16px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 12px 32px rgba(0,0,0,.2);display:none}
+  .hg-loc-panel.open{display:block}
+  .hg-loc-panel label{display:block;font-size:12px;font-weight:600;margin:0 0 4px;color:#555}
+  .hg-loc-panel select{width:100%;padding:9px 10px;margin-bottom:12px;border:1px solid #ccc;border-radius:8px;font-size:14px;background:#fff;color:#111}
+  .hg-loc-save{width:100%;padding:10px;border:0;border-radius:8px;background:#111;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+  .hg-loc-save:disabled{opacity:.6;cursor:wait}
+  .hg-loc-overlay{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  .hg-loc-modal{width:100%;max-width:400px;background:#fff;border-radius:16px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hg-loc-modal h3{margin:0 0 6px;font-size:20px}
+  .hg-loc-modal p{margin:0 0 18px;color:#555;font-size:14px}
+  .hg-loc-opt{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:10px;border:1.5px solid #ddd;border-radius:10px;cursor:pointer;font-size:16px}
+  .hg-loc-opt:has(input:checked){border-color:#111;background:#f6f6f6}
+  .hg-loc-opt input{accent-color:#111}
+  .hg-loc-err{color:#c0392b;font-size:13px;min-height:18px;margin:4px 0 10px}
+  html[lang="ar"] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+  
+  html[lang="ar"] body :is(h1,h2,h3,h4,h5,h6,p,input,textarea,select):not(.hg-loc-panel *){direction:rtl}
+  html[lang="ar"] body :not(:has(*)):not(svg *):not(svg):not(i):not(img):not(script):not(style):not(br):not(input):not(.hg-loc-panel *){direction:rtl}
+  html[lang="ar"] input[type="email"],html[lang="ar"] input[type="url"],html[lang="ar"] input[type="tel"],html[lang="ar"] input[type="password"],html[lang="ar"] input[type="number"]{direction:ltr;text-align:left}
+  
+  html[lang="ar"] .hg-loc-modal,html[lang="ar"] .hg-loc-panel{direction:rtl;text-align:right}
+  html[lang="hi"] body{font-family:"Noto Sans Devanagari","Segoe UI",Mangal,sans-serif}
+  html[lang="pa"] body{font-family:"Noto Sans Gurmukhi","Segoe UI",Raavi,sans-serif}
+</style>
+{% if LANGUAGE_CODE == "ar" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&display=swap">{% elif LANGUAGE_CODE == "hi" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">{% elif LANGUAGE_CODE == "pa" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500;700&display=swap">{% endif %}
+
+<input type="hidden" id="hgLocCsrf" value="{{ csrf_token }}">
+{{ locale_map|json_script:"hgLocaleMap" }}
+
+{% if show_language_popup %}
+<div class="hg-loc-overlay" id="hgLangPopup" role="dialog" aria-modal="true" aria-labelledby="hgLangTitle">
+  <div class="hg-loc-modal">
+    <h3 id="hgLangTitle">{% trans "Choose your language" %}</h3>
+    <p>{% trans "The whole website will be shown in the language you select. You can change it any time." %}</p>
+    {% for code, label in language_options %}
+    <label class="hg-loc-opt"><input type="radio" name="hgLangChoice" value="{{ code }}" {% if code == LANGUAGE_CODE %}checked{% endif %}> <span>{{ label }}</span></label>
+    {% endfor %}
+    <div class="hg-loc-err" id="hgLangErr"></div>
+    <button type="button" class="hg-loc-save" id="hgLangSave">{% trans "Continue" %}</button>
+  </div>
+</div>
+{% endif %}
+
+<button type="button" class="hg-loc-btn" id="hgLocBtn" aria-haspopup="true" aria-expanded="false">
+  <span aria-hidden="true">🌐</span> {{ country_name }} · {{ language_name }}
+</button>
+<div class="hg-loc-panel" id="hgLocPanel">
+  <label for="hgLocCountry">{% trans "Country" %}</label>
+  <select id="hgLocCountry">
+    {% for slug, name in country_options %}<option value="{{ slug }}" {% if slug == country %}selected{% endif %}>{{ name }}</option>{% endfor %}
+  </select>
+  <label for="hgLocLang">{% trans "Language" %}</label>
+  <select id="hgLocLang">
+    {% for code, label in language_options %}<option value="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button type="button" class="hg-loc-save" id="hgLocSave">{% trans "Apply" %}</button>
+</div>
+
+<script>
+(function () {
+  var map = JSON.parse(document.getElementById("hgLocaleMap").textContent);
+  var csrf = document.getElementById("hgLocCsrf").value;
+  var next = "{{ current_path|escapejs }}";
+  var errMsg = "{% trans 'Something went wrong. Please try again.' as err_msg %}{{ err_msg|escapejs }}";
+
+  function save(data, btn, errBox) {
+    if (btn) btn.disabled = true;
+    data.next = next;
+    fetch("{{ country_prefix }}/preferences/", {
+      method: "POST",
+      headers: {"Content-Type": "application/x-www-form-urlencoded", "X-CSRFToken": csrf},
+      body: new URLSearchParams(data)
+    })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d.success) { window.location.href = d.redirect; return; }
+      if (errBox) errBox.textContent = d.message || errMsg;
+      if (btn) btn.disabled = false;
+    })
+    .catch(function () { if (errBox) errBox.textContent = errMsg; if (btn) btn.disabled = false; });
+  }
+
+  var btn = document.getElementById("hgLocBtn"), panel = document.getElementById("hgLocPanel");
+  var cSel = document.getElementById("hgLocCountry"), lSel = document.getElementById("hgLocLang");
+  btn.addEventListener("click", function () {
+    var open = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+  document.addEventListener("click", function (e) {
+    if (!panel.contains(e.target) && !btn.contains(e.target)) panel.classList.remove("open");
+  });
+  cSel.addEventListener("change", function () {
+    var prev = lSel.value;
+    lSel.innerHTML = "";
+    map[cSel.value].forEach(function (l) {
+      var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1];
+      if (l[0] === prev) o.selected = true;
+      lSel.appendChild(o);
+    });
+  });
+  document.getElementById("hgLocSave").addEventListener("click", function () {
+    save({country: cSel.value, language: lSel.value}, this, null);
+  });
+
+  var popupSave = document.getElementById("hgLangSave");
+  if (popupSave) {
+    popupSave.addEventListener("click", function () {
+      var chosen = document.querySelector('input[name="hgLangChoice"]:checked');
+      if (!chosen) return;
+      save({language: chosen.value}, popupSave, document.getElementById("hgLangErr"));
+    });
+  }
+})();
+</script>

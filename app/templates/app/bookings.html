@@ -1,0 +1,64 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Booking Meets" %} - Hameeda{% endblock %}{% block h1 %}<i class="fas fa-calendar-days" style="color:var(--primary);font-size:15px"></i> {% trans "Booking Meets" %}{% endblock %}
+{% block css %}<style>
+.bk{display:flex;gap:16px;align-items:flex-start;padding:16px 6px;border-bottom:1px solid var(--border)}.bk:last-child{border:0}
+.dt{width:62px;flex-shrink:0;text-align:center;border-radius:12px;background:var(--glow);color:var(--primary);padding:8px 4px}
+.dt b{display:block;font-size:22px;line-height:1.1}.dt small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.dt span{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--text)}
+.dt.past{background:var(--bg);color:var(--muted)}.dt.cancelled{background:#fef2f2;color:var(--red)}
+.bk .m{flex:1;min-width:0}.bk .m h4{font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-top:6px}.meta span{display:inline-flex;gap:6px;align-items:center}.meta a{color:var(--primary)}
+.note{margin-top:8px;font-size:12.5px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;white-space:pre-wrap}
+.acts2{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.kp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.kp button{text-align:start;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit}
+.kp button:hover{border-color:var(--primary)}.kp button.on{border-color:var(--primary);box-shadow:0 0 0 3px var(--glow)}
+.kp b{display:block;font-size:24px}.kp span{color:var(--muted);font-size:12.5px}
+.cal{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border:1px solid #fde68a;background:rgba(245,158,11,.1);border-radius:12px;margin-bottom:16px}.cal span{flex:1;min-width:200px}
+@media(max-width:560px){.bk{flex-direction:column}}
+</style>{% endblock %}
+{% block body %}
+<p class="sub">{% trans "Every visit or meeting that Hameeda booked for you in chats (WhatsApp, Instagram, Gmail), with the customer's details." %}</p>
+{% if not calendar_connected %}<div class="cal"><i class="fas fa-calendar-plus" style="color:var(--amber)"></i><span>{% trans "Connect your Google Calendar and every booking is added to it automatically." %}</span><a class="btn sm" href="{% url 'save_calendar_url' %}">{% trans "Connect Google Calendar" %}</a></div>{% endif %}
+
+<div class="kp" id="kp"></div>
+<div class="card">
+<div class="fchips" id="chips"></div>
+<div class="row" style="margin-bottom:6px"><input class="f" id="q" placeholder="{% trans 'Search name, phone, property…' %}" style="flex:1"></div>
+<div id="list"></div><div class="pager" id="pager"></div></div>
+{% endblock %}
+{% block js %}<script>
+const API="{% url 'api_bookings' %}",ACT="{% url 'api_booking_action' 0 %}",CONV="{% url 'conversation_view' 0 %}";
+const T={upcoming:"{% trans 'Upcoming' as m %}{{ m|escapejs }}",today:"{% trans 'Today' as m %}{{ m|escapejs }}",past:"{% trans 'Past' as m %}{{ m|escapejs }}",cancelled:"{% trans 'Cancelled' as m %}{{ m|escapejs }}",all:"{% trans 'All' as m %}{{ m|escapejs }}",
+ none:"{% trans 'No meetings here yet. When a customer agrees to a visit in a chat, Hameeda books it and it shows up here.' as m %}{{ m|escapejs }}",
+ chat:"{% trans 'Open chat' as m %}{{ m|escapejs }}",cancel:"{% trans 'Cancel meeting' as m %}{{ m|escapejs }}",done:"{% trans 'Mark done' as m %}{{ m|escapejs }}",del:"{% trans 'Delete' as m %}{{ m|escapejs }}",
+ sure:"{% trans 'Cancel this meeting? It is also removed from your Google Calendar.' as m %}{{ m|escapejs }}",sureDel:"{% trans 'Delete this meeting from the list?' as m %}{{ m|escapejs }}",
+ synced:"{% trans 'In Google Calendar' as m %}{{ m|escapejs }}",calErr:"{% trans 'Not added to Google Calendar' as m %}{{ m|escapejs }}",open:"{% trans 'Open in Calendar' as m %}{{ m|escapejs }}",
+ confirmed:"{% trans 'Confirmed' as m %}{{ m|escapejs }}",completed:"{% trans 'Done' as m %}{{ m|escapejs }}",min:"{% trans 'min' as m %}{{ m|escapejs }}",prop:"{% trans 'Property' as m %}{{ m|escapejs }}",fail:"{% trans 'Something went wrong. Please try again.' as m %}{{ m|escapejs }}"};
+let status='upcoming',chan='',page=1;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const hm=d=>d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function card(b){const s=new Date(b.start),e=new Date(b.end),past=e<new Date(),cls=b.status==='cancelled'?'cancelled':(past?'past':'');
+ const chip=b.status==='cancelled'?`<span class="chip hot">${T.cancelled}</span>`:b.status==='completed'?`<span class="chip gray">${T.completed}</span>`:past?`<span class="chip gray">${T.past}</span>`:`<span class="chip green">${T.confirmed}</span>`;
+ const cal=b.calendar==='synced'?`<span><i class="fa-brands fa-google" style="color:var(--green)"></i> ${b.calendar_link?`<a href="${HG.esc(b.calendar_link)}" target="_blank" rel="noopener">${T.synced}</a>`:T.synced}</span>`:b.calendar==='error'?`<span title="${HG.esc(b.calendar_error)}" style="color:var(--red)"><i class="fas fa-triangle-exclamation"></i> ${T.calErr}</span>`:'';
+ return `<div class="bk" data-id="${b.id}"><div class="dt ${cls}"><small>${MON[s.getMonth()]}</small><b>${s.getDate()}</b><span>${hm(s)}</span></div>
+ <div class="m"><h4>${HG.esc(b.name)} ${chip}${b.platform?`<span class="chip gray"><i class="fa-brands fa-${HG.ic(b.platform)}"></i> ${HG.pname(b.platform)}</span>`:''}</h4>
+ <div class="meta"><span><i class="fas fa-clock"></i> ${s.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short',year:'numeric'})}, ${hm(s)} – ${hm(e)} (${b.minutes} ${T.min})</span>
+ ${b.property?`<span><i class="fas fa-house"></i> ${b.property_url?`<a href="${HG.esc(b.property_url)}" target="_blank" rel="noopener">${HG.esc(b.property)}</a>`:HG.esc(b.property)}</span>`:''}
+ ${b.phone?`<span><i class="fas fa-phone"></i> <a href="tel:${HG.esc(b.phone)}">${HG.esc(b.phone)}</a></span>`:''}
+ ${b.email?`<span><i class="fas fa-envelope"></i> <a href="mailto:${HG.esc(b.email)}">${HG.esc(b.email)}</a></span>`:''}${cal}</div>
+ ${b.notes?`<div class="note">${HG.esc(b.notes)}</div>`:''}
+ <div class="acts2">${b.conversation?`<a class="btn o sm" href="${CONV.replace('/0/','/'+b.conversation+'/')}"><i class="fas fa-comments"></i> ${T.chat}</a>`:''}
+ ${b.status==='confirmed'?`<button class="btn o sm" data-a="complete"><i class="fas fa-check"></i> ${T.done}</button><button class="btn del sm" data-a="cancel"><i class="fas fa-ban"></i> ${T.cancel}</button>`:''}
+ <button class="btn del sm" data-a="delete"><i class="fas fa-trash-can"></i> ${T.del}</button></div></div></div>`}
+HG.load(()=>API+'?'+new URLSearchParams({status,platform:chan,q:q.value,page}),d=>{
+ page=d.page;const c=d.counts;
+ kp.innerHTML=[['upcoming',c.upcoming],['today',c.today],['past',c.past],['cancelled',c.cancelled],['all',c.all]].map(([k,n])=>`<button type="button" data-k="${k}" class="${status===k?'on':''}"><b>${n}</b><span>${T[k]}</span></button>`).join('');
+ kp.querySelectorAll('button').forEach(b=>b.onclick=()=>{status=b.dataset.k==='today'?'upcoming':b.dataset.k;page=1;HG.refresh()});
+ HG.chips(chips,null,chan,k=>{chan=k;page=1;HG.refresh()});
+ list.innerHTML=d.rows.length?d.rows.map(card).join(''):`<div class="empty">${T.none}</div>`;
+ HG.pager(pager,d.page,d.pages,d.total,p=>{page=p;HG.refresh();window.scrollTo({top:0,behavior:'smooth'})})});
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{page=1;HG.refresh()},250)});
+list.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,id=b.closest('.bk').dataset.id;
+ if(a==='cancel'&&!confirm(T.sure))return;if(a==='delete'&&!confirm(T.sureDel))return;b.disabled=true;
+ try{const r=await fetch(ACT.replace('/0/','/'+id+'/'),{method:'POST',credentials:'same-origin',headers:{'X-CSRFToken':HG.csrf()},body:new URLSearchParams({action:a})});if(r.ok)HG.refresh();else alert(T.fail)}catch(x){alert(T.fail)}b.disabled=false});
+</script>{% endblock %}

@@ -1,0 +1,473 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ LAYOUT_DIR }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Costing" %}</title>
+</head>
+<body>
+    <section class="pricing-section">
+    <div class="pricing-container">
+        <div class="pricing-header">
+            <h2 class="pricing-title">{% trans "Simple, transparent pricing" %}</h2>
+            <div class="pricing-toggle">
+                <button class="toggle-btn active" data-period="monthly">{% trans "Monthly" %}</button>
+                <button class="toggle-btn" data-period="yearly">{% trans "Yearly" %}</button>
+            </div>
+        </div>
+
+        <div class="pricing-grid">
+            
+            <div class="pricing-card">
+                <div class="card-content">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="card-name">{% trans "Starter" %}</h3>
+                    </div>
+
+                    <div class="card-pricing">
+                        <div class="price-wrapper">
+                            <span class="price" data-monthly="29" data-yearly="290">$29</span>
+                            <span class="price-period">{% trans "/month" %}</span>
+                        </div>
+                        <p class="price-description">{% trans "Perfect for small teams getting started" %}</p>
+                    </div>
+
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="check-icon included">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="feature-name">{% trans "Up to 5 users" %}</div>
+                                <div class="feature-description">{% trans "Add up to 5 team members" %}</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="check-icon included">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="feature-name">{% trans "Basic analytics" %}</div>
+                                <div class="feature-description">{% trans "Essential metrics and reports" %}</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="check-icon included">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="feature-name">{% trans "Email support" %}</div>
+                                <div class="feature-description">{% trans "24/7 email assistance" %}</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="check-icon not-included">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="feature-name">{% trans "Advanced features" %}</div>
+                                <div class="feature-description">{% trans "Premium tools and integrations" %}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button class="pricing-btn default">
+                        <span>{% trans "Get started" %}</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="pricing-card highlighted">
+                <div class="popular-badge">{% trans "Most Popular" %}</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <h3 class="card-name">{% trans "Professional" %}</h3>
+                    </div>
+
+                    <div class="card-pricing">
+                        <div class="price-wrapper">
+                            <span class="price" data-monthly="79" data-yearly="790">$79</span>
+                            <span class="price-period">{% trans "/month" %}</span>
+                        </div>
+                        <p class="price-description">{% trans "For growing teams that need more power" %}</p>
+                    </div>
+
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="check-icon included">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="feature-name">{% trans "Unlimited users" %}</div>
+                                <div class="feature-description">{% trans "Add as many team members as you need" %}</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="check-icon included">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="feature-name">{% trans "Advanced analytics" %}</div>
+                                <div class="feature-description">{% trans "Detailed insights and custom reports" %}</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="check-icon included">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="feature-name">{% trans "Priority support" %}</div>
+                                <div class="feature-description">{% trans "24/7 priority email and chat support" %}</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="check-icon included">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="feature-name">{% trans "Advanced features" %}</div>
+                                <div class="feature-description">{% trans "All premium tools and integrations" %}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button class="pricing-btn highlight">
+                        <span>{% trans "Buy now" %}</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .pricing-section {
+            position: relative;
+            background-color: #ffffff;
+            padding: 3rem 1rem;
+            overflow: hidden;
+        }
+
+        .pricing-container {
+            width: 100%;
+            max-width: 80rem;
+            margin: 0 auto;
+        }
+
+        .pricing-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #18181b;
+        }
+
+        .pricing-toggle {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem;
+            background-color: #ffffff;
+            border: 1px solid #e4e4e7;
+            border-radius: 9999px;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .toggle-btn {
+            padding: 0.625rem 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #52525b;
+            background-color: transparent;
+        }
+
+        .toggle-btn:hover {
+            color: #18181b;
+        }
+
+        .toggle-btn.active {
+            background-color: #18181b;
+            color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-radius: 1.5rem;
+            background-color: #ffffff;
+            border: 1px solid #e4e4e7;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.highlighted {
+            background: linear-gradient(to bottom, rgba(244, 244, 245, 0.8), transparent);
+            border: 1px solid rgba(161, 161, 170, 0.5);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -1rem;
+            left: 1.5rem;
+            padding: 0.375rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background-color: #18181b;
+            color: #ffffff;
+            border-radius: 0.375rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-content {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            background-color: #f4f4f5;
+            color: #52525b;
+        }
+
+        .pricing-card.highlighted .card-icon {
+            background-color: #e4e4e7;
+            color: #18181b;
+        }
+
+        .card-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #18181b;
+        }
+
+        .card-pricing {
+            margin-bottom: 1.5rem;
+        }
+
+        .price-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #18181b;
+        }
+
+        .price-period {
+            font-size: 0.875rem;
+            color: #71717a;
+        }
+
+        .price-description {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #52525b;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .check-icon {
+            margin-top: 0.25rem;
+            padding: 0.125rem;
+            border-radius: 9999px;
+            transition: color 0.2s;
+        }
+
+        .check-icon.included {
+            color: #10b981;
+        }
+
+        .check-icon.not-included {
+            color: #d4d4d8;
+        }
+
+        .feature-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #18181b;
+        }
+
+        .feature-description {
+            font-size: 0.875rem;
+            color: #71717a;
+        }
+
+        .card-footer {
+            padding: 0 2rem 2rem;
+            margin-top: auto;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pricing-btn.default {
+            background-color: #ffffff;
+            color: #18181b;
+            border: 1px solid #e4e4e7;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .pricing-btn.default:hover {
+            background-color: #fafafa;
+            border-color: #d4d4d8;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-btn.highlight {
+            background-color: #18181b;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 1px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-btn.highlight:hover {
+            background-color: #27272a;
+            box-shadow: 0 1px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        
+        @media (min-width: 768px) {
+            .pricing-section {
+                padding: 6rem 1rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .pricing-section {
+                padding: 8rem 1rem;
+            }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtns = document.querySelectorAll('.toggle-btn');
+            const prices = document.querySelectorAll('.price');
+            const pricePeriods = document.querySelectorAll('.price-period');
+
+            let isYearly = false;
+
+            toggleBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const period = this.getAttribute('data-period');
+                    isYearly = period === 'yearly';
+
+                    toggleBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    prices.forEach(price => {
+                        const monthlyPrice = price.getAttribute('data-monthly');
+                        const yearlyPrice = price.getAttribute('data-yearly');
+                        price.textContent = '$' + (isYearly ? yearlyPrice : monthlyPrice);
+                    });
+
+                    pricePeriods.forEach(period => {
+                        period.textContent = isYearly ? '/year' : '/month';
+                    });
+                });
+            });
+        });
+
+</script>
+</section>
+{% include "partials/locale_widgets.html" %}
+</body>
+</html>

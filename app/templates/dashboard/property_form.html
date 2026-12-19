@@ -1,0 +1,116 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% if prop %}{% trans "Edit property" %}{% else %}{% trans "Add property" %}{% endif %} - Hameeda{% endblock %}
+{% block h1 %}<a href="{% url 'upload_csv_file' %}" style="color:var(--muted)"><i class="fas fa-arrow-left"></i></a> {% if prop %}{% trans "Edit property" %}{% else %}{% trans "Add property" %}{% endif %}{% endblock %}
+{% block css %}<style>
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fg .err{color:var(--red);font-size:12.5px;margin-top:5px}
+.fg input[type=checkbox]{width:auto}
+.drop{border:2px dashed var(--border);border-radius:14px;padding:26px;text-align:center;color:var(--muted);cursor:pointer;position:relative;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--primary);background:var(--glow)}.drop i{font-size:26px;color:var(--primary);margin-bottom:8px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.thumbs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin-top:14px}
+.th{position:relative;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg);aspect-ratio:4/3}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th label{position:absolute;inset-inline:0;bottom:0;background:rgba(2,6,23,.62);color:#fff;font-size:11.5px;padding:5px 8px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.th input:checked~img{opacity:.35}.th .cover{position:absolute;top:6px;inset-inline-start:6px;background:var(--primary);color:#fff;font-size:10.5px;padding:2px 8px;border-radius:99px}
+.th.new .x{position:absolute;top:6px;inset-inline-end:6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(2,6,23,.7);color:#fff;cursor:pointer}
+.cnt2{color:var(--muted);font-size:12.5px;margin-top:10px}.cnt2.bad{color:var(--red);font-weight:600}
+</style>{% endblock %}
+{% block body %}
+<form method="post" enctype="multipart/form-data" id="pf">{% csrf_token %}
+{% if form.non_field_errors %}<div class="flash error"><i class="fas fa-circle-exclamation"></i>{{ form.non_field_errors|join:" " }}</div>{% endif %}
+
+<div class="card">
+  <div class="head"><div class="ico green"><i class="fas fa-house"></i></div><div><h3>{% trans "Property details" %}</h3><p>{% trans "Fill what you know. Only title and price are required." %}</p></div></div>
+  <div class="fg"><label for="id_title">{% trans "Title" %}</label>{{ form.title }}{% for e in form.title.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
+  <div class="fg"><label for="id_description">{% trans "Description" %}</label>{{ form.description }}</div>
+  <div class="two">
+    <div class="fg"><label for="id_listing_type">{% trans "For" %}</label>{{ form.listing_type }}</div>
+    <div class="fg"><label for="id_property_type">{% trans "Type" %}</label>{{ form.property_type }}</div>
+    <div class="fg"><label for="id_status">{% trans "Status" %}</label>{{ form.status }}</div>
+  </div>
+  <div class="two">
+    <div class="fg"><label for="id_price">{% trans "Price" %}</label>{{ form.price }}{% for e in form.price.errors %}<div class="err">{{ e }}</div>{% endfor %}<p class="hint">{% trans "For rent: price per month." %}</p></div>
+    <div class="fg"><label for="id_area_sqft">{% trans "Area (sq ft)" %}</label>{{ form.area_sqft }}{% for e in form.area_sqft.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
+  </div>
+  <div class="two">
+    <div class="fg"><label for="id_bedrooms">{% trans "Bedrooms" %}</label>{{ form.bedrooms }}</div>
+    <div class="fg"><label for="id_bathrooms">{% trans "Bathrooms" %}</label>{{ form.bathrooms }}</div>
+    <div class="fg"><label for="id_parking_spaces">{% trans "Parking spaces" %}</label>{{ form.parking_spaces }}</div>
+    <div class="fg"><label for="id_floor">{% trans "Floor" %}</label>{{ form.floor }}</div>
+    <div class="fg"><label for="id_frontage_ft">{% trans "Frontage (ft)" %}</label>{{ form.frontage_ft }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="head"><div class="ico blue"><i class="fas fa-location-dot"></i></div><div><h3>{% trans "Location" %}</h3></div></div>
+  <div class="fg"><label for="id_address">{% trans "Address" %}</label>{{ form.address }}</div>
+  <div class="two">
+    <div class="fg"><label for="id_city">{% trans "City" %}</label>{{ form.city }}{% for e in form.city.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
+    <div class="fg"><label for="id_state">{% trans "State" %}</label>{{ form.state }}{% for e in form.state.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
+    <div class="fg"><label for="id_country">{% trans "Country" %}</label>{{ form.country }}</div>
+    <div class="fg"><label for="id_pincode">{% trans "Pincode" %}</label>{{ form.pincode }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="head"><div class="ico purple"><i class="fas fa-images"></i></div><div><h3>{% trans "Photos" %}</h3><p>{% blocktrans with n=max_images mb=max_mb %}Up to {{ n }} photos, {{ mb }} MB each (JPG, PNG, WEBP or GIF). The first photo is the cover.{% endblocktrans %}</p></div></div>
+
+  {% if existing %}
+  <div class="thumbs">{% for img in existing %}
+    <div class="th">{% if forloop.first and not form.image_url.value %}<span class="cover">{% trans "Cover" %}</span>{% endif %}
+      <input type="checkbox" name="remove_images" value="{{ img.id }}" id="rm{{ img.id }}" hidden>
+      <img src="{{ img.image.url }}" alt="">
+      <label for="rm{{ img.id }}"><i class="fas fa-trash-can"></i> {% trans "Remove" %}</label></div>{% endfor %}
+  </div>
+  <p class="hint">{% trans "Tick “Remove” on a photo, then press Save, to delete it." %}</p>
+  {% endif %}
+
+  <div class="drop" id="drop" style="margin-top:14px"><div><i class="fas fa-cloud-arrow-up"></i></div>
+    <p><strong>{% trans "Click to choose photos" %}</strong> {% trans "or drag & drop" %}</p>
+    <input type="file" id="files" name="images" accept="image/jpeg,image/png,image/webp,image/gif" multiple></div>
+  <div class="thumbs" id="newThumbs"></div>
+  <div class="cnt2" id="cnt"></div>
+
+  <div class="fg" style="margin-top:18px"><label for="id_image_url"><i class="fas fa-link"></i> {{ form.image_url.label }}</label>{{ form.image_url }}{% for e in form.image_url.errors %}<div class="err">{{ e }}</div>{% endfor %}
+    <p class="hint">{% trans "Only if the photo is already online. Uploaded photos are used when this is empty." %}</p></div>
+</div>
+
+<div class="card">
+  <div class="head"><div class="ico orange"><i class="fas fa-list-check"></i></div><div><h3>{% trans "Extras" %}</h3></div></div>
+  <div class="fg"><label for="id_amenities">{% trans "Amenities" %}</label>{{ form.amenities }}<p class="hint">{% trans "Separate with commas." %}</p></div>
+  <div class="fg"><label for="id_contact_phone">{% trans "Contact phone for this listing" %}</label>{{ form.contact_phone }}<p class="hint">{% trans "Leave empty to use your WhatsApp number." %}</p></div>
+  <div class="tg"><div><b>{% trans "Featured" %}</b><small>{% trans "Show this property first on your public page" %}</small></div><label class="sw">{{ form.is_featured }}<span></span></label></div>
+</div>
+
+<div class="row" style="margin-top:16px;flex-wrap:wrap">
+  <button type="submit" class="btn"><i class="fas fa-save"></i> {% trans "Save" %}</button>
+  <a class="btn o" href="{% url 'upload_csv_file' %}">{% trans "Cancel" %}</a>
+  {% if prop %}<a class="btn o" href="{% url 'property_detail' prop.uuid %}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> {% trans "View public page" %}</a>{% endif %}
+</div>
+</form>
+{% endblock %}
+{% block js %}<script>
+const MAX={{ max_images }},MAXMB={{ max_mb }},HAVE={{ existing|length }};
+const L={many:"{% trans 'Too many photos' as m %}{{ m|escapejs }}",big:"{% trans 'is larger than' as m %}{{ m|escapejs }}",typ:"{% trans 'is not an image we accept' as m %}{{ m|escapejs }}",left:"{% trans 'photo(s) can still be added' as m %}{{ m|escapejs }}"};
+let picked=[];
+const drop=document.getElementById('drop'),files=document.getElementById('files'),nt=document.getElementById('newThumbs'),cnt=document.getElementById('cnt');
+const ok=f=>/^image\/(jpeg|png|webp|gif)$/.test(f.type)&&f.size<=MAXMB*1048576;
+function removedCount(){return document.querySelectorAll('input[name=remove_images]:checked').length}
+function sync(){
+  const dt=new DataTransfer();picked.forEach(f=>dt.items.add(f));files.files=dt.files;
+  nt.innerHTML='';picked.forEach((f,i)=>{const d=document.createElement('div');d.className='th new';
+   d.innerHTML='<img alt=""><button type="button" class="x" aria-label="remove">&times;</button>';d.querySelector('img').src=URL.createObjectURL(f);
+   d.querySelector('button').onclick=()=>{picked.splice(i,1);sync()};nt.appendChild(d)});
+  const left=MAX-HAVE+removedCount()-picked.length;cnt.textContent=left+' '+L.left;cnt.classList.toggle('bad',left<0)}
+function add(list){const msgs=[];
+  [...list].forEach(f=>{if(!ok(f)){msgs.push(f.name+' '+(f.size>MAXMB*1048576?L.big+' '+MAXMB+' MB':L.typ));return}
+    if(picked.length+HAVE-removedCount()>=MAX){if(!msgs.includes(L.many))msgs.push(L.many);return}picked.push(f)});
+  sync();if(msgs.length)alert(msgs.join('\n'))}
+files.addEventListener('change',()=>{add([...files.files].filter(f=>!picked.some(p=>p.name===f.name&&p.size===f.size)))});
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{e.preventDefault();add(e.dataTransfer.files)});
+document.querySelectorAll('input[name=remove_images]').forEach(c=>c.addEventListener('change',sync));
+sync();
+</script>{% endblock %}

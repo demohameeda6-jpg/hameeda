@@ -1,0 +1,2072 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hameeda 1.0\n"
+"Language: pa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app/templates/partials/locale_widgets.html
+msgid "Choose your language"
+msgstr "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ"
+
+#: app/templates/partials/locale_widgets.html
+msgid ""
+"The whole website will be shown in the language you select. You can change "
+"it any time."
+msgstr ""
+"ਪੂਰੀ ਵੈੱਬਸਾਈਟ ਤੁਹਾਡੀ ਚੁਣੀ ਹੋਈ ਭਾਸ਼ਾ ਵਿੱਚ ਦਿਖਾਈ ਜਾਵੇਗੀ। ਤੁਸੀਂ ਇਸਨੂੰ ਕਦੇ ਵੀ "
+"ਬਦਲ ਸਕਦੇ ਹੋ।"
+
+#: app/templates/partials/locale_widgets.html
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Continue"
+msgstr "ਜਾਰੀ ਰੱਖੋ"
+
+#: app/templates/partials/locale_widgets.html
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/settings.html
+msgid "Country"
+msgstr "ਦੇਸ਼"
+
+#: app/templates/partials/locale_widgets.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Language"
+msgstr "ਭਾਸ਼ਾ"
+
+#: app/templates/partials/locale_widgets.html
+msgid "Apply"
+msgstr "ਲਾਗੂ ਕਰੋ"
+
+#: app/templates/partials/locale_widgets.html
+#: app/templates/app/corrections.html app/templates/app/conversations.html
+msgid "Something went wrong. Please try again."
+msgstr "ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+#: app/i18n_config.py app/templates/auth/signup_step1.html
+msgid "India"
+msgstr "ਭਾਰਤ"
+
+#: app/i18n_config.py app/templates/auth/signup_step1.html
+msgid "Dubai"
+msgstr "ਦੁਬਈ"
+
+#: app/views.py
+msgid "Please wait a few seconds before requesting another code."
+msgstr "ਹੋਰ ਕੋਡ ਮੰਗਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਕਿੰਟ ਉਡੀਕ ਕਰੋ।"
+
+#: app/views.py
+msgid "Failed to send OTP"
+msgstr "OTP ਭੇਜਣ ਵਿੱਚ ਅਸਫਲ"
+
+#: app/views.py
+msgid "OTP not found"
+msgstr "OTP ਨਹੀਂ ਮਿਲਿਆ"
+
+#: app/views.py
+msgid "OTP expired"
+msgstr "OTP ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ"
+
+#: app/views.py
+msgid "Too many attempts. Request a new code."
+msgstr "ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੋਸ਼ਿਸ਼ਾਂ। ਨਵਾਂ ਕੋਡ ਮੰਗੋ।"
+
+#: app/views.py app/templates/auth/signup_step1.html
+#: app/templates/auth/login.html
+msgid "Invalid OTP"
+msgstr "ਗਲਤ OTP"
+
+#: app/views.py
+msgid "OTP verified"
+msgstr "OTP ਦੀ ਪੁਸ਼ਟੀ ਹੋ ਗਈ"
+
+#: app/views.py
+msgid "Email is required"
+msgstr "ਈਮੇਲ ਲੋੜੀਂਦੀ ਹੈ"
+
+#: app/views.py
+msgid "Email is already registered"
+msgstr "ਈਮੇਲ ਪਹਿਲਾਂ ਹੀ ਰਜਿਸਟਰ ਹੈ"
+
+#: app/views.py
+msgid "Email already registered"
+msgstr "ਈਮੇਲ ਪਹਿਲਾਂ ਹੀ ਰਜਿਸਟਰ ਹੈ"
+
+#: app/views.py
+msgid "OTP sent successfully"
+msgstr "OTP ਸਫਲਤਾਪੂਰਵਕ ਭੇਜਿਆ ਗਿਆ"
+
+#: app/views.py
+msgid "Email not verified"
+msgstr "ਈਮੇਲ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋਈ"
+
+#: app/views.py
+msgid "Password must be at least 8 characters"
+msgstr "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ"
+
+#: app/views.py
+msgid "Email required"
+msgstr "ਈਮੇਲ ਲੋੜੀਂਦੀ ਹੈ"
+
+#: app/views.py app/views.py
+msgid "Account not found"
+msgstr "ਖਾਤਾ ਨਹੀਂ ਮਿਲਿਆ"
+
+#: app/views.py app/views.py
+msgid "Invalid email or password"
+msgstr "ਗਲਤ ਈਮੇਲ ਜਾਂ ਪਾਸਵਰਡ"
+
+#: app/views.py
+msgid "Please select your country"
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਦੇਸ਼ ਚੁਣੋ"
+
+#: app/views.py
+msgid "Account created"
+msgstr "ਖਾਤਾ ਬਣ ਗਿਆ"
+
+#: app/views.py
+msgid "Invalid country"
+msgstr "ਗਲਤ ਦੇਸ਼"
+
+#: app/views.py
+msgid "Invalid language for this country"
+msgstr "ਇਸ ਦੇਸ਼ ਲਈ ਭਾਸ਼ਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ"
+
+#: app/templates/auth/login.html app/templates/auth/index.html
+msgid "Enter your email"
+msgstr "ਆਪਣੀ ਈਮੇਲ ਦਰਜ ਕਰੋ"
+
+#: app/templates/auth/login.html app/templates/auth/login.html
+#: app/templates/app/thread.html
+msgid "Network error"
+msgstr "ਨੈੱਟਵਰਕ ਗਲਤੀ"
+
+#: app/templates/auth/login.html
+msgid "Enter OTP"
+msgstr "OTP ਦਰਜ ਕਰੋ"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Something went wrong"
+msgstr "ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Error creating account"
+msgstr "ਖਾਤਾ ਬਣਾਉਣ ਵਿੱਚ ਗਲਤੀ"
+
+#: app/templates/auth/login.html
+msgid "Don’t have an account?"
+msgstr "ਖਾਤਾ ਨਹੀਂ ਹੈ?"
+
+#: app/templates/auth/login_with_password.html
+msgid "Don't have an account?"
+msgstr "ਖਾਤਾ ਨਹੀਂ ਹੈ?"
+
+#: app/templates/auth/signup_step1.html
+msgid "Have an account?"
+msgstr "ਕੀ ਤੁਹਾਡਾ ਖਾਤਾ ਹੈ?"
+
+#: app/templates/auth/signup_step1.html
+msgid "or sign up with email"
+msgstr "ਜਾਂ ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਅੱਪ ਕਰੋ"
+
+#: app/templates/auth/login.html
+msgid "or sign in with email"
+msgstr "ਜਾਂ ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ"
+
+#: app/templates/auth/login_with_password.html
+msgid "Welcome back!"
+msgstr "ਵਾਪਸੀ 'ਤੇ ਜੀ ਆਇਆਂ ਨੂੰ!"
+
+#: app/templates/auth/login.html
+msgid "Welcome back! Please sign in to continue"
+msgstr "ਵਾਪਸੀ 'ਤੇ ਜੀ ਆਇਆਂ ਨੂੰ! ਜਾਰੀ ਰੱਖਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਸਾਈਨ ਇਨ ਕਰੋ"
+
+#: app/templates/auth/login_with_password.html
+msgid "Please enter your details"
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਵੇਰਵੇ ਦਰਜ ਕਰੋ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Signup - Hameeda AI"
+msgstr "ਸਾਈਨਅੱਪ - Hameeda AI"
+
+#: app/templates/auth/login_with_password.html
+msgid "Login - Welcome Back"
+msgstr "ਲੌਗਇਨ - ਵਾਪਸੀ 'ਤੇ ਜੀ ਆਇਆਂ ਨੂੰ"
+
+#: app/templates/auth/login.html
+msgid "Login – Hameeda AI"
+msgstr "ਲੌਗਇਨ – Hameeda AI"
+
+#: app/templates/app/overview.html app/templates/dashboard/dashboard.html
+msgid "Dashboard - Hameeda"
+msgstr "ਡੈਸ਼ਬੋਰਡ - Hameeda"
+
+#: app/templates/auth/login_with_password.html
+msgid "Hameeda"
+msgstr "Hameeda"
+
+#: app/templates/auth/login_with_password.html
+msgid "Log in with Google"
+msgstr "Google ਨਾਲ ਲੌਗ ਇਨ ਕਰੋ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Log in"
+msgstr "ਲੌਗ ਇਨ"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Sign in"
+msgstr "ਸਾਈਨ ਇਨ"
+
+#: app/templates/auth/login.html app/templates/auth/index.html
+msgid "Sign up"
+msgstr "ਸਾਈਨ ਅੱਪ"
+
+#: app/templates/auth/login_with_password.html
+msgid "Sign Up"
+msgstr "ਸਾਈਨ ਅੱਪ"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/signup_step1.html
+msgid "SignUp"
+msgstr "ਸਾਈਨ ਅੱਪ"
+
+#: app/templates/auth/login.html
+msgid "Login with password?"
+msgstr "ਪਾਸਵਰਡ ਨਾਲ ਲੌਗਇਨ ਕਰੋ?"
+
+#: app/templates/auth/login_with_password.html
+msgid "Login with OTP"
+msgstr "OTP ਨਾਲ ਲੌਗਇਨ ਕਰੋ"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Send OTP"
+msgstr "OTP ਭੇਜੋ"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Resend Code"
+msgstr "ਕੋਡ ਦੁਬਾਰਾ ਭੇਜੋ"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Experiencing issues receiving the code?"
+msgstr "ਕੋਡ ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਸਮੱਸਿਆ ਆ ਰਹੀ ਹੈ?"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Enter your one-time password"
+msgstr "ਆਪਣਾ ਵਨ-ਟਾਈਮ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "We've sent a code to your email. Please enter it below."
+msgstr ""
+"ਅਸੀਂ ਤੁਹਾਡੀ ਈਮੇਲ 'ਤੇ ਇੱਕ ਕੋਡ ਭੇਜਿਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਹੇਠਾਂ ਦਰਜ ਕਰੋ।"
+
+#: app/templates/auth/signup_step1.html
+msgid "Complete your profile"
+msgstr "ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਪੂਰੀ ਕਰੋ"
+
+#: app/templates/auth/signup_step1.html
+msgid ""
+"You're almost there! Please provide a few more details to set up your "
+"account."
+msgstr ""
+"ਤੁਸੀਂ ਲਗਭਗ ਪੂਰਾ ਕਰ ਲਿਆ ਹੈ! ਆਪਣਾ ਖਾਤਾ ਸੈੱਟ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਹੋਰ ਵੇਰਵੇ "
+"ਦਿਓ।"
+
+#: app/templates/auth/signup_step1.html app/templates/dashboard/settings.html
+msgid "Full name"
+msgstr "ਪੂਰਾ ਨਾਮ"
+
+#: app/templates/auth/signup_step1.html app/templates/dashboard/settings.html
+msgid "Company Name"
+msgstr "ਕੰਪਨੀ ਦਾ ਨਾਮ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Country / Region"
+msgstr "ਦੇਸ਼ / ਖੇਤਰ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Select Country / Region"
+msgstr "ਦੇਸ਼ / ਖੇਤਰ ਚੁਣੋ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Create a Password"
+msgstr "ਪਾਸਵਰਡ ਬਣਾਓ"
+
+#: app/templates/auth/signup_step1.html
+msgid "This password will be used to log in to your account."
+msgstr "ਇਹ ਪਾਸਵਰਡ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਲੌਗ ਇਨ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਵੇਗਾ।"
+
+#: app/templates/auth/signup_step1.html
+msgid "Why are you using it?"
+msgstr "ਤੁਸੀਂ ਇਸਨੂੰ ਕਿਉਂ ਵਰਤ ਰਹੇ ਹੋ?"
+
+#: app/templates/auth/signup_step1.html
+msgid "Select an option"
+msgstr "ਇੱਕ ਵਿਕਲਪ ਚੁਣੋ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Business automation"
+msgstr "ਬਿਜ਼ਨਸ ਆਟੋਮੇਸ਼ਨ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Customer support"
+msgstr "ਗਾਹਕ ਸਹਾਇਤਾ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Internal tools"
+msgstr "ਅੰਦਰੂਨੀ ਟੂਲ"
+
+#: app/templates/auth/signup_step1.html
+msgid "AI experimentation"
+msgstr "AI ਪ੍ਰਯੋਗ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Other"
+msgstr "ਹੋਰ"
+
+#: app/templates/auth/signup_step1.html
+msgid "Start your journey of automation!"
+msgstr "ਆਟੋਮੇਸ਼ਨ ਦੀ ਆਪਣੀ ਯਾਤਰਾ ਸ਼ੁਰੂ ਕਰੋ!"
+
+#: app/templates/auth/signup_step1.html
+msgid ""
+"By creating an account, you agree to our Terms of Service and Privacy Policy"
+msgstr ""
+"ਖਾਤਾ ਬਣਾ ਕੇ, ਤੁਸੀਂ ਸਾਡੀਆਂ ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਗੋਪਨੀਯਤਾ ਨੀਤੀ ਨਾਲ ਸਹਿਮਤ ਹੋ"
+
+#: app/templates/auth/login_with_password.html
+msgid "Terms of Service"
+msgstr "ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ"
+
+#: app/templates/auth/login_with_password.html
+msgid "Privacy Policy"
+msgstr "ਗੋਪਨੀਯਤਾ ਨੀਤੀ"
+
+#: app/templates/auth/signup.html app/templates/auth/login_with_password.html
+msgid "Password"
+msgstr "ਪਾਸਵਰਡ"
+
+#: app/templates/auth/signup_step1.html
+msgid "password"
+msgstr "ਪਾਸਵਰਡ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/signup.html
+msgid "Email"
+msgstr "ਈਮੇਲ"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Email id"
+msgstr "ਈਮੇਲ ਆਈਡੀ"
+
+#: app/templates/auth/index.html app/templates/dashboard/dashboard.html
+msgid "Name"
+msgstr "ਨਾਮ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Secure & Private"
+msgstr "ਸੁਰੱਖਿਅਤ ਅਤੇ ਨਿੱਜੀ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "24/7 availability"
+msgstr "24/7 ਉਪਲਬਧਤਾ"
+
+#: app/templates/auth/index.html app/templates/app/overview.html
+#: app/templates/app/base.html
+msgid "Dashboard"
+msgstr "ਡੈਸ਼ਬੋਰਡ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Welcome back to your dashboard"
+msgstr "ਤੁਹਾਡੇ ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਵਾਪਸੀ 'ਤੇ ਜੀ ਆਇਆਂ ਨੂੰ"
+
+msgid "← Back to Dashboard"
+msgstr "← ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਵਾਪਸ ਜਾਓ"
+
+#: app/templates/app/base.html app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+msgid "Settings"
+msgstr "ਸੈਟਿੰਗਾਂ"
+
+#: app/templates/app/base.html app/templates/dashboard/ai_settings.html
+#: app/templates/dashboard/dashboard.html
+msgid "AI Customization"
+msgstr "AI ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/conversations.html
+msgid "Conversations"
+msgstr "ਗੱਲਬਾਤਾਂ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Total Leads"
+msgstr "ਕੁੱਲ ਲੀਡਾਂ"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/conversations.html
+msgid "Leads"
+msgstr "ਲੀਡਾਂ"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/analytics.html
+msgid "Hot Leads"
+msgstr "ਹੌਟ ਲੀਡਾਂ"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/analytics.html
+msgid "Warm Leads"
+msgstr "ਵਾਰਮ ਲੀਡਾਂ"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/analytics.html
+msgid "Cold Leads"
+msgstr "ਕੋਲਡ ਲੀਡਾਂ"
+
+#: app/templates/app/overview.html app/templates/dashboard/dashboard.html
+msgid "Recent Leads"
+msgstr "ਹਾਲੀਆ ਲੀਡਾਂ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "No leads yet"
+msgstr "ਹਾਲੇ ਤੱਕ ਕੋਈ ਲੀਡ ਨਹੀਂ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "No hot leads yet"
+msgstr "ਹਾਲੇ ਤੱਕ ਕੋਈ ਹੌਟ ਲੀਡ ਨਹੀਂ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Conversion Rate"
+msgstr "ਪਰਿਵਰਤਨ ਦਰ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Conversation Ratio"
+msgstr "ਗੱਲਬਾਤ ਅਨੁਪਾਤ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Avg. Response Time"
+msgstr "ਔਸਤ ਜਵਾਬ ਸਮਾਂ"
+
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+msgid "from last month"
+msgstr "ਪਿਛਲੇ ਮਹੀਨੇ ਤੋਂ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "View Conversation"
+msgstr "ਗੱਲਬਾਤ ਵੇਖੋ"
+
+#: app/templates/app/overview.html app/templates/app/overview.html
+#: app/templates/dashboard/dashboard.html
+msgid "View all"
+msgstr "ਸਭ ਵੇਖੋ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "View Stats"
+msgstr "ਅੰਕੜੇ ਵੇਖੋ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/app/analytics.html
+msgid "Analytics"
+msgstr "ਵਿਸ਼ਲੇਸ਼ਣ"
+
+#: app/templates/app/base.html app/templates/dashboard/dashboard.html
+msgid "Add Ons"
+msgstr "ਐਡ-ਆਨ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Help Center"
+msgstr "ਮਦਦ ਕੇਂਦਰ"
+
+#: app/templates/app/base.html app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/calendar_url.html
+msgid "Calendar"
+msgstr "ਕੈਲੰਡਰ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Scheduled Follow-ups"
+msgstr "ਨਿਰਧਾਰਤ ਫਾਲੋ-ਅੱਪ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "No follow-ups scheduled"
+msgstr "ਕੋਈ ਫਾਲੋ-ਅੱਪ ਨਿਰਧਾਰਤ ਨਹੀਂ"
+
+#: app/templates/app/overview.html app/templates/dashboard/dashboard.html
+msgid "Connected Channels"
+msgstr "ਜੁੜੇ ਹੋਏ ਚੈਨਲ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Available Channels"
+msgstr "ਉਪਲਬਧ ਚੈਨਲ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Choose platforms to connect and automate"
+msgstr "ਕਨੈਕਟ ਅਤੇ ਆਟੋਮੇਟ ਕਰਨ ਲਈ ਪਲੇਟਫਾਰਮ ਚੁਣੋ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Manage Email Channel"
+msgstr "ਈਮੇਲ ਚੈਨਲ ਪ੍ਰਬੰਧਿਤ ਕਰੋ"
+
+#: app/templates/app/connections.html
+#: app/templates/dashboard/gmail_success.html
+#: app/templates/dashboard/dashboard.html
+msgid "Connect Email"
+msgstr "ਈਮੇਲ ਕਨੈਕਟ ਕਰੋ"
+
+#: app/templates/app/connections.html app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/connect_instagram.html
+msgid "Connect Instagram"
+msgstr "ਇੰਸਟਾਗ੍ਰਾਮ ਕਨੈਕਟ ਕਰੋ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "App Password"
+msgstr "ਐਪ ਪਾਸਵਰਡ"
+
+#: app/templates/dashboard/dashboard.html
+msgid ""
+"Your credentials are encrypted and securely stored. We never access your "
+"messages without permission."
+msgstr ""
+"ਤੁਹਾਡੇ ਕ੍ਰੈਡੈਂਸ਼ੀਅਲ ਐਨਕ੍ਰਿਪਟ ਕੀਤੇ ਅਤੇ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਸਟੋਰ ਕੀਤੇ ਗਏ ਹਨ। ਅਸੀਂ"
+" ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਤੋਂ ਬਿਨਾਂ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਕਦੇ ਨਹੀਂ ਵੇਖਦੇ।"
+
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/conversation_detail.html
+#: app/templates/dashboard/connect_instagram.html
+msgid "Instagram"
+msgstr "ਇੰਸਟਾਗ੍ਰਾਮ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "WhatsApp"
+msgstr "ਵਟਸਐਪ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Website Chat"
+msgstr "ਵੈੱਬਸਾਈਟ ਚੈਟ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Social Media"
+msgstr "ਸੋਸ਼ਲ ਮੀਡੀਆ"
+
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+msgid "Coming Soon"
+msgstr "ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Automate DM responses and engage with your followers instantly"
+msgstr "DM ਦੇ ਜਵਾਬ ਆਟੋਮੇਟ ਕਰੋ ਅਤੇ ਆਪਣੇ ਫਾਲੋਅਰਾਂ ਨਾਲ ਤੁਰੰਤ ਜੁੜੋ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Intelligent email responses powered by AI for faster support"
+msgstr "ਤੇਜ਼ ਸਹਾਇਤਾ ਲਈ AI ਦੁਆਰਾ ਸੰਚਾਲਿਤ ਸਮਾਰਟ ਈਮੇਲ ਜਵਾਬ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Automate WhatsApp Business conversations at scale"
+msgstr "WhatsApp Business ਗੱਲਬਾਤਾਂ ਨੂੰ ਵੱਡੇ ਪੱਧਰ 'ਤੇ ਆਟੋਮੇਟ ਕਰੋ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Embed AI-powered chat widget on your website"
+msgstr "ਆਪਣੀ ਵੈੱਬਸਾਈਟ 'ਤੇ AI-ਸੰਚਾਲਿਤ ਚੈਟ ਵਿਜੇਟ ਸ਼ਾਮਲ ਕਰੋ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Auto-reply to DMs"
+msgstr "DM ਦਾ ਆਟੋ-ਜਵਾਬ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Smart auto-replies"
+msgstr "ਸਮਾਰਟ ਆਟੋ-ਜਵਾਬ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Business API integration"
+msgstr "ਬਿਜ਼ਨਸ API ਇੰਟੀਗ੍ਰੇਸ਼ਨ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Template messages"
+msgstr "ਟੈਂਪਲੇਟ ਸੁਨੇਹੇ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Lead qualification"
+msgstr "ਲੀਡ ਯੋਗਤਾ ਨਿਰਧਾਰਨ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Email classification"
+msgstr "ਈਮੇਲ ਵਰਗੀਕਰਨ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Custom signatures"
+msgstr "ਕਸਟਮ ਦਸਤਖਤ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Rich media support"
+msgstr "ਰਿਚ ਮੀਡੀਆ ਸਹਾਇਤਾ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Visitor tracking"
+msgstr "ਵਿਜ਼ਿਟਰ ਟ੍ਰੈਕਿੰਗ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Customizable design"
+msgstr "ਕਸਟਮਾਈਜ਼ ਕਰਨ ਯੋਗ ਡਿਜ਼ਾਈਨ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Easy embed code"
+msgstr "ਆਸਾਨ ਐਮਬੈੱਡ ਕੋਡ"
+
+#: app/templates/dashboard/properties.html
+msgid "Property Manager"
+msgstr "ਪ੍ਰਾਪਰਟੀ ਮੈਨੇਜਰ"
+
+#: app/templates/dashboard/properties.html
+msgid "Products Manager"
+msgstr "ਪ੍ਰੋਡਕਟਸ ਮੈਨੇਜਰ"
+
+#: app/templates/dashboard/properties.html
+msgid "All Properties"
+msgstr "ਸਾਰੀਆਂ ਪ੍ਰਾਪਰਟੀਆਂ"
+
+#: app/templates/dashboard/properties.html
+msgid "Loading properties…"
+msgstr "ਪ੍ਰਾਪਰਟੀਆਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…"
+
+#: app/templates/dashboard/properties.html
+msgid "Upload Property CSV"
+msgstr "ਪ੍ਰਾਪਰਟੀ CSV ਅੱਪਲੋਡ ਕਰੋ"
+
+#: app/templates/dashboard/properties.html
+msgid "Only .csv files are supported"
+msgstr "ਸਿਰਫ਼ .csv ਫਾਈਲਾਂ ਸਮਰਥਿਤ ਹਨ"
+
+#: app/templates/dashboard/properties.html
+msgid "Click to upload"
+msgstr "ਅੱਪਲੋਡ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ"
+
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "or drag & drop"
+msgstr "ਜਾਂ ਡਰੈਗ ਅਤੇ ਡ੍ਰੌਪ ਕਰੋ"
+
+#: app/templates/dashboard/properties.html
+msgid "Upload"
+msgstr "ਅੱਪਲੋਡ"
+
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "Title"
+msgstr "ਸਿਰਲੇਖ"
+
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "Type"
+msgstr "ਕਿਸਮ"
+
+#: app/templates/app/listing_review.html
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "Price"
+msgstr "ਕੀਮਤ"
+
+#: app/templates/agent/edit.html app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "City"
+msgstr "ਸ਼ਹਿਰ"
+
+#: app/templates/app/connections.html app/templates/app/connections.html
+#: app/templates/app/connections.html
+msgid "Status"
+msgstr "ਸਥਿਤੀ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Action"
+msgstr "ਕਾਰਵਾਈ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Date"
+msgstr "ਮਿਤੀ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Channel"
+msgstr "ਚੈਨਲ"
+
+#: app/templates/app/connections.html app/templates/app/connections.html
+#: app/templates/app/base.html
+msgid "Connection"
+msgstr "ਕਨੈਕਸ਼ਨ"
+
+#: app/templates/auth/index.html app/templates/auth/login_with_password.html
+msgid "Contact"
+msgstr "ਸੰਪਰਕ"
+
+#: app/templates/app/connections.html app/templates/app/connections.html
+#: app/templates/app/connections.html
+msgid "Active"
+msgstr "ਸਰਗਰਮ"
+
+#: app/templates/agent/edit.html app/templates/dashboard/property_form.html
+#: app/templates/dashboard/dashboard.html
+msgid "Save"
+msgstr "ਸੇਵ ਕਰੋ"
+
+#: app/templates/app/conversations.html app/templates/app/bookings.html
+#: app/templates/app/connections.html
+msgid "Delete"
+msgstr "ਮਿਟਾਓ"
+
+#: app/templates/app/conversations.html app/templates/app/connections.html
+#: app/templates/app/connections.html
+msgid "Cancel"
+msgstr "ਰੱਦ ਕਰੋ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Manage"
+msgstr "ਪ੍ਰਬੰਧਿਤ ਕਰੋ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Hide"
+msgstr "ਲੁਕਾਓ"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/signup.html
+msgid "Create Account"
+msgstr "ਖਾਤਾ ਬਣਾਓ"
+
+msgid "Canada"
+msgstr "ਕੈਨੇਡਾ"
+
+msgid "United States"
+msgstr "ਸੰਯੁਕਤ ਰਾਜ ਅਮਰੀਕਾ"
+
+msgid "France"
+msgstr "ਫਰਾਂਸ"
+
+#: app/templates/dashboard/settings.html
+msgid "Settings — Hameeda"
+msgstr "ਸੈਟਿੰਗਾਂ — Hameeda"
+
+#: app/templates/dashboard/settings.html
+msgid "Manage your account, country and website language."
+msgstr "ਆਪਣਾ ਖਾਤਾ, ਦੇਸ਼ ਅਤੇ ਵੈੱਬਸਾਈਟ ਦੀ ਭਾਸ਼ਾ ਪ੍ਰਬੰਧਿਤ ਕਰੋ।"
+
+#: app/templates/dashboard/settings.html
+msgid "Account"
+msgstr "ਖਾਤਾ"
+
+msgid "Your profile details"
+msgstr "ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਦੇ ਵੇਰਵੇ"
+
+#: app/templates/auth/signup.html app/templates/dashboard/settings.html
+msgid "Username"
+msgstr "ਯੂਜ਼ਰਨੇਮ"
+
+#: app/templates/dashboard/settings.html
+msgid "Member since"
+msgstr "ਮੈਂਬਰ ਬਣਨ ਦੀ ਮਿਤੀ"
+
+#: app/templates/dashboard/settings.html
+msgid "Country & language"
+msgstr "ਦੇਸ਼ ਅਤੇ ਭਾਸ਼ਾ"
+
+#: app/templates/dashboard/settings.html
+msgid "The whole website is shown in the language you choose."
+msgstr "ਪੂਰੀ ਵੈੱਬਸਾਈਟ ਤੁਹਾਡੀ ਚੁਣੀ ਹੋਈ ਭਾਸ਼ਾ ਵਿੱਚ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ।"
+
+#: app/templates/dashboard/settings.html
+msgid "Session"
+msgstr "ਸੈਸ਼ਨ"
+
+#: app/templates/dashboard/settings.html
+msgid "Sign out of Hameeda on this device."
+msgstr "ਇਸ ਡਿਵਾਈਸ 'ਤੇ Hameeda ਤੋਂ ਸਾਈਨ ਆਊਟ ਕਰੋ।"
+
+#: app/templates/dashboard/settings.html
+msgid "Log out"
+msgstr "ਲੌਗ ਆਊਟ"
+
+#: app/templates/auth/index.html
+msgid "Skip to content"
+msgstr "ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "How it works"
+msgstr "ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "When you step in"
+msgstr "ਤੁਸੀਂ ਕਦੋਂ ਸੰਭਾਲਦੇ ਹੋ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Lead scoring"
+msgstr "ਲੀਡ ਸਕੋਰਿੰਗ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Pricing"
+msgstr "ਕੀਮਤ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Calculators"
+msgstr "ਕੈਲਕੁਲੇਟਰ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Open dashboard"
+msgstr "ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Start free trial"
+msgstr "ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਸ਼ੁਰੂ ਕਰੋ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Capture"
+msgstr "ਫੜੋ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Reply"
+msgstr "ਜਵਾਬ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Qualify"
+msgstr "ਪਰਖੋ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Recommend"
+msgstr "ਸੁਝਾਓ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Book"
+msgstr "ਬੁੱਕ ਕਰੋ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Measure"
+msgstr "ਮਾਪੋ"
+
+#: app/templates/auth/index.html app/templates/app/analytics.html
+msgid "New"
+msgstr "ਨਵਾਂ"
+
+#: app/templates/auth/index.html
+msgid "Visits now sync to Google Calendar"
+msgstr "ਵਿਜ਼ਿਟ ਹੁਣ Google Calendar ਵਿੱਚ ਸਿੰਕ ਹੁੰਦੀਆਂ ਹਨ"
+
+#: app/templates/auth/index.html
+msgid "The AI agent that turns"
+msgstr "ਉਹ AI ਏਜੰਟ ਜੋ"
+
+#: app/templates/auth/index.html
+msgid "property chats into site visits"
+msgstr "ਪ੍ਰਾਪਰਟੀ ਚੈਟਾਂ ਨੂੰ ਸਾਈਟ ਵਿਜ਼ਿਟਾਂ ਵਿੱਚ ਬਦਲਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid ""
+"Connect WhatsApp, Instagram and email once. hameeda replies in seconds in "
+"Hindi, Hinglish or English, sends the right listings and books site visits. "
+"When a buyer is ready to talk price, or it doesn't know an answer, it hands "
+"the chat to you."
+msgstr ""
+"WhatsApp, Instagram ਅਤੇ ਈਮੇਲ ਇੱਕ ਵਾਰ ਜੋੜੋ। hameeda ਹਿੰਦੀ, ਹਿੰਗਲਿਸ਼ ਜਾਂ "
+"ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਸਕਿੰਟਾਂ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦਾ ਹੈ, ਸਹੀ ਲਿਸਟਿੰਗਾਂ ਭੇਜਦਾ ਹੈ ਅਤੇ ਸਾਈਟ "
+"ਵਿਜ਼ਿਟ ਬੁੱਕ ਕਰਦਾ ਹੈ। ਜਦੋਂ ਖਰੀਦਦਾਰ ਕੀਮਤ 'ਤੇ ਗੱਲ ਕਰਨ ਲਈ ਤਿਆਰ ਹੋਵੇ, ਜਾਂ ਉਸਨੂੰ "
+"ਕਿਸੇ ਸਵਾਲ ਦਾ ਜਵਾਬ ਨਾ ਪਤਾ ਹੋਵੇ, ਤਾਂ ਉਹ ਚੈਟ ਤੁਹਾਨੂੰ ਸੌਂਪ ਦਿੰਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Start your 7-day free trial"
+msgstr "ਆਪਣਾ 7-ਦਿਨ ਦਾ ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਸ਼ੁਰੂ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid "See a live conversation"
+msgstr "ਲਾਈਵ ਗੱਲਬਾਤ ਦੇਖੋ"
+
+#: app/templates/auth/index.html
+msgid "Watch hameeda walkthrough"
+msgstr "hameeda ਦਾ ਵਾਕਥਰੂ ਦੇਖੋ"
+
+#: app/templates/auth/index.html
+msgid "No card needed"
+msgstr "ਕਾਰਡ ਦੀ ਲੋੜ ਨਹੀਂ"
+
+#: app/templates/auth/index.html
+msgid "We load your listings for you"
+msgstr "ਤੁਹਾਡੀਆਂ ਲਿਸਟਿੰਗਾਂ ਅਸੀਂ ਲੋਡ ਕਰਦੇ ਹਾਂ"
+
+#: app/templates/auth/index.html
+msgid "Prices in ₹, GST invoice"
+msgstr "ਕੀਮਤਾਂ ₹ ਵਿੱਚ, GST ਇਨਵੌਇਸ"
+
+#: app/templates/auth/index.html
+msgid "New enquiry on WhatsApp"
+msgstr "WhatsApp 'ਤੇ ਨਵੀਂ ਪੁੱਛਗਿੱਛ"
+
+#: app/templates/auth/index.html
+msgid "Aarav: “Any 3 BHK near Golf Course Road?”"
+msgstr "ਆਰਵ: “ਗੋਲਫ਼ ਕੋਰਸ ਰੋਡ ਨੇੜੇ ਕੋਈ 3 BHK ਹੈ?”"
+
+#: app/templates/auth/index.html
+msgid "Priya Nair is now Hot"
+msgstr "ਪ੍ਰਿਆ ਨਾਇਰ ਹੁਣ ਹੌਟ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Budget confirmed, wants a visit this week"
+msgstr "ਬਜਟ ਪੱਕਾ, ਇਸੇ ਹਫ਼ਤੇ ਵਿਜ਼ਿਟ ਚਾਹੁੰਦੀ ਹੈ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Visit booked"
+msgstr "ਵਿਜ਼ਿਟ ਬੁੱਕ ਹੋ ਗਈ"
+
+#: app/templates/auth/index.html
+msgid "Sat 21 Nov, 11:00 AM, added to calendar"
+msgstr "ਸ਼ਨਿ 21 ਨਵੰਬਰ, ਸਵੇਰੇ 11:00, ਕੈਲੰਡਰ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ"
+
+#: app/templates/auth/index.html
+msgid "Works where your buyers already message you"
+msgstr "ਉੱਥੇ ਹੀ ਕੰਮ ਕਰਦਾ ਹੈ ਜਿੱਥੇ ਤੁਹਾਡੇ ਖਰੀਦਦਾਰ ਪਹਿਲਾਂ ਹੀ ਮੈਸੇਜ ਕਰਦੇ ਹਨ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Instagram DMs"
+msgstr "Instagram DM"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Excel, CSV or we load them"
+msgstr "Excel, CSV ਜਾਂ ਅਸੀਂ ਲੋਡ ਕਰੀਏ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Hindi · Hinglish · English"
+msgstr "ਹਿੰਦੀ · ਹਿੰਗਲਿਸ਼ · ਅੰਗਰੇਜ਼ੀ"
+
+#: app/templates/auth/index.html
+msgid "Set it up once. hameeda runs the conversations."
+msgstr "ਇੱਕ ਵਾਰ ਸੈੱਟ ਕਰੋ। ਗੱਲਬਾਤ hameeda ਸੰਭਾਲੇਗਾ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"Connecting your channels takes about ten minutes. Listings take as long as "
+"you want them to: upload a file, or send them to us and our team loads them "
+"for you."
+msgstr ""
+"ਚੈਨਲ ਜੋੜਨ ਵਿੱਚ ਲਗਭਗ ਦਸ ਮਿੰਟ ਲੱਗਦੇ ਹਨ। ਲਿਸਟਿੰਗਾਂ ਵਿੱਚ ਓਨਾ ਹੀ ਸਮਾਂ ਲੱਗਦਾ ਹੈ "
+"ਜਿੰਨਾ ਤੁਸੀਂ ਚਾਹੋ: ਫ਼ਾਈਲ ਅਪਲੋਡ ਕਰੋ, ਜਾਂ ਸਾਨੂੰ ਭੇਜ ਦਿਓ ਅਤੇ ਸਾਡੀ ਟੀਮ ਤੁਹਾਡੇ ਲਈ "
+"ਲੋਡ ਕਰ ਦੇਵੇਗੀ।"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "of 4"
+msgstr "/ 4"
+
+#: app/templates/auth/index.html app/templates/app/connections.html
+msgid "Connect your channels"
+msgstr "ਆਪਣੇ ਚੈਨਲ ਜੋੜੋ"
+
+#: app/templates/auth/index.html
+msgid ""
+"Link WhatsApp, Instagram and Gmail from the Connection page. One account per"
+" channel, and you can disconnect at any time."
+msgstr ""
+"Connection ਪੇਜ ਤੋਂ WhatsApp, Instagram ਅਤੇ Gmail ਜੋੜੋ। ਹਰ ਚੈਨਲ 'ਤੇ ਇੱਕ ਖਾਤਾ,"
+" ਅਤੇ ਤੁਸੀਂ ਕਦੇ ਵੀ ਡਿਸਕਨੈਕਟ ਕਰ ਸਕਦੇ ਹੋ।"
+
+#: app/templates/auth/index.html
+msgid "Secure Google sign-in for Gmail"
+msgstr "Gmail ਲਈ ਸੁਰੱਖਿਅਤ Google ਸਾਈਨ-ਇਨ"
+
+#: app/templates/auth/index.html
+msgid "Instagram professional accounts"
+msgstr "Instagram ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਖਾਤੇ"
+
+#: app/templates/auth/index.html
+msgid "WhatsApp Business app or a dedicated AI number"
+msgstr "WhatsApp Business ਐਪ ਜਾਂ AI ਲਈ ਵੱਖਰਾ ਨੰਬਰ"
+
+#: app/templates/auth/index.html
+msgid "Add your listings"
+msgstr "ਆਪਣੀਆਂ ਲਿਸਟਿੰਗਾਂ ਜੋੜੋ"
+
+#: app/templates/auth/index.html
+msgid ""
+"No CSV? No problem. WhatsApp us your Excel sheet, a PDF price list, photos, "
+"or the links to your 99acres, MagicBricks or Housing.com ads. Our team sets "
+"them up and you approve them before the AI uses them."
+msgstr ""
+"CSV ਨਹੀਂ ਹੈ? ਕੋਈ ਗੱਲ ਨਹੀਂ। ਸਾਨੂੰ WhatsApp 'ਤੇ ਆਪਣੀ Excel ਸ਼ੀਟ, PDF ਕੀਮਤ "
+"ਸੂਚੀ, ਫ਼ੋਟੋਆਂ, ਜਾਂ ਆਪਣੇ 99acres, MagicBricks ਜਾਂ Housing.com ਇਸ਼ਤਿਹਾਰਾਂ ਦੇ "
+"ਲਿੰਕ ਭੇਜੋ। ਸਾਡੀ ਟੀਮ ਉਹਨਾਂ ਨੂੰ ਸੈੱਟ ਕਰਦੀ ਹੈ ਅਤੇ AI ਦੇ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ "
+"ਮਨਜ਼ੂਰੀ ਦਿੰਦੇ ਹੋ।"
+
+#: app/templates/auth/index.html
+msgid "Our team loads your listings for you"
+msgstr "ਸਾਡੀ ਟੀਮ ਤੁਹਾਡੀਆਂ ਲਿਸਟਿੰਗਾਂ ਲੋਡ ਕਰਦੀ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "You approve every listing before the AI uses it"
+msgstr "AI ਦੇ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਲਿਸਟਿੰਗ ਤੁਸੀਂ ਮਨਜ਼ੂਰ ਕਰਦੇ ਹੋ"
+
+#: app/templates/auth/index.html
+msgid "Or upload a CSV, or add one at a time with photos"
+msgstr "ਜਾਂ CSV ਅਪਲੋਡ ਕਰੋ, ਜਾਂ ਫ਼ੋਟੋਆਂ ਨਾਲ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਜੋੜੋ"
+
+#: app/templates/auth/index.html
+msgid "Make the AI yours"
+msgstr "AI ਨੂੰ ਆਪਣਾ ਬਣਾਓ"
+
+#: app/templates/auth/index.html
+msgid ""
+"Give the assistant a name, a tone and an email signature. Add personality "
+"traits and rules it must always follow."
+msgstr ""
+"ਅਸਿਸਟੈਂਟ ਨੂੰ ਨਾਮ, ਟੋਨ ਅਤੇ ਈਮੇਲ ਦਸਤਖ਼ਤ ਦਿਓ। ਸ਼ਖ਼ਸੀਅਤ ਦੇ ਗੁਣ ਅਤੇ ਉਹ ਨਿਯਮ ਜੋੜੋ "
+"ਜਿਨ੍ਹਾਂ ਦੀ ਉਸਨੂੰ ਹਮੇਸ਼ਾ ਪਾਲਣਾ ਕਰਨੀ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "8 response tones"
+msgstr "ਜਵਾਬ ਦੇ 8 ਟੋਨ"
+
+#: app/templates/auth/index.html
+msgid "Concise, balanced or detailed replies"
+msgstr "ਛੋਟੇ, ਸੰਤੁਲਿਤ ਜਾਂ ਵਿਸਤ੍ਰਿਤ ਜਵਾਬ"
+
+#: app/templates/auth/index.html
+msgid "Greetings, follow-ups and emoji on or off"
+msgstr "ਸਵਾਗਤ, ਫ਼ਾਲੋ-ਅੱਪ ਅਤੇ ਇਮੋਜੀ ਚਾਲੂ ਜਾਂ ਬੰਦ"
+
+#: app/templates/auth/index.html
+msgid "Watch it sell"
+msgstr "ਇਸਨੂੰ ਵੇਚਦੇ ਹੋਏ ਦੇਖੋ"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda replies, recommends, follows up, scores every lead and books visits "
+"into your calendar. You see it all happen live."
+msgstr ""
+"hameeda ਜਵਾਬ ਦਿੰਦਾ ਹੈ, ਸੁਝਾਅ ਦਿੰਦਾ ਹੈ, ਫ਼ਾਲੋ-ਅੱਪ ਕਰਦਾ ਹੈ, ਹਰ ਲੀਡ ਨੂੰ ਸਕੋਰ "
+"ਕਰਦਾ ਹੈ ਅਤੇ ਵਿਜ਼ਿਟਾਂ ਤੁਹਾਡੇ ਕੈਲੰਡਰ ਵਿੱਚ ਬੁੱਕ ਕਰਦਾ ਹੈ। ਤੁਸੀਂ ਇਹ ਸਭ ਲਾਈਵ ਹੁੰਦਾ"
+" ਦੇਖਦੇ ਹੋ।"
+
+#: app/templates/auth/index.html
+msgid "Every action logged in the dashboard"
+msgstr "ਹਰ ਕਾਰਵਾਈ ਡੈਸ਼ਬੋਰਡ ਵਿੱਚ ਦਰਜ"
+
+#: app/templates/auth/index.html
+msgid "Reply yourself and the AI goes quiet on that chat"
+msgstr "ਤੁਸੀਂ ਖੁਦ ਜਵਾਬ ਦਿਓ ਤਾਂ ਉਸ ਚੈਟ 'ਤੇ AI ਚੁੱਪ ਹੋ ਜਾਂਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Price talks, complaints and unknown answers come to you"
+msgstr "ਕੀਮਤ ਦੀ ਗੱਲ, ਸ਼ਿਕਾਇਤਾਂ ਅਤੇ ਅਣਜਾਣ ਸਵਾਲ ਤੁਹਾਡੇ ਕੋਲ ਆਉਂਦੇ ਹਨ"
+
+#: app/templates/auth/index.html
+msgid "See it in action"
+msgstr "ਇਸਨੂੰ ਕੰਮ ਕਰਦੇ ਦੇਖੋ"
+
+#: app/templates/auth/index.html
+msgid "Watch a buyer go from “hi” to a booked visit."
+msgstr "ਦੇਖੋ ਕਿਵੇਂ ਇੱਕ ਖਰੀਦਦਾਰ “ਹਾਏ” ਤੋਂ ਬੁੱਕ ਕੀਤੀ ਵਿਜ਼ਿਟ ਤੱਕ ਪਹੁੰਚਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"Pick a channel. On the right you can see what the AI picked up from each "
+"message and why the lead's score changed."
+msgstr ""
+"ਇੱਕ ਚੈਨਲ ਚੁਣੋ। ਸੱਜੇ ਪਾਸੇ ਤੁਸੀਂ ਦੇਖ ਸਕਦੇ ਹੋ ਕਿ AI ਨੇ ਹਰ ਮੈਸੇਜ ਤੋਂ ਕੀ ਸਮਝਿਆ "
+"ਅਤੇ ਲੀਡ ਦਾ ਸਕੋਰ ਕਿਉਂ ਬਦਲਿਆ।"
+
+#: app/templates/auth/index.html
+msgid "Buying a flat"
+msgstr "ਫ਼ਲੈਟ ਖਰੀਦਣਾ"
+
+#: app/templates/auth/index.html
+msgid "Renting a home"
+msgstr "ਘਰ ਕਿਰਾਏ 'ਤੇ ਲੈਣਾ"
+
+#: app/templates/auth/index.html
+msgid "Investor enquiry"
+msgstr "ਨਿਵੇਸ਼ਕ ਦੀ ਪੁੱਛਗਿੱਛ"
+
+#: app/templates/auth/index.html app/templates/agent/edit.html
+#: app/templates/dashboard/calendar_url.html
+msgid "Live"
+msgstr "ਲਾਈਵ"
+
+#: app/templates/auth/index.html
+msgid "What the AI understood"
+msgstr "AI ਨੇ ਕੀ ਸਮਝਿਆ"
+
+#: app/templates/auth/index.html
+msgid "Greeted"
+msgstr "ਸਵਾਗਤ"
+
+#: app/templates/auth/index.html
+msgid "Qualified"
+msgstr "ਪਰਖਿਆ ਗਿਆ"
+
+#: app/templates/auth/index.html
+msgid "Recommended"
+msgstr "ਸੁਝਾਇਆ ਗਿਆ"
+
+#: app/templates/auth/index.html
+msgid "Booked"
+msgstr "ਬੁੱਕ ਹੋਇਆ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Cold"
+msgstr "ਕੋਲਡ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Hot"
+msgstr "ਹੌਟ"
+
+#: app/templates/auth/index.html
+msgid "Warm"
+msgstr "ਵਾਰਮ"
+
+#: app/templates/auth/index.html
+msgid "Actions taken"
+msgstr "ਕੀਤੀਆਂ ਕਾਰਵਾਈਆਂ"
+
+#: app/templates/auth/index.html
+msgid "Step 1 of 6"
+msgstr "ਪੜਾਅ 1 / 6"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Step 2 of 6"
+msgstr "ਪੜਾਅ 2 / 6"
+
+#: app/templates/auth/index.html
+msgid "Step 3 of 6"
+msgstr "ਪੜਾਅ 3 / 6"
+
+#: app/templates/auth/index.html
+msgid "Step 4 of 6"
+msgstr "ਪੜਾਅ 4 / 6"
+
+#: app/templates/auth/index.html
+msgid "Step 5 of 6"
+msgstr "ਪੜਾਅ 5 / 6"
+
+#: app/templates/auth/index.html
+msgid "Step 6 of 6"
+msgstr "ਪੜਾਅ 6 / 6"
+
+#: app/templates/auth/index.html
+msgid "Three inboxes. One agent that never misses a message."
+msgstr "ਤਿੰਨ ਇਨਬਾਕਸ। ਇੱਕ ਏਜੰਟ ਜੋ ਕੋਈ ਮੈਸੇਜ ਨਹੀਂ ਛੱਡਦਾ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"Buyers message at midnight, on Sundays, in the middle of your site visits. "
+"hameeda sits across all your channels, knows every listing you have, and "
+"answers the way your best salesperson would."
+msgstr ""
+"ਖਰੀਦਦਾਰ ਅੱਧੀ ਰਾਤ ਨੂੰ, ਐਤਵਾਰ ਨੂੰ, ਤੁਹਾਡੀਆਂ ਸਾਈਟ ਵਿਜ਼ਿਟਾਂ ਦੇ ਵਿਚਕਾਰ ਮੈਸੇਜ ਕਰਦੇ"
+" ਹਨ। hameeda ਤੁਹਾਡੇ ਸਾਰੇ ਚੈਨਲਾਂ 'ਤੇ ਮੌਜੂਦ ਰਹਿੰਦਾ ਹੈ, ਤੁਹਾਡੀ ਹਰ ਲਿਸਟਿੰਗ ਜਾਣਦਾ"
+" ਹੈ, ਅਤੇ ਉਸੇ ਤਰ੍ਹਾਂ ਜਵਾਬ ਦਿੰਦਾ ਹੈ ਜਿਵੇਂ ਤੁਹਾਡਾ ਸਭ ਤੋਂ ਵਧੀਆ ਸੇਲਜ਼ਪਰਸਨ ਦਿੰਦਾ।"
+
+#: app/templates/auth/index.html
+msgid "“Is the 2 BHK still available?”"
+msgstr "“ਕੀ 2 BHK ਹਾਲੇ ਵੀ ਉਪਲਬਧ ਹੈ?”"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Connected"
+msgstr "ਜੁੜਿਆ ਹੋਇਆ"
+
+#: app/templates/auth/index.html
+msgid "“Price for the villa? 🏡”"
+msgstr "“ਵਿਲਾ ਦੀ ਕੀਮਤ? 🏡”"
+
+#: app/templates/auth/index.html
+msgid "“Please share the brochure”"
+msgstr "“ਕਿਰਪਾ ਕਰਕੇ ਬ੍ਰੋਸ਼ਰ ਭੇਜੋ”"
+
+#: app/templates/auth/index.html
+msgid "listening"
+msgstr "ਸੁਣ ਰਿਹਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Replied in 3s"
+msgstr "3 ਸਕਿੰਟ ਵਿੱਚ ਜਵਾਬ"
+
+#: app/templates/auth/index.html
+msgid "In the buyer's language"
+msgstr "ਖਰੀਦਦਾਰ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ"
+
+#: app/templates/auth/index.html
+msgid "Homes suggested"
+msgstr "ਸੁਝਾਏ ਗਏ ਘਰ"
+
+#: app/templates/auth/index.html
+msgid "Matched to budget"
+msgstr "ਬਜਟ ਅਨੁਸਾਰ"
+
+#: app/templates/auth/index.html
+msgid "Lead scored"
+msgstr "ਲੀਡ ਸਕੋਰ ਹੋਈ"
+
+#: app/templates/auth/index.html
+msgid "Hot, Warm or Cold"
+msgstr "ਹੌਟ, ਵਾਰਮ ਜਾਂ ਕੋਲਡ"
+
+#: app/templates/auth/index.html
+msgid "On Google Calendar"
+msgstr "Google Calendar 'ਤੇ"
+
+#: app/templates/auth/index.html
+msgid "Gmail in about a minute"
+msgstr "Gmail ਲਗਭਗ ਇੱਕ ਮਿੰਟ ਵਿੱਚ"
+
+#: app/templates/auth/index.html
+msgid "Secure Google sign-in. No password is shared."
+msgstr "ਸੁਰੱਖਿਅਤ Google ਸਾਈਨ-ਇਨ। ਕੋਈ ਪਾਸਵਰਡ ਸਾਂਝਾ ਨਹੀਂ ਹੁੰਦਾ।"
+
+#: app/templates/auth/index.html
+msgid "Instagram in two"
+msgstr "Instagram ਦੋ ਮਿੰਟ ਵਿੱਚ"
+
+#: app/templates/auth/index.html
+msgid "Connect your professional account and DMs are answered automatically."
+msgstr "ਆਪਣਾ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਖਾਤਾ ਜੋੜੋ ਅਤੇ DM ਦਾ ਜਵਾਬ ਆਪਣੇ ਆਪ ਜਾਵੇਗਾ।"
+
+#: app/templates/auth/index.html
+msgid "WhatsApp in three"
+msgstr "WhatsApp ਤਿੰਨ ਮਿੰਟ ਵਿੱਚ"
+
+#: app/templates/auth/index.html
+msgid ""
+"Use the WhatsApp Business app and the AI on the same number, or a dedicated "
+"one."
+msgstr ""
+"WhatsApp Business ਐਪ ਅਤੇ AI ਨੂੰ ਇੱਕੋ ਨੰਬਰ 'ਤੇ ਚਲਾਓ, ਜਾਂ ਵੱਖਰੇ ਨੰਬਰ 'ਤੇ।"
+
+#: app/templates/auth/index.html
+msgid "Replies that sound like your business."
+msgstr "ਅਜਿਹੇ ਜਵਾਬ ਜੋ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਵਰਗੇ ਲੱਗਣ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"These are the same settings you get in the dashboard. Change the name, tone "
+"or length and the reply to a real buyer question rewrites itself."
+msgstr ""
+"ਇਹ ਉਹੀ ਸੈਟਿੰਗਾਂ ਹਨ ਜੋ ਤੁਹਾਨੂੰ ਡੈਸ਼ਬੋਰਡ ਵਿੱਚ ਮਿਲਦੀਆਂ ਹਨ। ਨਾਮ, ਟੋਨ ਜਾਂ ਲੰਬਾਈ "
+"ਬਦਲੋ ਅਤੇ ਅਸਲ ਖਰੀਦਦਾਰ ਦੇ ਸਵਾਲ ਦਾ ਜਵਾਬ ਆਪਣੇ ਆਪ ਦੁਬਾਰਾ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "How the agent introduces itself"
+msgstr "ਏਜੰਟ ਆਪਣੀ ਜਾਣ-ਪਛਾਣ ਕਿਵੇਂ ਕਰਾਉਂਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Tone"
+msgstr "ਟੋਨ"
+
+#: app/templates/auth/index.html
+msgid "Warm, approachable and conversational"
+msgstr "ਨਿੱਘਾ, ਸਹਿਜ ਅਤੇ ਗੱਲਬਾਤ ਵਾਲਾ"
+
+#: app/templates/auth/index.html
+msgid "Length"
+msgstr "ਲੰਬਾਈ"
+
+#: app/templates/auth/index.html
+msgid "How much detail goes into each reply"
+msgstr "ਹਰ ਜਵਾਬ ਵਿੱਚ ਕਿੰਨਾ ਵੇਰਵਾ ਹੋਵੇ"
+
+#: app/templates/auth/index.html
+msgid "Concise"
+msgstr "ਛੋਟਾ"
+
+#: app/templates/auth/index.html
+msgid "Balanced"
+msgstr "ਸੰਤੁਲਿਤ"
+
+#: app/templates/auth/index.html
+msgid "Detailed"
+msgstr "ਵਿਸਤ੍ਰਿਤ"
+
+#: app/templates/auth/index.html
+msgid "Behaviour"
+msgstr "ਵਿਹਾਰ"
+
+#: app/templates/auth/index.html
+msgid "Small touches you can switch off"
+msgstr "ਛੋਟੀਆਂ ਗੱਲਾਂ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ"
+
+#: app/templates/auth/index.html
+msgid "Greeting"
+msgstr "ਸਵਾਗਤ"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/app/overview.html
+msgid "Follow-ups"
+msgstr "ਫ਼ਾਲੋ-ਅੱਪ"
+
+#: app/templates/auth/index.html
+msgid "Emojis"
+msgstr "ਇਮੋਜੀ"
+
+#: app/templates/auth/index.html
+msgid "Email signature"
+msgstr "ਈਮੇਲ ਦਸਤਖ਼ਤ"
+
+#: app/templates/auth/index.html
+msgid "Added to the first email reply"
+msgstr "ਪਹਿਲੇ ਈਮੇਲ ਜਵਾਬ ਵਿੱਚ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Rules"
+msgstr "ਨਿਯਮ"
+
+#: app/templates/auth/index.html
+msgid "Lines the agent never crosses"
+msgstr "ਉਹ ਹੱਦਾਂ ਜਿਨ੍ਹਾਂ ਨੂੰ ਏਜੰਟ ਕਦੇ ਪਾਰ ਨਹੀਂ ਕਰਦਾ"
+
+#: app/templates/auth/index.html
+msgid "Never confirm a final price without the owner's approval."
+msgstr "ਮਾਲਕ ਦੀ ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਿਨਾਂ ਕਦੇ ਵੀ ਅੰਤਿਮ ਕੀਮਤ ਪੱਕੀ ਨਾ ਕਰੋ।"
+
+#: app/templates/auth/index.html
+msgid "Speaks your buyer's language. All of them."
+msgstr "ਤੁਹਾਡੇ ਖਰੀਦਦਾਰ ਦੀ ਭਾਸ਼ਾ ਬੋਲਦਾ ਹੈ। ਹਰ ਭਾਸ਼ਾ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda detects the language each buyer writes in and replies in it, "
+"Hinglish included, with the tone you set."
+msgstr ""
+"hameeda ਪਛਾਣਦਾ ਹੈ ਕਿ ਹਰ ਖਰੀਦਦਾਰ ਕਿਸ ਭਾਸ਼ਾ ਵਿੱਚ ਲਿਖ ਰਿਹਾ ਹੈ ਅਤੇ ਉਸੇ ਵਿੱਚ, "
+"ਤੁਹਾਡੇ ਤੈਅ ਕੀਤੇ ਟੋਨ ਨਾਲ, ਜਵਾਬ ਦਿੰਦਾ ਹੈ, ਹਿੰਗਲਿਸ਼ ਵੀ।"
+
+#: app/templates/auth/index.html
+msgid "Buyer writes"
+msgstr "ਖਰੀਦਦਾਰ ਲਿਖਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Detected: English"
+msgstr "ਪਛਾਣੀ ਗਈ: ਅੰਗਰੇਜ਼ੀ"
+
+#: app/templates/auth/index.html
+msgid "hameeda replies"
+msgstr "hameeda ਜਵਾਬ ਦਿੰਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Know who's ready to buy before you pick up the phone."
+msgstr "ਫ਼ੋਨ ਚੁੱਕਣ ਤੋਂ ਪਹਿਲਾਂ ਜਾਣੋ ਕਿ ਕੌਣ ਖਰੀਦਣ ਲਈ ਤਿਆਰ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda reads the whole conversation, not just the last message. Each buying"
+" signal adds to the score, and the lead lands in Hot, Warm or Cold. Pick a "
+"lead to see why it scored the way it did."
+msgstr ""
+"hameeda ਸਿਰਫ਼ ਆਖਰੀ ਮੈਸੇਜ ਨਹੀਂ, ਪੂਰੀ ਗੱਲਬਾਤ ਪੜ੍ਹਦਾ ਹੈ। ਖਰੀਦਣ ਦਾ ਹਰ ਸੰਕੇਤ ਸਕੋਰ"
+" ਵਧਾਉਂਦਾ ਹੈ, ਅਤੇ ਲੀਡ ਹੌਟ, ਵਾਰਮ ਜਾਂ ਕੋਲਡ ਵਿੱਚ ਜਾਂਦੀ ਹੈ। ਕੋਈ ਲੀਡ ਚੁਣੋ ਅਤੇ ਦੇਖੋ"
+" ਕਿ ਉਸਨੂੰ ਇਹ ਸਕੋਰ ਕਿਉਂ ਮਿਲਿਆ।"
+
+#: app/templates/auth/index.html
+msgid "Reads the conversation"
+msgstr "ਗੱਲਬਾਤ ਪੜ੍ਹਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Weighs each signal"
+msgstr "ਹਰ ਸੰਕੇਤ ਨੂੰ ਤੋਲਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Scores and sorts"
+msgstr "ਸਕੋਰ ਕਰਦਾ ਹੈ ਅਤੇ ਛਾਂਟਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Call these today"
+msgstr "ਇਹਨਾਂ ਨੂੰ ਅੱਜ ਕਾਲ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid "hameeda keeps nurturing"
+msgstr "hameeda ਸੰਪਰਕ ਬਣਾਈ ਰੱਖਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Gentle follow-ups later"
+msgstr "ਬਾਅਦ ਵਿੱਚ ਹਲਕੇ ਫ਼ਾਲੋ-ਅੱਪ"
+
+#: app/templates/auth/index.html
+msgid "Add your listings once. hameeda recommends the right one every time."
+msgstr ""
+"ਆਪਣੀਆਂ ਲਿਸਟਿੰਗਾਂ ਇੱਕ ਵਾਰ ਜੋੜੋ। hameeda ਹਰ ਵਾਰ ਸਹੀ ਪ੍ਰਾਪਰਟੀ ਸੁਝਾਉਂਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"Your inventory becomes the AI's knowledge. It matches budget, area, type and"
+" size to each buyer and shares only the properties that fit."
+msgstr ""
+"ਤੁਹਾਡੀ ਇਨਵੈਂਟਰੀ AI ਦਾ ਗਿਆਨ ਬਣ ਜਾਂਦੀ ਹੈ। ਇਹ ਹਰ ਖਰੀਦਦਾਰ ਦੇ ਬਜਟ, ਇਲਾਕੇ, ਕਿਸਮ "
+"ਅਤੇ ਆਕਾਰ ਨਾਲ ਮੇਲ ਕਰਦਾ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਉਹੀ ਪ੍ਰਾਪਰਟੀਆਂ ਭੇਜਦਾ ਹੈ ਜੋ ਢੁਕਵੀਆਂ ਹੋਣ।"
+
+#: app/templates/auth/index.html
+msgid "Public profile"
+msgstr "ਪਬਲਿਕ ਪ੍ਰੋਫ਼ਾਈਲ"
+
+#: app/templates/auth/index.html
+msgid "A shareable page that works like a storefront."
+msgstr "ਇੱਕ ਸਾਂਝਾ ਕਰਨ ਯੋਗ ਪੇਜ ਜੋ ਦੁਕਾਨ ਵਾਂਗ ਕੰਮ ਕਰਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"Every dealer gets a public page with all live listings, filters for sale and"
+" rent, a map on every property, WhatsApp and call buttons, and a call-back "
+"form. Enquiries from it land in the same inbox, where hameeda picks them up."
+msgstr ""
+"ਹਰ ਡੀਲਰ ਨੂੰ ਇੱਕ ਪਬਲਿਕ ਪੇਜ ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਸਾਰੀਆਂ ਲਾਈਵ ਲਿਸਟਿੰਗਾਂ, ਵਿਕਰੀ ਅਤੇ"
+" ਕਿਰਾਏ ਦੇ ਫ਼ਿਲਟਰ, ਹਰ ਪ੍ਰਾਪਰਟੀ 'ਤੇ ਨਕਸ਼ਾ, WhatsApp ਅਤੇ ਕਾਲ ਬਟਨ, ਅਤੇ ਕਾਲ-ਬੈਕ "
+"ਫ਼ਾਰਮ ਹੁੰਦਾ ਹੈ। ਉੱਥੋਂ ਆਈ ਪੁੱਛਗਿੱਛ ਉਸੇ ਇਨਬਾਕਸ ਵਿੱਚ ਆਉਂਦੀ ਹੈ, ਜਿੱਥੇ hameeda "
+"ਉਹਨਾਂ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Listings, areas, experience and reviews"
+msgstr "ਲਿਸਟਿੰਗਾਂ, ਇਲਾਕੇ, ਤਜਰਬਾ ਅਤੇ ਰਿਵਿਊ"
+
+#: app/templates/auth/index.html
+msgid "Estimated EMI on every property"
+msgstr "ਹਰ ਪ੍ਰਾਪਰਟੀ 'ਤੇ ਅੰਦਾਜ਼ਨ EMI"
+
+#: app/templates/auth/index.html
+msgid "Share it on Instagram, WhatsApp or your website"
+msgstr "ਇਸਨੂੰ Instagram, WhatsApp ਜਾਂ ਆਪਣੀ ਵੈੱਬਸਾਈਟ 'ਤੇ ਸਾਂਝਾ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid "Visits and meetings, booked inside the chat."
+msgstr "ਵਿਜ਼ਿਟਾਂ ਅਤੇ ਮੀਟਿੰਗਾਂ, ਚੈਟ ਦੇ ਅੰਦਰ ਹੀ ਬੁੱਕ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"When a buyer wants to see a property, hameeda asks for the day, time and "
+"name, checks your calendar and confirms. The visit shows up in Booking Meets"
+" and in Google Calendar."
+msgstr ""
+"ਜਦੋਂ ਕੋਈ ਖਰੀਦਦਾਰ ਪ੍ਰਾਪਰਟੀ ਦੇਖਣਾ ਚਾਹੁੰਦਾ ਹੈ, ਤਾਂ hameeda ਦਿਨ, ਸਮਾਂ ਅਤੇ ਨਾਮ "
+"ਪੁੱਛਦਾ ਹੈ, ਤੁਹਾਡਾ ਕੈਲੰਡਰ ਜਾਂਚਦਾ ਹੈ ਅਤੇ ਪੱਕਾ ਕਰਦਾ ਹੈ। ਵਿਜ਼ਿਟ Booking Meets "
+"ਅਤੇ Google Calendar ਵਿੱਚ ਦਿਖਦੀ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Never double-booked."
+msgstr "ਕਦੇ ਡਬਲ-ਬੁਕਿੰਗ ਨਹੀਂ।"
+
+#: app/templates/auth/index.html
+msgid "hameeda checks your Google Calendar first and only offers free slots."
+msgstr ""
+"hameeda ਪਹਿਲਾਂ ਤੁਹਾਡਾ Google Calendar ਜਾਂਚਦਾ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਖਾਲੀ ਸਲਾਟ ਦਿੰਦਾ "
+"ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Stays in sync."
+msgstr "ਹਮੇਸ਼ਾ ਸਿੰਕ ਵਿੱਚ।"
+
+#: app/templates/auth/index.html
+msgid "Reschedules move on your calendar. Cancellations disappear."
+msgstr ""
+"ਦੁਬਾਰਾ ਤੈਅ ਹੋਈਆਂ ਵਿਜ਼ਿਟਾਂ ਕੈਲੰਡਰ ਵਿੱਚ ਖਿਸਕ ਜਾਂਦੀਆਂ ਹਨ। ਰੱਦ ਵਿਜ਼ਿਟਾਂ ਹਟ "
+"ਜਾਂਦੀਆਂ ਹਨ।"
+
+#: app/templates/auth/index.html
+msgid "Reminders go out for you."
+msgstr "ਰਿਮਾਈਂਡਰ ਤੁਹਾਡੇ ਵੱਲੋਂ ਜਾਂਦੇ ਹਨ।"
+
+#: app/templates/auth/index.html
+msgid "Buyers get a reminder before the visit, so fewer no-shows."
+msgstr ""
+"ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਵਿਜ਼ਿਟ ਤੋਂ ਪਹਿਲਾਂ ਰਿਮਾਈਂਡਰ ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ ਘੱਟ ਲੋਕ ਗੈਰਹਾਜ਼ਰ "
+"ਰਹਿੰਦੇ ਹਨ।"
+
+#: app/templates/auth/index.html
+msgid "Your hours."
+msgstr "ਤੁਹਾਡੇ ਘੰਟੇ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"Visits are offered between 9:00 and 20:00, or share your own booking page."
+msgstr ""
+"ਵਿਜ਼ਿਟਾਂ 9:00 ਤੋਂ 20:00 ਵਿਚਕਾਰ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਜਾਂ ਆਪਣਾ ਬੁਕਿੰਗ ਪੇਜ ਸਾਂਝਾ"
+" ਕਰੋ।"
+
+#: app/templates/auth/index.html
+msgid "Analytics that tell you where your next deal comes from."
+msgstr "ਐਨਾਲਿਟਿਕਸ ਜੋ ਦੱਸਦੇ ਹਨ ਕਿ ਤੁਹਾਡੀ ਅਗਲੀ ਡੀਲ ਕਿੱਥੋਂ ਆਵੇਗੀ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"Message volume by channel, reply rate, lead quality and your busiest days, "
+"for the last 7, 14, 30 or 90 days. Try the range buttons."
+msgstr ""
+"ਪਿਛਲੇ 7, 14, 30 ਜਾਂ 90 ਦਿਨਾਂ ਲਈ ਚੈਨਲ ਅਨੁਸਾਰ ਮੈਸੇਜ, ਜਵਾਬ ਦਰ, ਲੀਡ ਦੀ ਗੁਣਵੱਤਾ "
+"ਅਤੇ ਤੁਹਾਡੇ ਸਭ ਤੋਂ ਰੁੱਝੇ ਦਿਨ। ਰੇਂਜ ਬਟਨ ਅਜ਼ਮਾਓ।"
+
+#: app/templates/auth/index.html
+msgid "Spot your busiest days"
+msgstr "ਆਪਣੇ ਸਭ ਤੋਂ ਰੁੱਝੇ ਦਿਨ ਪਛਾਣੋ"
+
+#: app/templates/auth/index.html
+msgid "See exactly when buyers message, and plan your site visits around it."
+msgstr ""
+"ਦੇਖੋ ਕਿ ਖਰੀਦਦਾਰ ਠੀਕ ਕਦੋਂ ਮੈਸੇਜ ਕਰਦੇ ਹਨ, ਅਤੇ ਉਸੇ ਹਿਸਾਬ ਨਾਲ ਸਾਈਟ ਵਿਜ਼ਿਟਾਂ ਦੀ "
+"ਯੋਜਨਾ ਬਣਾਓ।"
+
+#: app/templates/auth/index.html
+msgid "Know which channel sells"
+msgstr "ਜਾਣੋ ਕਿਹੜਾ ਚੈਨਲ ਵੇਚਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Compare WhatsApp, Instagram and email by volume and lead quality."
+msgstr ""
+"WhatsApp, Instagram ਅਤੇ ਈਮੇਲ ਦੀ ਤੁਲਨਾ ਮੈਸੇਜਾਂ ਦੀ ਗਿਣਤੀ ਅਤੇ ਲੀਡ ਦੀ ਗੁਣਵੱਤਾ "
+"ਨਾਲ ਕਰੋ।"
+
+#: app/templates/auth/index.html
+msgid "Track every reply"
+msgstr "ਹਰ ਜਵਾਬ 'ਤੇ ਨਜ਼ਰ ਰੱਖੋ"
+
+#: app/templates/auth/index.html
+msgid "Reply rate and response counts show the AI is on top of every chat."
+msgstr "ਜਵਾਬ ਦਰ ਅਤੇ ਜਵਾਬਾਂ ਦੀ ਗਿਣਤੀ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ AI ਹਰ ਚੈਟ ਸੰਭਾਲ ਰਿਹਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Security"
+msgstr "ਸੁਰੱਖਿਆ"
+
+#: app/templates/auth/index.html
+msgid "Your leads stay yours. Locked down by design."
+msgstr "ਤੁਹਾਡੀਆਂ ਲੀਡਾਂ ਤੁਹਾਡੀਆਂ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੁਰੱਖਿਅਤ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"Every buyer conversation and every listing is business-critical data. "
+"hameeda is built to protect it, and you can switch anything off at any time."
+msgstr ""
+"ਖਰੀਦਦਾਰ ਦੀ ਹਰ ਗੱਲਬਾਤ ਅਤੇ ਹਰ ਲਿਸਟਿੰਗ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦਾ ਅਹਿਮ ਡਾਟਾ ਹੈ। hameeda "
+"ਇਸਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਲਈ ਬਣਿਆ ਹੈ, ਅਤੇ ਤੁਸੀਂ ਕੁਝ ਵੀ ਕਦੇ ਵੀ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।"
+
+#: app/templates/auth/index.html
+msgid "Encrypted connections"
+msgstr "ਐਨਕ੍ਰਿਪਟਡ ਕਨੈਕਸ਼ਨ"
+
+#: app/templates/auth/index.html
+msgid ""
+"Every channel connection is encrypted and credentials are stored securely."
+msgstr ""
+"ਹਰ ਚੈਨਲ ਕਨੈਕਸ਼ਨ ਐਨਕ੍ਰਿਪਟਡ ਹੈ ਅਤੇ ਲੌਗਇਨ ਜਾਣਕਾਰੀ ਸੁਰੱਖਿਅਤ ਰੱਖੀ ਜਾਂਦੀ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "No passwords shared"
+msgstr "ਕੋਈ ਪਾਸਵਰਡ ਸਾਂਝਾ ਨਹੀਂ"
+
+#: app/templates/auth/index.html
+msgid ""
+"Gmail connects through secure Google sign-in. We never see your password."
+msgstr ""
+"Gmail ਸੁਰੱਖਿਅਤ Google ਸਾਈਨ-ਇਨ ਰਾਹੀਂ ਜੁੜਦਾ ਹੈ। ਅਸੀਂ ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਕਦੇ ਨਹੀਂ "
+"ਦੇਖਦੇ।"
+
+#: app/templates/auth/index.html
+msgid "Never accessed without permission"
+msgstr "ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਕਦੇ ਨਹੀਂ ਖੋਲ੍ਹਿਆ ਜਾਂਦਾ"
+
+#: app/templates/auth/index.html
+msgid "We don't open your conversations or listings unless you ask us to."
+msgstr "ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਨਾ ਕਹੋ, ਅਸੀਂ ਤੁਹਾਡੀ ਗੱਲਬਾਤ ਜਾਂ ਲਿਸਟਿੰਗਾਂ ਨਹੀਂ ਖੋਲ੍ਹਦੇ।"
+
+#: app/templates/auth/index.html
+msgid "You stay in control"
+msgstr "ਕੰਟਰੋਲ ਤੁਹਾਡੇ ਹੱਥ ਵਿੱਚ"
+
+#: app/templates/auth/index.html
+msgid ""
+"Disconnect any channel at any time. Deleting a connection permanently "
+"removes its conversations."
+msgstr ""
+"ਕੋਈ ਵੀ ਚੈਨਲ ਕਦੇ ਵੀ ਡਿਸਕਨੈਕਟ ਕਰੋ। ਕਨੈਕਸ਼ਨ ਹਟਾਉਣ ਨਾਲ ਉਸਦੀ ਗੱਲਬਾਤ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟ"
+" ਜਾਂਦੀ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Why hameeda"
+msgstr "hameeda ਕਿਉਂ"
+
+#: app/templates/auth/index.html
+msgid "Built for dealers who'd rather be closing."
+msgstr "ਉਹਨਾਂ ਡੀਲਰਾਂ ਲਈ ਬਣਿਆ ਜੋ ਡੀਲ ਪੱਕੀ ਕਰਨ 'ਤੇ ਧਿਆਨ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹਨ।"
+
+#: app/templates/auth/index.html
+msgid "What changes when an AI agent handles your enquiries."
+msgstr "ਜਦੋਂ AI ਏਜੰਟ ਤੁਹਾਡੀ ਪੁੱਛਗਿੱਛ ਸੰਭਾਲਦਾ ਹੈ ਤਾਂ ਕੀ ਬਦਲਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Without hameeda"
+msgstr "hameeda ਤੋਂ ਬਿਨਾਂ"
+
+#: app/templates/auth/index.html
+msgid "With hameeda"
+msgstr "hameeda ਨਾਲ"
+
+#: app/templates/auth/index.html
+msgid "First reply"
+msgstr "ਪਹਿਲਾ ਜਵਾਬ"
+
+#: app/templates/auth/index.html
+msgid "Hours later, often the next day"
+msgstr "ਘੰਟਿਆਂ ਬਾਅਦ, ਅਕਸਰ ਅਗਲੇ ਦਿਨ"
+
+#: app/templates/auth/index.html
+msgid "In seconds, 24/7"
+msgstr "ਸਕਿੰਟਾਂ ਵਿੱਚ, 24/7"
+
+#: app/templates/auth/index.html
+msgid "Forgotten when the week gets busy"
+msgstr "ਰੁੱਝੇ ਹਫ਼ਤੇ ਵਿੱਚ ਭੁੱਲ ਜਾਂਦੇ ਹਨ"
+
+#: app/templates/auth/index.html
+msgid "Sent automatically at the right time"
+msgstr "ਸਹੀ ਸਮੇਂ 'ਤੇ ਆਪਣੇ ਆਪ ਭੇਜੇ ਜਾਂਦੇ ਹਨ"
+
+#: app/templates/auth/index.html
+msgid "Which lead to call"
+msgstr "ਕਿਸ ਲੀਡ ਨੂੰ ਕਾਲ ਕਰੀਏ"
+
+#: app/templates/auth/index.html
+msgid "Guesswork from memory"
+msgstr "ਯਾਦਦਾਸ਼ਤ ਤੋਂ ਅੰਦਾਜ਼ਾ"
+
+#: app/templates/auth/index.html
+msgid "Hot, Warm and Cold from the full chat"
+msgstr "ਪੂਰੀ ਚੈਟ ਤੋਂ ਹੌਟ, ਵਾਰਮ ਅਤੇ ਕੋਲਡ"
+
+#: app/templates/auth/index.html
+msgid "Site visits"
+msgstr "ਸਾਈਟ ਵਿਜ਼ਿਟਾਂ"
+
+#: app/templates/auth/index.html
+msgid "Calls and messages back and forth"
+msgstr "ਵਾਰ-ਵਾਰ ਕਾਲਾਂ ਅਤੇ ਮੈਸੇਜ"
+
+#: app/templates/auth/index.html
+msgid "Booked in the chat, on your calendar"
+msgstr "ਚੈਟ ਵਿੱਚ ਬੁੱਕ, ਤੁਹਾਡੇ ਕੈਲੰਡਰ 'ਤੇ"
+
+#: app/templates/auth/index.html
+msgid "Languages"
+msgstr "ਭਾਸ਼ਾਵਾਂ"
+
+#: app/templates/auth/index.html
+msgid "Only what your team speaks"
+msgstr "ਸਿਰਫ਼ ਉਹੀ ਜੋ ਤੁਹਾਡੀ ਟੀਮ ਬੋਲਦੀ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Whatever the buyer writes in"
+msgstr "ਖਰੀਦਦਾਰ ਜਿਸ ਵੀ ਭਾਸ਼ਾ ਵਿੱਚ ਲਿਖੇ"
+
+#: app/templates/auth/index.html
+msgid "Growing volume"
+msgstr "ਵਧਦੀ ਪੁੱਛਗਿੱਛ"
+
+#: app/templates/auth/index.html
+msgid "Hire more people"
+msgstr "ਹੋਰ ਲੋਕ ਰੱਖੋ"
+
+#: app/templates/auth/index.html
+msgid "Same team, more conversations"
+msgstr "ਉਹੀ ਟੀਮ, ਵੱਧ ਗੱਲਬਾਤ"
+
+#: app/templates/auth/index.html
+msgid "Works while you sleep"
+msgstr "ਤੁਹਾਡੇ ਸੌਂਦੇ ਸਮੇਂ ਵੀ ਕੰਮ ਕਰਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Night-time enquiries get answered in seconds."
+msgstr "ਰਾਤ ਦੀ ਪੁੱਛਗਿੱਛ ਦਾ ਜਵਾਬ ਸਕਿੰਟਾਂ ਵਿੱਚ ਮਿਲਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Effortless to use"
+msgstr "ਵਰਤਣ ਵਿੱਚ ਆਸਾਨ"
+
+#: app/templates/auth/index.html
+msgid "No complicated workflows. Connect and go."
+msgstr "ਕੋਈ ਉਲਝੇ ਵਰਕਫ਼ਲੋ ਨਹੀਂ। ਜੋੜੋ ਅਤੇ ਸ਼ੁਰੂ ਕਰੋ।"
+
+#: app/templates/auth/index.html
+msgid "Grows with you"
+msgstr "ਤੁਹਾਡੇ ਨਾਲ ਵਧਦਾ ਹੈ"
+
+#: app/templates/auth/index.html
+msgid "Secure, scalable, and fast as you grow."
+msgstr "ਤੁਹਾਡੇ ਵਧਣ ਨਾਲ ਸੁਰੱਖਿਅਤ, ਵਿਸਤਾਰਯੋਗ ਅਤੇ ਤੇਜ਼।"
+
+#: app/templates/auth/index.html
+msgid "Always-on support"
+msgstr "ਹਮੇਸ਼ਾ ਉਪਲਬਧ ਸਹਾਇਤਾ"
+
+#: app/templates/auth/index.html
+msgid "Help with setup and integrations, around the clock."
+msgstr "ਸੈੱਟਅੱਪ ਅਤੇ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਵਿੱਚ ਚੌਵੀ ਘੰਟੇ ਮਦਦ।"
+
+#: app/templates/auth/index.html
+msgid "A plan built around your business."
+msgstr "ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਮੁਤਾਬਕ ਬਣਿਆ ਪਲਾਨ।"
+
+#: app/templates/auth/index.html
+msgid "Talk to us for pricing"
+msgstr "ਕੀਮਤ ਲਈ ਸਾਡੇ ਨਾਲ ਗੱਲ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid ""
+"Tell us how many enquiries you get and which channels you use. We'll suggest"
+" the right plan and help you set everything up."
+msgstr ""
+"ਸਾਨੂੰ ਦੱਸੋ ਕਿ ਤੁਹਾਨੂੰ ਕਿੰਨੀ ਪੁੱਛਗਿੱਛ ਮਿਲਦੀ ਹੈ ਅਤੇ ਤੁਸੀਂ ਕਿਹੜੇ ਚੈਨਲ ਵਰਤਦੇ ਹੋ।"
+" ਅਸੀਂ ਸਹੀ ਪਲਾਨ ਸੁਝਾਵਾਂਗੇ ਅਤੇ ਸਭ ਕੁਝ ਸੈੱਟ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਾਂਗੇ।"
+
+#: app/templates/auth/index.html
+msgid "7-day free trial"
+msgstr "7-ਦਿਨ ਦਾ ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ"
+
+#: app/templates/auth/index.html
+msgid "Help with setup"
+msgstr "ਸੈੱਟਅੱਪ ਵਿੱਚ ਮਦਦ"
+
+#: app/templates/auth/index.html
+msgid "Cancel any time"
+msgstr "ਕਦੇ ਵੀ ਰੱਦ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid "Contact now"
+msgstr "ਹੁਣੇ ਸੰਪਰਕ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid "Questions, answered."
+msgstr "ਤੁਹਾਡੇ ਸਵਾਲ, ਸਾਡੇ ਜਵਾਬ।"
+
+#: app/templates/auth/index.html
+msgid "Everything dealers usually ask before they switch hameeda on."
+msgstr "hameeda ਚਾਲੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਡੀਲਰ ਆਮ ਤੌਰ 'ਤੇ ਜੋ ਕੁਝ ਪੁੱਛਦੇ ਹਨ।"
+
+#: app/templates/auth/index.html
+msgid "Still have a question?"
+msgstr "ਹਾਲੇ ਵੀ ਕੋਈ ਸਵਾਲ ਹੈ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Our team replies around the clock and can set everything up with you on a "
+"call."
+msgstr ""
+"ਸਾਡੀ ਟੀਮ ਚੌਵੀ ਘੰਟੇ ਜਵਾਬ ਦਿੰਦੀ ਹੈ ਅਤੇ ਕਾਲ 'ਤੇ ਤੁਹਾਡੇ ਨਾਲ ਸਭ ਕੁਝ ਸੈੱਟ ਕਰ ਸਕਦੀ "
+"ਹੈ।"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/price.html
+msgid "Email support"
+msgstr "ਈਮੇਲ ਸਹਾਇਤਾ"
+
+#: app/templates/auth/index.html
+msgid "General"
+msgstr "ਆਮ"
+
+#: app/templates/auth/index.html
+msgid "Setup"
+msgstr "ਸੈੱਟਅੱਪ"
+
+#: app/templates/auth/index.html
+msgid "AI and leads"
+msgstr "AI ਅਤੇ ਲੀਡਾਂ"
+
+#: app/templates/auth/index.html
+msgid "Security and billing"
+msgstr "ਸੁਰੱਖਿਆ ਅਤੇ ਬਿਲਿੰਗ"
+
+#: app/templates/auth/index.html
+msgid "What is hameeda?"
+msgstr "hameeda ਕੀ ਹੈ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda is an AI platform for property businesses. It connects to your "
+"WhatsApp, Instagram and email, answers buyers, recommends properties from "
+"your listings, follows up, books site visits and meetings, and sorts every "
+"lead into Hot, Warm or Cold."
+msgstr ""
+"hameeda ਪ੍ਰਾਪਰਟੀ ਕਾਰੋਬਾਰਾਂ ਲਈ ਇੱਕ AI ਪਲੇਟਫ਼ਾਰਮ ਹੈ। ਇਹ ਤੁਹਾਡੇ WhatsApp, "
+"Instagram ਅਤੇ ਈਮੇਲ ਨਾਲ ਜੁੜਦਾ ਹੈ, ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਜਵਾਬ ਦਿੰਦਾ ਹੈ, ਤੁਹਾਡੀਆਂ "
+"ਲਿਸਟਿੰਗਾਂ ਵਿੱਚੋਂ ਪ੍ਰਾਪਰਟੀਆਂ ਸੁਝਾਉਂਦਾ ਹੈ, ਫ਼ਾਲੋ-ਅੱਪ ਕਰਦਾ ਹੈ, ਸਾਈਟ ਵਿਜ਼ਿਟਾਂ "
+"ਅਤੇ ਮੀਟਿੰਗਾਂ ਬੁੱਕ ਕਰਦਾ ਹੈ, ਅਤੇ ਹਰ ਲੀਡ ਨੂੰ ਹੌਟ, ਵਾਰਮ ਜਾਂ ਕੋਲਡ ਵਿੱਚ ਛਾਂਟਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Who is it for?"
+msgstr "ਇਹ ਕਿਸ ਲਈ ਹੈ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Property dealers, brokers, agencies and developers who get enquiries on "
+"WhatsApp, Instagram or email and want every one answered quickly, without "
+"hiring more people."
+msgstr ""
+"ਪ੍ਰਾਪਰਟੀ ਡੀਲਰ, ਬ੍ਰੋਕਰ, ਏਜੰਸੀਆਂ ਅਤੇ ਡਿਵੈਲਪਰ ਜਿਨ੍ਹਾਂ ਨੂੰ WhatsApp, Instagram "
+"ਜਾਂ ਈਮੇਲ 'ਤੇ ਪੁੱਛਗਿੱਛ ਮਿਲਦੀ ਹੈ ਅਤੇ ਜੋ ਹੋਰ ਲੋਕ ਰੱਖੇ ਬਿਨਾਂ ਹਰ ਪੁੱਛਗਿੱਛ ਦਾ ਜਲਦੀ"
+" ਜਵਾਬ ਚਾਹੁੰਦੇ ਹਨ।"
+
+#: app/templates/auth/index.html
+msgid "Does it really work 24/7?"
+msgstr "ਕੀ ਇਹ ਸੱਚਮੁੱਚ 24/7 ਕੰਮ ਕਰਦਾ ਹੈ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Yes. hameeda replies, follows up and manages conversations around the clock,"
+" including nights, weekends and holidays."
+msgstr ""
+"ਹਾਂ। hameeda ਚੌਵੀ ਘੰਟੇ ਜਵਾਬ ਦਿੰਦਾ ਹੈ, ਫ਼ਾਲੋ-ਅੱਪ ਕਰਦਾ ਹੈ ਅਤੇ ਗੱਲਬਾਤ ਸੰਭਾਲਦਾ "
+"ਹੈ, ਰਾਤਾਂ, ਵੀਕਐਂਡ ਅਤੇ ਛੁੱਟੀਆਂ ਵਿੱਚ ਵੀ।"
+
+#: app/templates/auth/index.html
+msgid "Can I still reply to buyers myself?"
+msgstr "ਕੀ ਮੈਂ ਖੁਦ ਵੀ ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਜਵਾਬ ਦੇ ਸਕਦਾ ਹਾਂ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Yes. Open any conversation from the dashboard whenever you want. You can "
+"also keep using the WhatsApp Business app on the same number."
+msgstr ""
+"ਹਾਂ। ਜਦੋਂ ਚਾਹੋ ਡੈਸ਼ਬੋਰਡ ਤੋਂ ਕੋਈ ਵੀ ਗੱਲਬਾਤ ਖੋਲ੍ਹੋ। ਤੁਸੀਂ ਉਸੇ ਨੰਬਰ 'ਤੇ "
+"WhatsApp Business ਐਪ ਵੀ ਵਰਤਦੇ ਰਹਿ ਸਕਦੇ ਹੋ।"
+
+#: app/templates/auth/index.html
+msgid "How long does setup take?"
+msgstr "ਸੈੱਟਅੱਪ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"About ten minutes. Gmail connects in about a minute, Instagram in two, "
+"WhatsApp in three. Then upload your listings and choose your AI's name and "
+"tone."
+msgstr ""
+"ਲਗਭਗ ਦਸ ਮਿੰਟ। Gmail ਲਗਭਗ ਇੱਕ ਮਿੰਟ ਵਿੱਚ ਜੁੜਦਾ ਹੈ, Instagram ਦੋ ਵਿੱਚ, WhatsApp"
+" ਤਿੰਨ ਵਿੱਚ। ਫਿਰ ਆਪਣੀਆਂ ਲਿਸਟਿੰਗਾਂ ਅਪਲੋਡ ਕਰੋ ਅਤੇ ਆਪਣੇ AI ਦਾ ਨਾਮ ਅਤੇ ਟੋਨ ਚੁਣੋ।"
+
+#: app/templates/auth/index.html
+msgid "How do I add my property listings?"
+msgstr "ਮੈਂ ਆਪਣੀਆਂ ਪ੍ਰਾਪਰਟੀ ਲਿਸਟਿੰਗਾਂ ਕਿਵੇਂ ਜੋੜਾਂ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Upload a CSV with all your properties, or add them one at a time with a "
+"simple form and photos from your device. More integrations are coming soon."
+msgstr ""
+"ਆਪਣੀਆਂ ਸਾਰੀਆਂ ਪ੍ਰਾਪਰਟੀਆਂ ਵਾਲੀ CSV ਅਪਲੋਡ ਕਰੋ, ਜਾਂ ਸੌਖੇ ਫ਼ਾਰਮ ਅਤੇ ਆਪਣੇ ਡਿਵਾਈਸ "
+"ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਨਾਲ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਜੋੜੋ। ਹੋਰ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਜਲਦੀ ਆ ਰਹੇ ਹਨ।"
+
+#: app/templates/auth/index.html
+msgid "Can I use my existing WhatsApp number?"
+msgstr "ਕੀ ਮੈਂ ਆਪਣਾ ਮੌਜੂਦਾ WhatsApp ਨੰਬਰ ਵਰਤ ਸਕਦਾ ਹਾਂ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Yes. Use the WhatsApp Business app and hameeda on the same number, or "
+"connect a separate number used only by the AI. One WhatsApp number per "
+"workspace."
+msgstr ""
+"ਹਾਂ। WhatsApp Business ਐਪ ਅਤੇ hameeda ਨੂੰ ਇੱਕੋ ਨੰਬਰ 'ਤੇ ਚਲਾਓ, ਜਾਂ ਅਜਿਹਾ "
+"ਵੱਖਰਾ ਨੰਬਰ ਜੋੜੋ ਜੋ ਸਿਰਫ਼ AI ਵਰਤੇ। ਹਰ ਵਰਕਸਪੇਸ ਵਿੱਚ ਇੱਕ WhatsApp ਨੰਬਰ।"
+
+#: app/templates/auth/index.html
+msgid "How does visit booking work with my calendar?"
+msgstr "ਮੇਰੇ ਕੈਲੰਡਰ ਨਾਲ ਵਿਜ਼ਿਟ ਬੁਕਿੰਗ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Connect Google Calendar and every booking is added to it. hameeda checks it "
+"first so it never books a visit when you're busy, and reschedules or "
+"cancellations update automatically."
+msgstr ""
+"Google Calendar ਜੋੜੋ ਅਤੇ ਹਰ ਬੁਕਿੰਗ ਉਸ ਵਿੱਚ ਜੁੜ ਜਾਵੇਗੀ। hameeda ਪਹਿਲਾਂ ਉਸਨੂੰ "
+"ਜਾਂਚਦਾ ਹੈ ਤਾਂ ਜੋ ਤੁਹਾਡੇ ਰੁੱਝੇ ਸਮੇਂ ਵਿੱਚ ਕਦੇ ਵਿਜ਼ਿਟ ਬੁੱਕ ਨਾ ਹੋਵੇ, ਅਤੇ ਸਮਾਂ "
+"ਬਦਲਣਾ ਜਾਂ ਰੱਦ ਕਰਨਾ ਆਪਣੇ ਆਪ ਅੱਪਡੇਟ ਹੁੰਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "How does hameeda decide if a lead is Hot, Warm or Cold?"
+msgstr "hameeda ਕਿਵੇਂ ਤੈਅ ਕਰਦਾ ਹੈ ਕਿ ਲੀਡ ਹੌਟ, ਵਾਰਮ ਜਾਂ ਕੋਲਡ ਹੈ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"It reads the entire conversation: budget, location, timeline, whether the "
+"buyer asked for a visit, how quickly they reply and how engaged they are. "
+"The label updates as the conversation moves."
+msgstr ""
+"ਇਹ ਪੂਰੀ ਗੱਲਬਾਤ ਪੜ੍ਹਦਾ ਹੈ: ਬਜਟ, ਲੋਕੇਸ਼ਨ, ਸਮਾਂ-ਸੀਮਾ, ਖਰੀਦਦਾਰ ਨੇ ਵਿਜ਼ਿਟ ਮੰਗੀ "
+"ਜਾਂ ਨਹੀਂ, ਉਹ ਕਿੰਨੀ ਜਲਦੀ ਜਵਾਬ ਦਿੰਦਾ ਹੈ ਅਤੇ ਕਿੰਨੀ ਦਿਲਚਸਪੀ ਲੈ ਰਿਹਾ ਹੈ। ਗੱਲਬਾਤ "
+"ਅੱਗੇ ਵਧਣ ਨਾਲ ਲੇਬਲ ਬਦਲਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Can I change how the AI talks?"
+msgstr "ਕੀ ਮੈਂ AI ਦੇ ਗੱਲ ਕਰਨ ਦਾ ਤਰੀਕਾ ਬਦਲ ਸਕਦਾ ਹਾਂ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Completely. Set the assistant's name, email signature, tone, response "
+"length, personality traits and rules. Turn greetings, follow-ups and emoji "
+"on or off."
+msgstr ""
+"ਪੂਰੀ ਤਰ੍ਹਾਂ। ਅਸਿਸਟੈਂਟ ਦਾ ਨਾਮ, ਈਮੇਲ ਦਸਤਖ਼ਤ, ਟੋਨ, ਜਵਾਬ ਦੀ ਲੰਬਾਈ, ਸ਼ਖ਼ਸੀਅਤ ਅਤੇ "
+"ਨਿਯਮ ਤੈਅ ਕਰੋ। ਸਵਾਗਤ, ਫ਼ਾਲੋ-ਅੱਪ ਅਤੇ ਇਮੋਜੀ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ।"
+
+#: app/templates/auth/index.html
+msgid "Which languages does it speak?"
+msgstr "ਇਹ ਕਿਹੜੀਆਂ ਭਾਸ਼ਾਵਾਂ ਬੋਲਦਾ ਹੈ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda replies in the language your customer writes in, including Hindi, "
+"Punjabi, Hinglish, Arabic and many more, while keeping the tone you set."
+msgstr ""
+"hameeda ਉਸੇ ਭਾਸ਼ਾ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਤੁਹਾਡਾ ਗਾਹਕ ਲਿਖਦਾ ਹੈ, ਜਿਵੇਂ "
+"ਹਿੰਦੀ, ਪੰਜਾਬੀ, ਹਿੰਗਲਿਸ਼, ਅਰਬੀ ਅਤੇ ਹੋਰ ਕਈ, ਤੁਹਾਡੇ ਤੈਅ ਕੀਤੇ ਟੋਨ ਨਾਲ।"
+
+#: app/templates/auth/index.html
+msgid "Is my data secure?"
+msgstr "ਕੀ ਮੇਰਾ ਡਾਟਾ ਸੁਰੱਖਿਅਤ ਹੈ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Connections are encrypted, credentials are stored securely, Gmail uses "
+"Google sign-in so no password is shared, and we never access your data "
+"without permission."
+msgstr ""
+"ਕਨੈਕਸ਼ਨ ਐਨਕ੍ਰਿਪਟਡ ਹਨ, ਲੌਗਇਨ ਜਾਣਕਾਰੀ ਸੁਰੱਖਿਅਤ ਰੱਖੀ ਜਾਂਦੀ ਹੈ, Gmail Google "
+"ਸਾਈਨ-ਇਨ ਨਾਲ ਜੁੜਦਾ ਹੈ ਇਸ ਲਈ ਕੋਈ ਪਾਸਵਰਡ ਸਾਂਝਾ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਅਸੀਂ ਤੁਹਾਡੀ "
+"ਇਜਾਜ਼ਤ ਤੋਂ ਬਿਨਾਂ ਕਦੇ ਤੁਹਾਡਾ ਡਾਟਾ ਨਹੀਂ ਖੋਲ੍ਹਦੇ।"
+
+#: app/templates/auth/index.html
+msgid "What happens if I disconnect a channel?"
+msgstr "ਜੇ ਮੈਂ ਕੋਈ ਚੈਨਲ ਡਿਸਕਨੈਕਟ ਕਰਾਂ ਤਾਂ ਕੀ ਹੋਵੇਗਾ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"The AI stops replying on that channel straight away. Deleting a connection "
+"permanently removes its conversations."
+msgstr ""
+"AI ਉਸ ਚੈਨਲ 'ਤੇ ਤੁਰੰਤ ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰ ਦਿੰਦਾ ਹੈ। ਕਨੈਕਸ਼ਨ ਹਟਾਉਣ ਨਾਲ ਉਸਦੀ "
+"ਗੱਲਬਾਤ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟ ਜਾਂਦੀ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Is there a free trial? Can I cancel any time?"
+msgstr "ਕੀ ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਹੈ? ਕੀ ਮੈਂ ਕਦੇ ਵੀ ਰੱਦ ਕਰ ਸਕਦਾ ਹਾਂ?"
+
+#: app/templates/auth/index.html
+msgid ""
+"Every plan starts with a 7-day free trial. You can upgrade, downgrade or "
+"cancel any time."
+msgstr ""
+"ਹਰ ਪਲਾਨ 7-ਦਿਨ ਦੇ ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਤੁਸੀਂ ਕਦੇ ਵੀ ਅੱਪਗ੍ਰੇਡ, "
+"ਡਾਊਨਗ੍ਰੇਡ ਜਾਂ ਰੱਦ ਕਰ ਸਕਦੇ ਹੋ।"
+
+#: app/templates/auth/index.html
+msgid "Your next buyer is messaging right now."
+msgstr "ਤੁਹਾਡਾ ਅਗਲਾ ਖਰੀਦਦਾਰ ਹੁਣੇ ਮੈਸੇਜ ਕਰ ਰਿਹਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Let hameeda answer. Set up in minutes, free for 7 days."
+msgstr "hameeda ਨੂੰ ਜਵਾਬ ਦੇਣ ਦਿਓ। ਮਿੰਟਾਂ ਵਿੱਚ ਸੈੱਟਅੱਪ, 7 ਦਿਨ ਮੁਫ਼ਤ।"
+
+#: app/templates/auth/index.html
+msgid "Start your free trial"
+msgstr "ਆਪਣਾ ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਸ਼ੁਰੂ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid "Book a demo"
+msgstr "ਡੈਮੋ ਬੁੱਕ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid "Automate. Analyze. Achieve."
+msgstr "ਸਵੈਚਾਲਿਤ ਕਰੋ। ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ। ਹਾਸਲ ਕਰੋ।"
+
+#: app/templates/auth/index.html
+msgid ""
+"An AI-first assistant that automates conversations, follow-ups and lead "
+"intelligence for property businesses, securely and at scale."
+msgstr ""
+"ਪ੍ਰਾਪਰਟੀ ਕਾਰੋਬਾਰਾਂ ਲਈ ਇੱਕ AI-ਅਧਾਰਿਤ ਅਸਿਸਟੈਂਟ ਜੋ ਗੱਲਬਾਤ, ਫ਼ਾਲੋ-ਅੱਪ ਅਤੇ ਲੀਡ ਦੀ"
+" ਸਮਝ ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਅਤੇ ਵੱਡੇ ਪੱਧਰ 'ਤੇ ਸਵੈਚਾਲਿਤ ਕਰਦਾ ਹੈ।"
+
+#: app/templates/auth/index.html
+msgid "Email address"
+msgstr "ਈਮੇਲ ਪਤਾ"
+
+#: app/templates/auth/index.html
+msgid "Subscribe"
+msgstr "ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid "Product"
+msgstr "ਪ੍ਰੋਡਕਟ"
+
+#: app/templates/auth/index.html
+msgid "AI customization"
+msgstr "AI ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ"
+
+#: app/templates/auth/index.html
+msgid "Resources"
+msgstr "ਸਰੋਤ"
+
+#: app/templates/auth/index.html
+msgid "Help center"
+msgstr "ਸਹਾਇਤਾ ਕੇਂਦਰ"
+
+#: app/templates/auth/index.html
+msgid "Property calculators"
+msgstr "ਪ੍ਰਾਪਰਟੀ ਕੈਲਕੁਲੇਟਰ"
+
+#: app/templates/auth/index.html
+msgid "Company"
+msgstr "ਕੰਪਨੀ"
+
+#: app/templates/auth/index.html
+msgid "About hameeda"
+msgstr "hameeda ਬਾਰੇ"
+
+#: app/templates/auth/index.html
+msgid "© 2026 hameeda. All rights reserved."
+msgstr "© 2026 hameeda. ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।"
+
+#: app/templates/auth/index.html app/templates/agent/profile.html
+#: app/templates/dashboard/property_details.html
+msgid "Terms"
+msgstr "ਸ਼ਰਤਾਂ"
+
+#: app/templates/auth/index.html app/templates/agent/profile.html
+#: app/templates/dashboard/property_details.html
+msgid "Privacy"
+msgstr "ਪਰਦੇਦਾਰੀ"
+
+#: app/templates/auth/index.html app/templates/agent/profile.html
+#: app/templates/dashboard/property_details.html
+msgid "Cookies"
+msgstr "ਕੂਕੀਜ਼"
+
+#: app/templates/auth/index.html
+msgid "Data deletion"
+msgstr "ਡਾਟਾ ਮਿਟਾਉਣਾ"
+
+#: app/templates/auth/index.html
+msgid "AI sales agent for property dealers"
+msgstr "ਪ੍ਰਾਪਰਟੀ ਡੀਲਰਾਂ ਲਈ AI ਸੇਲਜ਼ ਏਜੰਟ"
+
+#: app/templates/auth/index.html
+msgid "hameeda walkthrough"
+msgstr "hameeda ਵਾਕਥਰੂ"
+
+#: app/templates/auth/index.html
+msgid "Close video"
+msgstr "ਵੀਡੀਓ ਬੰਦ ਕਰੋ"
+
+#: app/templates/auth/index.html
+msgid "Subscribed. Updates will go to"
+msgstr "ਸਬਸਕ੍ਰਾਈਬ ਹੋ ਗਿਆ। ਅੱਪਡੇਟ ਇੱਥੇ ਭੇਜੇ ਜਾਣਗੇ:"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda connects to WhatsApp, Instagram and email, replies to buyers in "
+"Hindi, Hinglish, English and Punjabi, recommends properties, follows up, "
+"scores leads Hot, Warm or Cold, and books site visits from the chat."
+msgstr ""
+"hameeda WhatsApp, Instagram ਅਤੇ ਈਮੇਲ ਨਾਲ ਜੁੜਦਾ ਹੈ, ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਹਿੰਦੀ, "
+"ਹਿੰਗਲਿਸ਼, ਅੰਗਰੇਜ਼ੀ ਅਤੇ ਪੰਜਾਬੀ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦਾ ਹੈ, ਪ੍ਰਾਪਰਟੀਆਂ ਸੁਝਾਉਂਦਾ ਹੈ, "
+"ਫ਼ਾਲੋ-ਅੱਪ ਕਰਦਾ ਹੈ, ਲੀਡਾਂ ਨੂੰ ਹੌਟ, ਵਾਰਮ ਜਾਂ ਕੋਲਡ ਸਕੋਰ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਚੈਟ ਤੋਂ "
+"ਹੀ ਸਾਈਟ ਵਿਜ਼ਿਟਾਂ ਬੁੱਕ ਕਰਦਾ ਹੈ।"

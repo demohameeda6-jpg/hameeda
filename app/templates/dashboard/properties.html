@@ -1,0 +1,76 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Property Manager" %}{% endblock %}{% block h1 %}{% trans "Products Manager" %}{% endblock %}
+{% block css %}<style>
+.drop{border:2px dashed var(--border);border-radius:14px;padding:30px;text-align:center;color:var(--muted);cursor:pointer;position:relative;transition:.15s}.drop:hover,.drop.over{border-color:var(--primary);background:var(--glow)}
+.drop i{font-size:26px;color:var(--primary);margin-bottom:8px}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.fn{margin-top:8px;font-weight:600;color:var(--text)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tools .sel{color:var(--muted);font-size:12.5px;font-weight:600}
+.btn.del{background:transparent;color:var(--red);border:1px solid #fecaca}.btn.del:hover:not(:disabled){background:#fef2f2}body.dark .btn.del{border-color:rgba(239,68,68,.35)}body.dark .btn.del:hover:not(:disabled){background:rgba(239,68,68,.15)}
+.btn.danger{background:var(--red)}.btn.danger:hover{background:#dc2626}.ib2{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--red);cursor:pointer}.ib2:hover{background:#fef2f2}body.dark .ib2:hover{background:rgba(239,68,68,.15)}
+table.t input[type=checkbox]{width:16px;height:16px;accent-color:var(--primary);cursor:pointer}.cb{width:34px}
+.warnbox{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;margin:4px 0 18px;font-size:13px}body.dark .warnbox{background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.3)}
+.mb .acts{display:flex;gap:10px;justify-content:flex-end}
+.pth{width:52px;height:40px;border-radius:8px;object-fit:cover;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--muted);border:1px solid var(--border)}
+.ib3{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--primary);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-inline-end:6px}.ib3:hover{background:var(--glow)}
+.st{margin-top:12px;font-weight:600}.st.success{color:var(--green)}.st.error{color:var(--red)}
+</style>{% endblock %}
+{% block body %}
+<div class="card"><h3>{% trans "Add a property by hand" %}<a class="btn sm" href="{% url 'property_add' %}"><i class="fas fa-plus"></i> {% trans "Add property" %}</a></h3>
+<p class="hint" style="margin:0">{% trans "Fill a form and upload photos. No CSV needed." %}</p></div>
+
+<div class="card"><h3>{% trans "Upload Property CSV" %}<a class="btn o sm" href="{% url 'property_template_csv' %}"><i class="fas fa-download"></i> CSV</a></h3>
+<div class="drop" id="uploadBox"><div><i class="fas fa-cloud-arrow-up"></i></div><p><strong>{% trans "Click to upload" %}</strong> {% trans "or drag & drop" %}</p><p>{% trans "Only .csv files are supported" %}</p><div class="fn" id="fileName"></div><input type="file" id="csvFile" accept=".csv"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="uploadBtn"><i class="fas fa-upload"></i> {% trans "Upload" %}</button><button class="btn o" id="cancelBtn" type="button">{% trans "Cancel" %}</button></div><div class="st" id="uploadStatus"></div></div>
+
+<div class="card"><h3>{% trans "All Properties" %}<span class="tools"><span class="sel" id="selInfo"></span>
+<button type="button" class="btn del sm" id="delSel" disabled><i class="fas fa-trash-can"></i> {% trans "Delete selected" %}</button>
+<button type="button" class="btn del sm" id="delAll" disabled><i class="fas fa-trash-can"></i> {% trans "Delete all" %}</button></span></h3>
+<div class="tscroll"><table class="t"><thead><tr><th class="cb"><input type="checkbox" id="chkAll" aria-label="select all"></th><th style="width:64px"></th><th>{% trans "Title" %}</th><th>{% trans "City" %}</th><th>{% trans "Price" %}</th><th>{% trans "Type" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+<tbody id="propertyTable"><tr><td colspan="8" class="empty">{% trans "Loading properties…" %}</td></tr></tbody></table></div></div>
+
+<div class="mo" id="delModal"><div class="mb">
+<h3><i class="fas fa-triangle-exclamation" style="color:var(--red)"></i> <span id="delTitle"></span></h3>
+<div class="warnbox"><i class="fas fa-circle-exclamation" style="margin-top:2px"></i><div id="delText"></div></div>
+<div class="acts"><button type="button" class="btn o" id="delCancel">{% trans "Cancel" %}</button><button type="button" class="btn danger" id="delOk"><i class="fas fa-trash-can"></i> {% trans "Delete" %}</button></div></div></div>
+{% endblock %}
+{% block js %}<script>
+const CUR="{% if country == 'dxb' %}AED {% else %}₹{% endif %}";
+const box=uploadBox,fi=csvFile,st=uploadStatus;
+function setSt(m,c){st.textContent=m;st.className='st '+(c||'')}
+function pick(f){if(!f)return;if(!/\.csv$/i.test(f.name)){setSt("Only CSV files are allowed",'error');fi.value='';fileName.textContent='';return}fileName.textContent=f.name;setSt('')}
+['dragover','dragenter'].forEach(e=>box.addEventListener(e,x=>{x.preventDefault();box.classList.add('over')}));
+['dragleave','drop'].forEach(e=>box.addEventListener(e,()=>box.classList.remove('over')));
+box.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&/\.csv$/i.test(f.name)){fi.files=e.dataTransfer.files}pick(f)});
+fi.addEventListener('change',()=>pick(fi.files[0]));
+cancelBtn.onclick=()=>{fi.value='';fileName.textContent='';setSt('')};
+uploadBtn.onclick=async()=>{if(!fi.files.length)return setSt("Please select a CSV file first",'error');
+ uploadBtn.disabled=true;setSt("Uploading properties…");const fd=new FormData();fd.append('file',fi.files[0]);
+ try{const r=await fetch("{% url 'upload_properties' %}",{method:'POST',body:fd,headers:{'X-CSRFToken':HG.csrf()}});const d=await r.json().catch(()=>({}));
+  if(r.ok){setSt(d.message||"Upload successful",'success');fi.value='';fileName.textContent='';HG.refresh()}else setSt(d.error||"Upload failed",'error')}
+ catch(e){setSt("Upload failed. Try again.",'error')}uploadBtn.disabled=false};
+const L={sel:"{% trans 'selected' as m %}{{ m|escapejs }}",none:"{% trans 'No properties found' as m %}{{ m|escapejs }}",fail:"{% trans 'Something went wrong. Please try again.' as m %}{{ m|escapejs }}",
+ t1:"{% trans 'Delete this property?' as m %}{{ m|escapejs }}",tN:"{% trans 'Delete selected properties?' as m %}{{ m|escapejs }}",tA:"{% trans 'Delete ALL properties?' as m %}{{ m|escapejs }}",
+ x1:"{% trans 'This property will be permanently deleted.' as m %}{{ m|escapejs }}",xN:"{% trans 'The selected properties will be permanently deleted.' as m %}{{ m|escapejs }}",
+ xA:"{% trans 'Every property you have uploaded (including any not shown in this list) will be permanently deleted. This cannot be undone.' as m %}{{ m|escapejs }}",del:"{% trans 'deleted' as m %}{{ m|escapejs }}"};
+const chkAll=document.getElementById('chkAll'),delSel=document.getElementById('delSel'),delAll=document.getElementById('delAll'),selInfo=document.getElementById('selInfo');
+let pending=null;
+const boxes=()=>[...propertyTable.querySelectorAll('input.rowchk')];
+function sync(){const n=boxes().filter(b=>b.checked).length,tot=boxes().length;selInfo.textContent=n?n+' '+L.sel:'';delSel.disabled=!n;delAll.disabled=!tot;chkAll.checked=tot>0&&n===tot;chkAll.indeterminate=n>0&&n<tot}
+chkAll.onchange=()=>{boxes().forEach(b=>b.checked=chkAll.checked);sync()};
+propertyTable.addEventListener('change',e=>{if(e.target.classList.contains('rowchk'))sync()});
+propertyTable.addEventListener('click',e=>{const b=e.target.closest('.ib2');if(b)ask({uuids:[b.dataset.id]})});
+delSel.onclick=()=>ask({uuids:boxes().filter(b=>b.checked).map(b=>b.value)});
+delAll.onclick=()=>ask({all:true});
+function ask(p){pending=p;const one=p.uuids&&p.uuids.length===1;
+ delTitle.textContent=p.all?L.tA:one?L.t1:L.tN;delText.textContent=p.all?L.xA:one?L.x1:L.xN;HG.modal('delModal',true)}
+delCancel.onclick=()=>{HG.modal('delModal',false);pending=null};
+delOk.onclick=async()=>{if(!pending)return;delOk.disabled=true;
+ const body=new URLSearchParams();if(pending.all)body.append('all','1');else pending.uuids.forEach(u=>body.append('uuids',u));
+ try{const r=await fetch("{% url 'delete_properties' %}",{method:'POST',credentials:'same-origin',headers:{'X-CSRFToken':HG.csrf()},body});const d=await r.json().catch(()=>({}));
+  HG.modal('delModal',false);pending=null;
+  if(r.ok){setSt(d.deleted+' '+L.del,'success');HG.refresh()}else setSt(d.message||L.fail,'error')}
+ catch(e){HG.modal('delModal',false);setSt(L.fail,'error')}
+ delOk.disabled=false};
+const EDIT="{% url 'property_edit' '00000000-0000-0000-0000-000000000000' %}";
+HG.load("{% url 'get_properties' %}",d=>{const t=propertyTable;
+ t.innerHTML=d.length?d.map(p=>`<tr><td class="cb"><input type="checkbox" class="rowchk" value="${HG.esc(p.uuid)}"></td><td>${p.image?`<img class="pth" src="${HG.esc(p.image)}" alt="" loading="lazy">`:'<div class="pth"><i class="fas fa-image"></i></div>'}</td><td>${HG.esc(p.title)}</td><td>${HG.esc(p.city)}</td><td>${CUR}${Number(p.price).toLocaleString()}</td><td>${HG.esc(p.property_type)}</td><td><span class="chip ${p.status==='available'?'green':'gray'}">${HG.esc(p.status)}</span></td><td style="text-align:end;white-space:nowrap"><a class="ib3" href="${EDIT.replace('00000000-0000-0000-0000-000000000000',encodeURIComponent(p.uuid))}" aria-label="edit"><i class="fas fa-pen"></i></a><button type="button" class="ib2" data-id="${HG.esc(p.uuid)}" aria-label="delete"><i class="fas fa-trash-can"></i></button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">'+L.none+'</td></tr>';sync()});
+</script>{% endblock %}

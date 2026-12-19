@@ -1,0 +1,47 @@
+groups:
+  - name: hameeda-slo
+    rules:
+      - alert: ReplyPipelineErrorRate
+        expr: sum(rate(hameeda_pipeline_outcomes_total{outcome=~"error_.*"}[10m])) / clamp_min(sum(rate(hameeda_pipeline_outcomes_total[10m])), 1) > 0.05
+        for: 10m
+        labels: { severity: page }
+        annotations: { summary: "More than 5% of AI replies are failing" }
+      - alert: LocalModelsDown
+        expr: sum(rate(hameeda_llm_fallbacks_total{from_provider=~"local-.*"}[5m])) > 1
+        for: 10m
+        labels: { severity: page }
+        annotations: { summary: "Replies are falling back from local models; check vLLM pods" }
+      - alert: CloudSpendSpike
+        expr: sum(increase(hameeda_llm_tokens_total{provider="cloud-fallback"}[1h])) > 2e6
+        labels: { severity: warn }
+        annotations: { summary: "Cloud fallback used more than 2M tokens in the last hour" }
+      - alert: ReplyLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(hameeda_llm_seconds_bucket{task="reply",outcome="ok"}[10m])) by (le)) > 12
+        for: 15m
+        labels: { severity: warn }
+        annotations: { summary: "p95 reply generation above 12s" }
+      - alert: OutboxBacklog
+        expr: max(hameeda_queue_depth{queue="outbound"}) > 500
+        for: 5m
+        labels: { severity: page }
+        annotations: { summary: "Outbound messages are piling up" }
+      - alert: AIQueueBacklog
+        expr: max(hameeda_queue_depth{queue="ai"}) > 300
+        for: 5m
+        labels: { severity: page }
+        annotations: { summary: "Customer messages are waiting for AI replies" }
+      - alert: WebhookSignatureFailures
+        expr: sum(rate(hameeda_webhooks_total{outcome="bad_signature"}[10m])) > 0.2
+        for: 10m
+        labels: { severity: warn }
+        annotations: { summary: "Many webhook calls with bad signatures (secret rotated or attack)" }
+      - alert: SendFailures
+        expr: sum(rate(hameeda_outbox_total{status=~"failed|gave_up"}[15m])) by (channel) > 0.1
+        for: 15m
+        labels: { severity: warn }
+        annotations: { summary: "Message sending failing on {{ $labels.channel }}" }
+      - alert: GuardrailFallbacks
+        expr: sum(rate(hameeda_guardrail_hits_total{action="regenerate"}[30m])) > 0.5
+        for: 30m
+        labels: { severity: warn }
+        annotations: { summary: "Model output is failing grounding checks often; review the model or prompts" }

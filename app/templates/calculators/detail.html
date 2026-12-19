@@ -1,0 +1,36 @@
+{% extends "calculators/base.html" %}
+{% block title %}{{ item.title }} calculator{% endblock %}
+{% block desc %}{{ item.summary }} Free {{ item.title|lower }} calculator, no sign-up.{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'calculators_index' %}">Calculators</a><span>/</span><a href="{% url 'calculators_category' category.slug %}">{{ category.name }}</a><span>/</span>{{ item.title }}</nav>
+<h1>{{ item.title }} calculator</h1>
+<p class="lede">{{ item.summary }}</p>
+
+<div class="tool">
+  <section class="panel" aria-label="Inputs">
+    <div class="cur"><label for="calc-currency">Currency</label>
+      <select id="calc-currency">{% for c in currencies %}<option value="{{ c }}"{% if c == currency %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+    <form id="calc-form" onsubmit="return false"></form>
+    <noscript><p class="note">This calculator needs JavaScript to run.</p></noscript>
+  </section>
+  <section class="result" aria-label="Result">
+    <div id="calc-result"></div>
+    <div class="share"><button class="btn" id="calc-share" type="button">Copy link with these numbers</button></div>
+  </section>
+</div>
+
+<h2>How this is worked out</h2>
+<div class="prose"><p>{{ item.how }}</p></div>
+<p class="note">An estimate to help you plan, not financial, legal or tax advice. Fees, taxes and rates differ by country, lender and property, so check the figures that apply to you.</p>
+
+{% if related %}
+<h2>More {{ category.name|lower }} calculators</h2>
+<div class="cards">{% for c in related %}{% include "calculators/_card.html" %}{% endfor %}</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>window.MPP_PAGE={cat:"{{ item.cat }}",slug:"{{ item.slug }}",currency:"{{ currency }}"};</script>
+<script>
+{{ js|safe }}
+</script>
+{% endblock %}

@@ -1,0 +1,253 @@
+{% extends "listings/base.html" %}
+{% block title %}{{ title }} — form{% endblock %}
+
+{% block head %}
+<style>
+.form-wrap { max-width: 760px; margin: 0 auto; }
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 2rem 2.2rem;
+}
+
+
+.type-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.8rem; }
+.type-opt {
+  border: 2px solid var(--border);
+  border-radius: 10px; padding: 1.1rem .8rem;
+  text-align: center; cursor: pointer;
+  transition: all .15s; background: var(--bg);
+  user-select: none;
+}
+.type-opt:hover { border-color: var(--accent); background: var(--accent-light); }
+.type-opt input[type=radio] { display: none; }
+.type-opt .ico { font-size: 2rem; display: block; margin-bottom: .35rem; }
+.type-opt .lbl { font-weight: 600; font-size: .95rem; }
+
+.type-opt.sel-flat  { border-color: var(--flat-c);  background: var(--flat-bg);  }
+.type-opt.sel-kothi { border-color: var(--kothi-c); background: var(--kothi-bg); }
+.type-opt.sel-plot  { border-color: var(--plot-c);  background: var(--plot-bg);  }
+
+
+.sec-title {
+  font-size: .72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted);
+  display: flex; align-items: center; gap: .6rem;
+  margin: 1.6rem 0 1rem;
+}
+.sec-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+
+.fg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.fg-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .9rem; }
+.full { grid-column: 1 / -1; }
+
+.field { display: flex; flex-direction: column; gap: .3rem; }
+.field label { font-size: .75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.field input, .field select, .field textarea {
+  border: 1.5px solid var(--border); border-radius: 7px;
+  padding: .55rem .85rem;
+  font: .9rem 'Sora', sans-serif; color: var(--ink);
+  background: var(--bg); transition: border-color .15s;
+  width: 100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--accent); background: #fff;
+}
+.field .err { color: #dc2626; font-size: .78rem; }
+
+
+.dim-row { display: flex; align-items: center; gap: .5rem; }
+.dim-row input { flex: 1; }
+.dim-sep { color: var(--muted); font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+
+
+.cond { display: none; }
+.cond.on { display: block; }
+
+
+.note-box {
+  background: var(--accent-light);
+  border: 1px solid #f4c5a8;
+  border-radius: 7px;
+  padding: .65rem 1rem;
+  font-size: .82rem; color: #7a3010;
+  margin-top: .75rem;
+}
+
+.form-footer { display: flex; gap: .75rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-wrap">
+  <div class="ph">
+    <h1>{{ title }}</h1>
+    <a href="/propertyform/" class="btn btn-ghost">← Back</a>
+  </div>
+
+  <div class="form-card">
+  <form method="POST" id="pForm">
+    {% csrf_token %}
+
+    
+    <div class="sec-title">Property Type</div>
+    <div class="type-row">
+      <label class="type-opt" id="opt-flat">
+        <input type="radio" name="property_type" value="flat"
+          {% if form.property_type.value == 'flat' %}checked{% endif %}>
+        <span class="ico">🏢</span>
+        <span class="lbl">Flat</span>
+      </label>
+      <label class="type-opt" id="opt-kothi">
+        <input type="radio" name="property_type" value="kothi"
+          {% if form.property_type.value == 'kothi' %}checked{% endif %}>
+        <span class="ico">🏠</span>
+        <span class="lbl">Kothi</span>
+      </label>
+      <label class="type-opt" id="opt-plot">
+        <input type="radio" name="property_type" value="plot"
+          {% if form.property_type.value == 'plot' %}checked{% endif %}>
+        <span class="ico">🌿</span>
+        <span class="lbl">Plot</span>
+      </label>
+    </div>
+    {% if form.property_type.errors %}<div class="err">{{ form.property_type.errors }}</div>{% endif %}
+
+    
+    <div class="sec-title">Common Details</div>
+    <div class="fg-2">
+      <div class="field full">
+        <label>Address</label>
+        {{ form.address }}
+        {% if form.address.errors %}<div class="err">{{ form.address.errors }}</div>{% endif %}
+      </div>
+      <div class="field full">
+        <label>Location (Google Maps link or area name)</label>
+        {{ form.location }}
+      </div>
+      <div class="field">
+        <label>Reference</label>
+        {{ form.reference }}
+      </div>
+      <div class="field">
+        <label>Listing Date</label>
+        {{ form.listing_date }}
+      </div>
+    </div>
+
+    
+    <div class="cond" id="size-dim-block">
+      <div class="sec-title">Size & Dimension</div>
+      <div class="fg-2">
+        <div class="field">
+          <label>Size (sqyd)</label>
+          {{ form.size }}
+        </div>
+        <div class="field">
+          <label>Dimension (Length × Width in ft)</label>
+          <div class="dim-row">
+            {{ form.dimension_l }}
+            <span class="dim-sep">×</span>
+            {{ form.dimension_w }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="sec-title">Pricing</div>
+    <div class="fg-2">
+      <div class="field">
+        <label>Expected Rate (₹)</label>
+        {{ form.expected_rate }}
+      </div>
+      <div class="field" id="rate-sqft-wrap">
+        <label>Rate per Sq.ft (₹) <span style="color:var(--flat-c);font-size:.7rem;">Flat only</span></label>
+        {{ form.rate_per_sqft }}
+      </div>
+    </div>
+
+    
+    <div class="cond" id="built-up-block">
+      <div class="sec-title">Built-up</div>
+      <div class="fg-2">
+        <div class="field">
+          <label>Area Built Up (sqft)</label>
+          {{ form.area_built_up }}
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="cond" id="flat-block">
+      <div class="sec-title" style="color:var(--flat-c)">Flat — Specific Details</div>
+      <div class="fg-3">
+        <div class="field">
+          <label>Super Area (sqft)</label>
+          {{ form.super_area }}
+        </div>
+        <div class="field">
+          <label>Carpet Area (sqft)</label>
+          {{ form.carpet_area }}
+        </div>
+        <div class="field">
+          <label>Configuration</label>
+          {{ form.bhk_type }}
+        </div>
+        <div class="field">
+          <label>Builder Name</label>
+          {{ form.builder }}
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="form-footer">
+      <button type="submit" class="btn btn-primary">💾 Save Listing</button>
+      <a href="/propertyform/" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+  </div>
+</div>
+
+<script>
+const radios = document.querySelectorAll('input[name="property_type"]');
+
+function sync() {
+  const val = document.querySelector('input[name="property_type"]:checked')?.value || '';
+
+  ['flat','kothi','plot'].forEach(t => {
+    document.getElementById('opt-'+t).className =
+      'type-opt' + (t === val ? ' sel-'+t : '');
+  });
+
+  const show = id => document.getElementById(id)?.classList.add('on');
+  const hide = id => document.getElementById(id)?.classList.remove('on');
+
+  ['size-dim-block','built-up-block','flat-block','kothi-note','plot-note','rate-sqft-wrap'].forEach(hide);
+
+  if (val === 'flat') {
+    show('flat-block');
+    show('built-up-block');
+    show('rate-sqft-wrap');
+
+  }
+  if (val === 'kothi') {
+    show('size-dim-block');
+    show('built-up-block');
+    show('kothi-note');
+  }
+  if (val === 'plot') {
+    show('size-dim-block');
+
+    show('plot-note');
+  }
+}
+
+radios.forEach(r => r.addEventListener('change', sync));
+sync();
+</script>
+{% endblock %}

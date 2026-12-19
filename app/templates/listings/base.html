@@ -1,0 +1,96 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ LAYOUT_DIR }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Form{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2ed;
+  --surface: #ffffff;
+  --ink: #18120a;
+  --muted: #7a6e62;
+  --border: #e0d8ce;
+  --accent: #bf4e1a;
+  --accent-light: #fdf0ea;
+  --gold: #b8933a;
+  --flat-c: #1d4ed8;
+  --flat-bg: #eff6ff;
+  --kothi-c: #15803d;
+  --kothi-bg: #f0fdf4;
+  --plot-c: #7c3aed;
+  --plot-bg: #f5f3ff;
+  --r: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+
+nav {
+  background: var(--ink);
+  height: 58px; padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+}
+.brand { font-family: 'Libre Baskerville', serif; font-size: 1.3rem; color: #fff; text-decoration: none; }
+.brand em { color: var(--gold); font-style: normal; }
+.nav-r { display: flex; align-items: center; gap: 1.5rem; }
+.nav-r a { color: #bbb; font-size: 0.85rem; text-decoration: none; font-weight: 500; transition: color .15s; }
+.nav-r a:hover { color: #fff; }
+.nav-add {
+  background: var(--accent); color: #fff !important;
+  padding: 0.4rem 1.1rem; border-radius: 6px; font-weight: 600 !important;
+}
+.nav-add:hover { background: #a03d12 !important; }
+
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+
+.btn {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .5rem 1.1rem; border-radius: 7px;
+  font: 500 .85rem 'Sora', sans-serif;
+  cursor: pointer; text-decoration: none; border: none; transition: all .15s;
+}
+.btn-primary   { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #a03d12; }
+.btn-ghost     { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: var(--border); }
+.btn-danger    { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+.btn-danger:hover { background: #fca5a5; }
+.btn-sm { padding: .3rem .75rem; font-size: .78rem; }
+
+
+.ph { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; }
+.ph h1 { font-family: 'Libre Baskerville', serif; font-size: 1.75rem; }
+.ph-actions { display: flex; gap: .6rem; }
+
+
+.badge {
+  display: inline-block; padding: .18rem .65rem;
+  border-radius: 999px; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+}
+.badge-flat  { background: var(--flat-bg);  color: var(--flat-c); }
+.badge-kothi { background: var(--kothi-bg); color: var(--kothi-c); }
+.badge-plot  { background: var(--plot-bg);  color: var(--plot-c); }
+.badge-bhk   { background: #f1f5f9; color: #475569; margin-left: .35rem; }
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<nav>
+  <a href="{{ country_prefix }}/propertyform/" class="brand">{% trans "List" %}</a>
+  <div class="nav-r">
+    <a href="{{ country_prefix }}/propertyform/">{% trans "Listings" %}</a>
+    <a href="{{ country_prefix }}/propertyform/add/" class="nav-add">{% trans "+ Add Listing" %}</a>
+  </div>
+</nav>
+<div class="wrap">
+  {% block content %}{% endblock %}
+</div>
+{% include "partials/locale_widgets.html" %}
+</body>
+</html>

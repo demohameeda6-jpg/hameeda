@@ -1,0 +1,1448 @@
+{
+ "categories": [
+  {
+   "slug": "home-loan",
+   "name": "Home loan",
+   "blurb": "Repayments, overpayments, refinancing, fixed vs variable and every loan decision in between."
+  },
+  {
+   "slug": "buying",
+   "name": "Buying",
+   "blurb": "What you can afford, true closing costs, offers, deposits and transfer tax."
+  },
+  {
+   "slug": "owning",
+   "name": "Owning",
+   "blurb": "Equity, upgrades, insurance, running costs, leases and maintenance."
+  },
+  {
+   "slug": "selling",
+   "name": "Selling",
+   "blurb": "What you actually receive, pricing decisions, auctions and timelines."
+  },
+  {
+   "slug": "renting",
+   "name": "Renting",
+   "blurb": "Affordability, rent rises, moving costs, deposits and leaving early."
+  },
+  {
+   "slug": "investing",
+   "name": "Investing",
+   "blurb": "Yield, cash flow, returns, stress tests and landlord decisions."
+  },
+  {
+   "slug": "agents",
+   "name": "Agents",
+   "blurb": "Commission, lead costs, targets and the economics of an agency."
+  },
+  {
+   "slug": "measurement",
+   "name": "Measurement",
+   "blurb": "Areas, quantities and costs for flooring, paint, concrete, roofing and brick."
+  },
+  {
+   "slug": "commercial",
+   "name": "Commercial",
+   "blurb": "Occupancy cost, rent reviews, break clauses, dilapidations and fit-out."
+  },
+  {
+   "slug": "development",
+   "name": "Development",
+   "blurb": "Residual land value, build cost, finance, planning and site costs."
+  }
+ ],
+ "calculators": [
+  {
+   "cat": "home-loan",
+   "slug": "mortgage-payment",
+   "title": "Mortgage payment",
+   "summary": "Monthly repayment, total interest and the true cost of the loan.",
+   "kw": "mortgage emi home loan repayment monthly payment instalment cost of loan",
+   "how": "Monthly payment = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the amount borrowed, r is the monthly rate (annual ÷ 12 ÷ 100) and n is the number of monthly payments. Property tax, insurance and fees are not included."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "overpayment-saving",
+   "title": "Overpayment saving",
+   "summary": "What paying extra each month actually saves.",
+   "kw": "overpay overpayment extra payment pay off early prepayment prepay save interest shorten term",
+   "how": "The normal payment is kept and the extra is added on top. The calculator counts how many months the loan then takes to clear (n = −ln(1 − P·r ÷ payment) ÷ ln(1+r)) and compares total interest with and without the extra."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "interest-vs-principal",
+   "title": "Interest vs principal",
+   "summary": "Where each payment actually goes, year by year.",
+   "kw": "amortisation amortization schedule principal interest split breakdown",
+   "how": "Each year, principal repaid = balance at the start of the year − balance at the end; interest = payments made in the year − principal repaid. Early years are mostly interest."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "refinance-break-even",
+   "title": "Refinance break-even",
+   "summary": "Whether switching lender is worth the fees.",
+   "kw": "refinance remortgage switch lender balance transfer break even fees",
+   "how": "Monthly saving = current payment − new payment (same remaining term). Break-even months = fees ÷ monthly saving. Net gain over the term = saving × months − fees."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "overpay-or-invest",
+   "title": "Overpay or invest",
+   "summary": "Guaranteed interest saved vs an assumed return.",
+   "kw": "overpay or invest pay off mortgage vs invest sip compare guaranteed return",
+   "how": "Route A: overpay until the loan is gone, then invest the whole payment until the original end date. Route B: pay normally and invest the spare cash every month. Both end loan-free; the calculator compares what is left."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "borrowing-power",
+   "title": "Borrowing power",
+   "summary": "Start from the payment, not the property price.",
+   "kw": "borrowing power how much can i borrow loan eligibility income affordability maximum loan",
+   "how": "Affordable payment = income × share − other debts. The loan that payment supports = payment × (1 − (1+r)^−n) ÷ r. Price = loan + deposit."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "rate-change-impact",
+   "title": "Rate change impact",
+   "summary": "What a rate move does to your payment and your total.",
+   "kw": "interest rate rise fall change impact rate hike payment increase",
+   "how": "Payment is recalculated at the new rate over the same term. The table shows the same loan at other rates."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "bridging-loan-cost",
+   "title": "Bridging loan cost",
+   "summary": "The real cost of short-term property finance.",
+   "kw": "bridging loan bridge finance short term loan cost auction",
+   "how": "Interest is rolled up monthly: loan × ((1 + monthly rate)^months − 1). Fees are added. The annualised cost = (total cost ÷ loan) ÷ months × 12."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "fee-vs-rate-comparison",
+   "title": "Fee vs rate comparison",
+   "summary": "Whether the low rate with a big fee is really cheaper.",
+   "kw": "fee vs rate arrangement fee product fee lower rate comparison compare mortgage deals",
+   "how": "Cost of a deal over the time you keep it = interest paid in those months + the fee. The cheaper deal is the one with the lower total."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "offset-mortgage-benefit",
+   "title": "Offset mortgage benefit",
+   "summary": "Whether offsetting beats leaving the money in savings.",
+   "kw": "offset mortgage savings offset account benefit",
+   "how": "Offsetting saves mortgage interest at the mortgage rate on the savings balance. Leaving the money in a savings account earns the savings rate less tax. The benefit is the difference. Term shortened assumes the payment stays the same."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "payment-holiday-cost",
+   "title": "Payment holiday cost",
+   "summary": "What pausing payments costs across the rest of the loan.",
+   "kw": "payment holiday mortgage holiday pause emi moratorium deferral",
+   "how": "Interest keeps building during the holiday, so the balance grows: balance × (1+r)^months. Keeping the old payment then takes longer to clear; the extra interest is the cost."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "interest-only-vs-repayment",
+   "title": "Interest only vs repayment",
+   "summary": "The monthly saving, and what it costs in the end.",
+   "kw": "interest only vs repayment capital repayment compare",
+   "how": "Interest-only payment = loan × rate ÷ 12. Repayment uses the standard amortising formula. With interest-only the full loan is still owed at the end."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "mortgage-term-comparison",
+   "title": "Mortgage term comparison",
+   "summary": "What a shorter term costs monthly and saves overall.",
+   "kw": "mortgage term comparison 15 year vs 30 year shorter longer tenure compare",
+   "how": "Both terms use the standard amortising payment. Interest saved = total interest on the longer term − total on the shorter term."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "mortgage-insurance",
+   "title": "Mortgage insurance",
+   "summary": "What high-LTV insurance costs, and when it stops.",
+   "kw": "mortgage insurance pmi lmi high ltv low deposit premium",
+   "how": "Premium each month = current balance × annual premium rate ÷ 12, charged until the balance falls to the stop level. Balance follows the normal amortisation schedule (house price is assumed flat)."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "fixed-or-variable",
+   "title": "Fixed or variable",
+   "summary": "The rate path at which fixing stops being worth it.",
+   "kw": "fixed or variable fixed rate vs floating rate tracker choose rate type",
+   "how": "Cost over the fixed period = interest paid in those months (+ fee for the fixed deal). The break-even rate is the average variable rate at which the variable loan would cost exactly the same."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "standard-variable-rate-cost",
+   "title": "Standard variable rate cost",
+   "summary": "What every month on the lender default rate costs.",
+   "kw": "svr standard variable rate reversion default rate end of fixed deal remortgage",
+   "how": "Payment is calculated at each rate on the same balance and term. Extra cost = difference × months."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "fortnightly-vs-monthly",
+   "title": "Fortnightly vs monthly",
+   "summary": "Where the fortnightly saving actually comes from.",
+   "kw": "fortnightly biweekly bi-weekly vs monthly payments accelerated weekly",
+   "how": "Fortnightly payment = half the monthly payment, paid 26 times a year (so 13 monthly payments a year). That extra payment shortens the term. Calculated with a per-fortnight rate of annual rate ÷ 26."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "when-to-pay-a-lump-sum",
+   "title": "When to pay a lump sum",
+   "summary": "The same lump sum, worth very different amounts.",
+   "kw": "lump sum pay lump sum when to pay bonus prepayment timing",
+   "how": "The lump sum is paid at different points and the normal payment is kept, so the loan finishes early. Interest saved = interest on the original schedule − interest when the lump sum is paid at that point."
+  },
+  {
+   "cat": "home-loan",
+   "slug": "mortgage-term-and-your-age",
+   "title": "Mortgage term and your age",
+   "summary": "The longest term your age allows, and what it costs.",
+   "kw": "mortgage term age retirement maximum age longest term older borrower",
+   "how": "Longest term = lender's maximum age − your age (capped at 40 years). The payment and total interest are compared with the term you wanted."
+  },
+  {
+   "cat": "buying",
+   "slug": "what-you-can-afford",
+   "title": "What you can afford",
+   "summary": "From income and deposit to a realistic asking price.",
+   "kw": "afford affordability how much house can i afford budget income deposit price",
+   "how": "Two tests, and the lower one wins. Income multiple: loan = income × multiple. Payment test: loan = (income ÷ 12 × share − other debts) × (1 − (1+r)^−n) ÷ r. Price = loan + deposit."
+  },
+  {
+   "cat": "buying",
+   "slug": "rent-vs-buy",
+   "title": "Rent vs buy",
+   "summary": "The answer depends mostly on how long you stay.",
+   "kw": "rent vs buy should i rent or buy break even renting buying compare",
+   "how": "Cost of buying = deposit + buying costs + mortgage payments + upkeep − what you receive on sale (sale price − selling costs − loan balance). Cost of renting = rent paid − investment gain on the deposit and buying costs. Simplified: it does not invest any monthly difference."
+  },
+  {
+   "cat": "buying",
+   "slug": "deposit-savings-plan",
+   "title": "Deposit savings plan",
+   "summary": "The deposit you need, and how long it takes to save it.",
+   "kw": "deposit savings plan down payment save for deposit how long",
+   "how": "Target deposit = price × %. Months are counted one at a time: balance = balance × (1 + r ÷ 12) + monthly saving, until it reaches the target."
+  },
+  {
+   "cat": "buying",
+   "slug": "closing-costs",
+   "title": "Closing costs",
+   "summary": "Total cash to complete, not just the deposit.",
+   "kw": "closing costs completion costs cash to close stamp duty registration fees buying costs",
+   "how": "Cash needed = deposit + transfer tax + fees. Closing costs exclude the deposit."
+  },
+  {
+   "cat": "buying",
+   "slug": "price-per-square-foot",
+   "title": "Price per square foot",
+   "summary": "The only fair way to compare two properties.",
+   "kw": "price per square foot sq ft psf per sq m per square metre compare properties",
+   "how": "Price per area unit = price ÷ area. The cheaper property per unit is better value on size alone."
+  },
+  {
+   "cat": "buying",
+   "slug": "joint-ownership-split",
+   "title": "Joint ownership split",
+   "summary": "A fair split when the deposits are not equal.",
+   "kw": "joint ownership split co-buyers couple equity share unequal deposit tenants in common",
+   "how": "Equity by deposit = each deposit ÷ total deposits. Monthly costs split by income = each income ÷ total income. A written agreement should record whichever you choose."
+  },
+  {
+   "cat": "buying",
+   "slug": "buying-abroad-true-cost",
+   "title": "Buying abroad: true cost",
+   "summary": "The real cost once the exchange rate margin is counted.",
+   "kw": "buying abroad overseas property exchange rate currency transfer fx foreign purchase true cost",
+   "how": "Headline cost = price × mid-market rate. The bank rate is worse by the margin. Add purchase taxes and legal costs in the foreign currency."
+  },
+  {
+   "cat": "buying",
+   "slug": "extend-or-move",
+   "title": "Extend or move",
+   "summary": "The cheaper route to the space you need.",
+   "kw": "extend or move extension loft conversion improve vs move house",
+   "how": "Extending: net cost = extension cost − value added. Moving: friction cost = selling costs on your home + buying costs on the new one + moving costs (the extra price buys a bigger asset, so it is not counted as lost)."
+  },
+  {
+   "cat": "buying",
+   "slug": "joint-income-affordability",
+   "title": "Joint income affordability",
+   "summary": "What two incomes borrow, after existing commitments.",
+   "kw": "joint income affordability two incomes couple joint mortgage combined borrowers co-applicant",
+   "how": "Incomes and debts are added together, then the same two tests as the single-income calculator apply: the income multiple and the payment test. The lower one is the loan."
+  },
+  {
+   "cat": "buying",
+   "slug": "bigger-deposit-better-rate",
+   "title": "Bigger deposit, better rate",
+   "summary": "What crossing an LTV threshold is really worth.",
+   "kw": "bigger deposit better rate ltv threshold loan to value larger down payment",
+   "how": "Both loans are priced at their own rate. Extra deposit = difference in deposits. Return on the extra deposit = yearly interest saved ÷ extra deposit."
+  },
+  {
+   "cat": "buying",
+   "slug": "buy-now-or-wait",
+   "title": "Buy now or wait",
+   "summary": "Whether saving longer actually leaves you better off.",
+   "kw": "buy now or wait should i wait to buy market timing save more deposit",
+   "how": "Waiting: the price grows, but the deposit grows by savings plus interest. The loan and payment you would need then are compared with buying now."
+  },
+  {
+   "cat": "buying",
+   "slug": "what-to-offer",
+   "title": "What to offer",
+   "summary": "An opening number and a walk-away number, decided in advance.",
+   "kw": "what to offer offer price negotiate bid how much to offer below asking",
+   "how": "A guide, not a rule. Walk-away = comparable value − repairs + a premium for competition (0%, 2% or 5% of comparables), capped at your budget. Opening offer = walk-away less a discount that grows with time on the market (3%, 5% or 8%)."
+  },
+  {
+   "cat": "buying",
+   "slug": "renegotiate-after-a-survey",
+   "title": "Renegotiate after a survey",
+   "summary": "Turn survey findings into a defensible number.",
+   "kw": "renegotiate after survey price reduction survey findings repairs homebuyer report",
+   "how": "Defensible reduction = repair quotes × (1 + contingency) × the share you ask for. Back it with written quotes."
+  },
+  {
+   "cat": "buying",
+   "slug": "cost-of-a-failed-purchase",
+   "title": "Cost of a failed purchase",
+   "summary": "What you lose if the transaction collapses.",
+   "kw": "failed purchase collapse sale fell through abort cost wasted fees gazundered",
+   "how": "Sum of all money already spent that you cannot get back. It shows what to weigh before pushing on with a risky deal."
+  },
+  {
+   "cat": "buying",
+   "slug": "off-plan-exposure",
+   "title": "Off-plan exposure",
+   "summary": "What is committed, and what a down-valuation would cost.",
+   "kw": "off plan off-plan exposure pre construction new development down valuation delay under construction",
+   "how": "Committed cash = price × share paid. If the valuation drops, the lender lends against the lower figure so you must fund the gap. Delay cost = months × rent."
+  },
+  {
+   "cat": "buying",
+   "slug": "part-buy-part-rent",
+   "title": "Part buy, part rent",
+   "summary": "Mortgage plus rent plus charges, the real monthly figure.",
+   "kw": "part buy part rent shared ownership monthly cost staircasing",
+   "how": "Your share = value × share. Mortgage on your share after the deposit. Rent = unowned share × rent rate ÷ 12. Add charges for the true monthly cost."
+  },
+  {
+   "cat": "buying",
+   "slug": "banded-transfer-tax",
+   "title": "Banded transfer tax",
+   "summary": "Stamp duty and transfer tax, with your own local bands.",
+   "kw": "stamp duty transfer tax land transaction tax registration duty banded sdlt ltt",
+   "how": "Each slice of the price is taxed at its own band rate; the rates and limits are yours to set to match local rules. Surcharge (for example a second-home charge) applies to the whole price."
+  },
+  {
+   "cat": "buying",
+   "slug": "gifted-deposit-impact",
+   "title": "Gifted deposit impact",
+   "summary": "What a family gift saves across the whole mortgage.",
+   "kw": "gifted deposit family gift parents help first time buyer bank of mum and dad",
+   "how": "Loans are compared with and without the gift. The gift lowers the loan and can move you into a cheaper rate band."
+  },
+  {
+   "cat": "buying",
+   "slug": "auction-buyer-costs",
+   "title": "Auction buyer costs",
+   "summary": "The real cost above the hammer price.",
+   "kw": "auction buyer costs hammer price buyers premium auction fees",
+   "how": "Total = hammer price + buyer's premium + admin + legal + transfer tax + survey + repairs. The 10% deposit is due on the day and the rest within the completion period."
+  },
+  {
+   "cat": "buying",
+   "slug": "cost-of-bidding-higher",
+   "title": "Cost of bidding higher",
+   "summary": "What each step above your target actually costs.",
+   "kw": "cost of bidding higher bid above asking sealed bids bidding war extra",
+   "how": "Each step adds to the price and the loan. Extra monthly = extra loan's payment; total extra = payment × months − extra loan (interest only) plus the extra price itself."
+  },
+  {
+   "cat": "buying",
+   "slug": "chain-risk",
+   "title": "Chain risk",
+   "summary": "How the odds fall as a chain gets longer.",
+   "kw": "chain risk property chain falls through collapse probability",
+   "how": "If each link independently has probability p of failing, the chain completes with probability (1 − p)^links. Expected loss = chance of collapse × what you lose."
+  },
+  {
+   "cat": "buying",
+   "slug": "self-employed-income",
+   "title": "Self-employed income",
+   "summary": "The income a lender actually uses, not the one you earned.",
+   "kw": "self employed income mortgage contractor freelancer business owner sole trader lender income",
+   "how": "Lenders pick a method; the income used is the average, lowest or latest year, and the loan is that income × the multiple. A falling profit trend is usually treated cautiously."
+  },
+  {
+   "cat": "buying",
+   "slug": "new-build-premium",
+   "title": "New build premium",
+   "summary": "What the new build costs extra, and when it evens out.",
+   "kw": "new build premium new home vs old energy efficiency resale value developer",
+   "how": "Premium = new price − existing price. Years to recover from lower running costs = premium ÷ yearly saving. The first-resale loss shows the price drop buyers often see as the new-build premium disappears."
+  },
+  {
+   "cat": "buying",
+   "slug": "title-indemnity",
+   "title": "Title indemnity",
+   "summary": "Insuring a title defect against putting it right.",
+   "kw": "title indemnity insurance title defect restrictive covenant missing consent legal indemnity",
+   "how": "Expected loss = value × loss% × chance. Break-even chance = premium ÷ (value × loss%). If your chance is below break-even, the premium costs more than the risk; if above, insure it."
+  },
+  {
+   "cat": "owning",
+   "slug": "home-equity",
+   "title": "Home equity",
+   "summary": "What you own outright, and what could be borrowed against it.",
+   "kw": "home equity equity release borrow against home heloc remortgage release equity",
+   "how": "Equity = value − mortgage balance. Borrowable = value × maximum LTV − balance."
+  },
+  {
+   "cat": "owning",
+   "slug": "renovation-return",
+   "title": "Renovation return",
+   "summary": "Whether the work adds more value than it costs.",
+   "kw": "renovation return roi home improvement remodel refurbishment extension value added",
+   "how": "Net gain = (value after − value before) − cost − disruption costs. Return = net gain ÷ total spend."
+  },
+  {
+   "cat": "owning",
+   "slug": "property-appreciation",
+   "title": "Property appreciation",
+   "summary": "Future value, and what it is worth in today's money.",
+   "kw": "property appreciation price growth future value inflation house price forecast",
+   "how": "Future value = value × (1 + growth)^years. In today's money = future value ÷ (1 + inflation)^years."
+  },
+  {
+   "cat": "owning",
+   "slug": "rebuild-cost-for-insurance",
+   "title": "Rebuild cost for insurance",
+   "summary": "Insure for what it costs to rebuild, not what it sells for.",
+   "kw": "rebuild cost buildings insurance sum insured reinstatement value how much to insure",
+   "how": "Rebuild cost = area × cost per unit × (1 + complexity) × (1 + clearance + fees). Cover should be at least this, regardless of market value."
+  },
+  {
+   "cat": "owning",
+   "slug": "energy-upgrade-payback",
+   "title": "Energy upgrade payback",
+   "summary": "How long an efficiency upgrade takes to pay for itself.",
+   "kw": "energy upgrade payback insulation windows heat pump efficiency retrofit epc",
+   "how": "Simple payback = net cost ÷ year-1 saving. With energy prices rising, each year's saving is larger, so payback is quicker."
+  },
+  {
+   "cat": "owning",
+   "slug": "solar-payback",
+   "title": "Solar payback",
+   "summary": "What solar saves, and when it pays for itself.",
+   "kw": "solar payback solar panels pv roof solar return export tariff",
+   "how": "Year-1 saving = output × (self-use × import price + exported share × export price) − maintenance. Later years grow with electricity prices and fall with degradation. Payback is when cumulative savings reach the cost."
+  },
+  {
+   "cat": "owning",
+   "slug": "heating-cost-comparison",
+   "title": "Heating cost comparison",
+   "summary": "Which heating system actually costs less to run.",
+   "kw": "heating cost comparison gas vs electric heat pump boiler running cost",
+   "how": "Running cost = heat needed ÷ efficiency × fuel price. A heat pump at 300% efficiency delivers three units of heat per unit of electricity. Payback = extra install cost ÷ yearly saving."
+  },
+  {
+   "cat": "owning",
+   "slug": "property-tax-estimate",
+   "title": "Property tax estimate",
+   "summary": "The annual charge, from assessed value and local rate.",
+   "kw": "property tax estimate council tax municipal tax rates real estate tax annual",
+   "how": "Taxable value = market value × assessment ratio − exemptions. Tax = taxable value × local rate. Check your local authority for the exact bands and rate."
+  },
+  {
+   "cat": "owning",
+   "slug": "second-home-running-cost",
+   "title": "Second home running cost",
+   "summary": "The annual cost, and the cost of each night you stay.",
+   "kw": "second home holiday home running cost cost per night vacation home",
+   "how": "Annual cost = 12 × (mortgage + utilities) + tax + insurance + maintenance + service charge. Cost per night = annual cost ÷ nights used."
+  },
+  {
+   "cat": "owning",
+   "slug": "downsizing-benefit",
+   "title": "Downsizing benefit",
+   "summary": "The cash released, after every cost of moving.",
+   "kw": "downsizing downsize smaller home retirement release cash trade down",
+   "how": "Cash released = sale − selling costs − mortgage − (new price + buying costs + moving)."
+  },
+  {
+   "cat": "owning",
+   "slug": "rolled-up-interest",
+   "title": "Rolled-up interest",
+   "summary": "How a released sum grows when nothing is repaid.",
+   "kw": "rolled up interest equity release lifetime mortgage compound interest later life",
+   "how": "Balance = amount × (1 + rate)^years. Nothing is repaid, so interest is charged on interest and the debt doubles roughly every 72 ÷ rate years."
+  },
+  {
+   "cat": "owning",
+   "slug": "home-charger-payback",
+   "title": "Home charger payback",
+   "summary": "How fast a home charger repays its installation.",
+   "kw": "home charger ev charger electric vehicle wallbox payback charging at home",
+   "how": "Yearly saving = energy × (public price − home price). Payback = (cost − grant) ÷ yearly saving."
+  },
+  {
+   "cat": "owning",
+   "slug": "service-charge-forecast",
+   "title": "Service charge forecast",
+   "summary": "What a service charge compounds to over a decade.",
+   "kw": "service charge forecast maintenance charge hoa fees increase over time flat charges",
+   "how": "Each year's charge = this year × (1 + increase)^t. The total is the sum across the years."
+  },
+  {
+   "cat": "owning",
+   "slug": "escalating-ground-rent",
+   "title": "Escalating ground rent",
+   "summary": "What a doubling clause costs over a lease.",
+   "kw": "escalating ground rent doubling ground rent leasehold lease ground rent review",
+   "how": "Rent in year t = starting rent × 2^(whole periods passed). The totals are added across the remaining lease. A high or fast-doubling ground rent can make a flat hard to sell or mortgage."
+  },
+  {
+   "cat": "owning",
+   "slug": "insurance-excess-choice",
+   "title": "Insurance excess choice",
+   "summary": "Whether the higher excess is worth the lower premium.",
+   "kw": "insurance excess deductible high excess low excess premium",
+   "how": "Yearly premium saving = low-excess premium − high-excess premium. Expected extra excess = claim chance × (high excess − low excess). The break-even claim chance is saving ÷ excess difference."
+  },
+  {
+   "cat": "owning",
+   "slug": "maintenance-budget",
+   "title": "Maintenance budget",
+   "summary": "What to set aside each month for a building that ages.",
+   "kw": "maintenance budget upkeep repairs 1% rule home maintenance reserve",
+   "how": "A common rule of thumb is 0.5% to 2.5% of value each year depending on age. Annual budget = value × rate. It is a guide; a survey gives a better figure."
+  },
+  {
+   "cat": "owning",
+   "slug": "replacement-fund",
+   "title": "Replacement fund",
+   "summary": "What to save monthly for a replacement you can see coming.",
+   "kw": "replacement fund sinking fund roof boiler replacement save monthly reserve",
+   "how": "Future cost = cost × (1 + inflation)^years left. The monthly saving that reaches it, after growth on savings already set aside, comes from the future-value annuity formula."
+  },
+  {
+   "cat": "owning",
+   "slug": "repair-or-replace",
+   "title": "Repair or replace",
+   "summary": "Cost per year of life, which is the only fair comparison.",
+   "kw": "repair or replace boiler roof windows appliance cost per year",
+   "how": "Cost per year of life = cost ÷ years of life. The lower figure is the better value; also weigh reliability and efficiency."
+  },
+  {
+   "cat": "owning",
+   "slug": "home-office-share",
+   "title": "Home office share",
+   "summary": "The share of home costs attributable to working there.",
+   "kw": "home office share work from home tax deduction wfh expenses office allowance",
+   "how": "Share = (office area ÷ total area) × (hours worked there ÷ 168 hours in a week). Claimable = costs × share. Tax rules vary by country; check yours before claiming."
+  },
+  {
+   "cat": "owning",
+   "slug": "tax-appeal-value",
+   "title": "Tax appeal value",
+   "summary": "What a successful assessment challenge is worth.",
+   "kw": "tax appeal property tax assessment challenge appeal reduction ratings",
+   "how": "Saving a year = (assessed − fair) × rate. Expected value = chance × total saving − cost."
+  },
+  {
+   "cat": "owning",
+   "slug": "under-insurance-check",
+   "title": "Under-insurance check",
+   "summary": "Whether your cover has quietly fallen behind rebuild costs.",
+   "kw": "under insurance underinsurance check sum insured average clause rebuild shortfall",
+   "how": "Cover ratio = sum insured ÷ rebuild cost. Many policies apply an average clause: a claim is paid at the ratio, so 78% cover pays about 78% of any claim."
+  },
+  {
+   "cat": "owning",
+   "slug": "housing-cost-in-retirement",
+   "title": "Housing cost in retirement",
+   "summary": "What the home takes out of a pension each month.",
+   "kw": "housing cost in retirement pension income retirement budget downsizing later life",
+   "how": "Total housing cost = all housing payments each month. Share of income = total ÷ income. Many planners aim for under about a third."
+  },
+  {
+   "cat": "owning",
+   "slug": "short-lease-value",
+   "title": "Short lease value",
+   "summary": "What a running-down lease does to value.",
+   "kw": "short lease value lease length years remaining leasehold flat lease extension",
+   "how": "Value is read from typical market relativities: about 98% at 90 years, 91% at 70, 80% at 50 and 58% at 30, interpolated between. It is a guide only; a valuer's figure is needed for a deal."
+  },
+  {
+   "cat": "owning",
+   "slug": "buying-the-freehold",
+   "title": "Buying the freehold",
+   "summary": "What buying out the freeholder should cost.",
+   "kw": "buying the freehold freehold purchase lease extension enfranchisement collective marriage value",
+   "how": "Freeholder's interest = ground rent capitalised over the lease + freehold value ÷ (1 + deferment rate)^years. If the lease is under 80 years, the freeholder is also paid a share of marriage value (the increase in value when the leases merge). A valuer should confirm the actual figure."
+  },
+  {
+   "cat": "owning",
+   "slug": "flood-risk-cost",
+   "title": "Flood risk cost",
+   "summary": "What flood risk costs, and whether measures repay.",
+   "kw": "flood risk cost flood insurance flood defence resilience measures flood zone",
+   "how": "Expected yearly loss = chance × damage. Measures save the reduction in expected loss and in premium each year; payback = cost ÷ yearly saving."
+  },
+  {
+   "cat": "owning",
+   "slug": "water-meter-saving",
+   "title": "Water meter saving",
+   "summary": "Whether a meter would cost you less than the fixed charge.",
+   "kw": "water meter saving metered water bill water rates usage",
+   "how": "Metered bill = people × litres × 365 ÷ 1000 × price per m³ + standing charge. The break-even use is where the metered bill equals the fixed bill."
+  },
+  {
+   "cat": "owning",
+   "slug": "boundary-dispute-cost",
+   "title": "Boundary dispute cost",
+   "summary": "Whether fighting is worth more than settling.",
+   "kw": "boundary dispute cost neighbour dispute legal costs settle or fight land dispute party fence",
+   "how": "Fight: win → keep the value, minus the share of your costs not recovered; lose → pay your own costs and theirs. Settle: value kept × settlement share − settlement costs. The calculator compares the expected outcomes."
+  },
+  {
+   "cat": "owning",
+   "slug": "home-adaptation-cost",
+   "title": "Home adaptation cost",
+   "summary": "Adaptations against the cost of the alternative.",
+   "kw": "home adaptation cost disabled facilities grant stairlift ramp wet room accessible adapt home age in place",
+   "how": "Adapting: net cost = adaptations − grant. Moving: selling and buying costs + premium for an accessible home + moving costs."
+  },
+  {
+   "cat": "selling",
+   "slug": "seller-net-proceeds",
+   "title": "Seller net proceeds",
+   "summary": "The cheque you actually receive after every deduction.",
+   "kw": "seller net proceeds sale proceeds what will i get selling costs after selling",
+   "how": "Net proceeds = sale price − agent fee − legal fees − mortgage − early repayment charge − tax − other costs."
+  },
+  {
+   "cat": "selling",
+   "slug": "price-reduction",
+   "title": "Price reduction",
+   "summary": "Whether cutting the price beats waiting another month.",
+   "kw": "price reduction cut asking price reduce price stale listing drop price",
+   "how": "Net outcome = expected price − holding costs while waiting. Compare staying put with cutting. The result depends on your own wait estimates, so treat it as a guide."
+  },
+  {
+   "cat": "selling",
+   "slug": "holding-cost",
+   "title": "Holding cost",
+   "summary": "What every extra month on the market really costs.",
+   "kw": "holding cost carrying cost selling cost of waiting per month on market",
+   "how": "Monthly holding cost = all running costs. Total = monthly cost × months. Per day = monthly cost × 12 ÷ 365."
+  },
+  {
+   "cat": "selling",
+   "slug": "price-bracket-check",
+   "title": "Price bracket check",
+   "summary": "Whether your price puts you in front of buyers at all.",
+   "kw": "price bracket search bracket rightmove zillow price band asking price portal filter price threshold",
+   "how": "Buyers filter by price ceilings that jump in steps. A price just above a step is hidden from searches capped at that step. The calculator shows how far down the next step is and the cut that gets you in front of more buyers."
+  },
+  {
+   "cat": "selling",
+   "slug": "auction-reserve",
+   "title": "Auction reserve",
+   "summary": "The reserve you need to walk away with your number.",
+   "kw": "auction reserve price reserve guide price sell at auction minimum price",
+   "how": "Minimum reserve = (debt + fixed costs) ÷ (1 − fee). Suggested reserve = the higher of that and the guide price. Reserves are normally set at or just below the guide."
+  },
+  {
+   "cat": "selling",
+   "slug": "sale-timeline-cost",
+   "title": "Sale timeline cost",
+   "summary": "How long a sale takes, and what the wait costs.",
+   "kw": "sale timeline how long to sell house time to sell weeks completion process",
+   "how": "Total weeks = preparation + finding a buyer + legal process. Cost of the wait = weeks × 12 ÷ 52 × monthly holding cost."
+  },
+  {
+   "cat": "selling",
+   "slug": "comparable-adjustment",
+   "title": "Comparable adjustment",
+   "summary": "Turn one similar sale into a value for yours.",
+   "kw": "comparable adjustment comps valuation cma comparative market analysis value my home",
+   "how": "Adjusted value = comparable price + size adjustment (area difference × the comparable's price per unit × share) + condition adjustment, then moved for market change since it sold."
+  },
+  {
+   "cat": "selling",
+   "slug": "off-market-sale",
+   "title": "Off-market sale",
+   "summary": "What a private offer has to beat to be worth taking.",
+   "kw": "off market sale private sale quiet sale off-market vs open market pocket listing",
+   "how": "Open-market net = price − agent fee − marketing − holding costs while waiting. Break-even private offer = open-market net ÷ (1 − private fee). Above that, the private offer is better."
+  },
+  {
+   "cat": "selling",
+   "slug": "part-exchange",
+   "title": "Part exchange",
+   "summary": "The developer discount against the fees and time it saves.",
+   "kw": "part exchange developer part ex new build part-exchange trade in home",
+   "how": "Open-market net = value − fees − holding costs. Part-exchange net = value × offer % + incentive. The difference is the real price of convenience."
+  },
+  {
+   "cat": "selling",
+   "slug": "selling-an-inherited-property",
+   "title": "Selling an inherited property",
+   "summary": "What waiting for the open market is worth per month.",
+   "kw": "selling inherited property probate inheritance estate sale deceased house sell quick",
+   "how": "Net gain from waiting = (open price − quick price) − extra selling costs − holding costs for the extra months. Per month = net gain ÷ months."
+  },
+  {
+   "cat": "renting",
+   "slug": "rent-affordability",
+   "title": "Rent affordability",
+   "summary": "A rent you can sustain, not just qualify for.",
+   "kw": "rent affordability how much rent can i afford 30% rule rent budget",
+   "how": "Rule-of-thumb rent = income × share. Sustainable rent = income − debts − bills − savings. The lower of the two is the safer ceiling."
+  },
+  {
+   "cat": "renting",
+   "slug": "rent-increase",
+   "title": "Rent increase",
+   "summary": "What yearly rises compound to over a tenancy.",
+   "kw": "rent increase rent rise compound escalation rent hike over time",
+   "how": "Rent in year t = current rent × (1 + increase)^(t − 1). The extra paid compares with the rent staying flat."
+  },
+  {
+   "cat": "renting",
+   "slug": "shared-rent-split",
+   "title": "Shared rent split",
+   "summary": "A fair share when the rooms are not equal.",
+   "kw": "shared rent split housemates flatmates roommates room sizes fair split bills",
+   "how": "Rent after the premium is split by room area. Bills are split equally between the people. Add the room premium to the room that has the bathroom."
+  },
+  {
+   "cat": "renting",
+   "slug": "cost-of-moving",
+   "title": "Cost of moving",
+   "summary": "Everything a move costs before you have the keys.",
+   "kw": "cost of moving rental move house moving costs deposit removals relocation",
+   "how": "Sum of all one-off costs. The deposit is returned later, so the unrecoverable cost is shown separately."
+  },
+  {
+   "cat": "renting",
+   "slug": "rental-income-requirement",
+   "title": "Rental income requirement",
+   "summary": "The income a landlord will want to see.",
+   "kw": "rental income requirement income to rent landlord requirement 3x rent guarantor referencing",
+   "how": "Required monthly income = rent × multiple. A guarantor is often asked to show income at a multiple of the yearly rent."
+  },
+  {
+   "cat": "renting",
+   "slug": "deposit-deduction-check",
+   "title": "Deposit deduction check",
+   "summary": "What a deduction is worth once age is accounted for.",
+   "kw": "deposit deduction check deposit dispute landlord claim damage wear and tear betterment",
+   "how": "Fair deduction = replacement cost × remaining life ÷ total life (betterment: you pay only for the life you used), plus fair cleaning. Normal wear and tear is not chargeable."
+  },
+  {
+   "cat": "renting",
+   "slug": "leaving-a-tenancy-early",
+   "title": "Leaving a tenancy early",
+   "summary": "What leaving early costs against staying liable.",
+   "kw": "leaving a tenancy early break lease end tenancy early termination lease break fee surrender",
+   "how": "Staying liable: rent × months left. Leaving: termination fee (or rent until re-let, whichever your contract says) + re-letting fee. The cheaper figure is the better route."
+  },
+  {
+   "cat": "renting",
+   "slug": "arrears-payment-plan",
+   "title": "Arrears payment plan",
+   "summary": "Whether a repayment plan clears the debt in time.",
+   "kw": "arrears payment plan rent arrears repayment plan back rent owe landlord",
+   "how": "Months to clear = arrears ÷ extra payment each month. Arrears are also shown in months of rent against the level where landlords can act."
+  },
+  {
+   "cat": "renting",
+   "slug": "deposit-replacement",
+   "title": "Deposit replacement",
+   "summary": "A recurring fee against money you get back.",
+   "kw": "deposit replacement scheme zero deposit rent deposit alternative reposit deposit insurance",
+   "how": "A deposit is returned at the end but ties up cash (cost = deposit × return foregone). A replacement scheme charges a fee that is never returned. Compare the two totals."
+  },
+  {
+   "cat": "investing",
+   "slug": "rental-yield",
+   "title": "Rental yield",
+   "summary": "Gross, net, and what your own cash actually returns.",
+   "kw": "rental yield gross yield net yield rental return roi buy to let rental income",
+   "how": "Gross yield = yearly rent ÷ price. Net yield = (rent after voids − running costs) ÷ (price + purchase costs). Return on your cash = (net income − loan interest) ÷ cash you put in."
+  },
+  {
+   "cat": "investing",
+   "slug": "landlord-cash-flow",
+   "title": "Landlord cash flow",
+   "summary": "What a let property leaves after every cost.",
+   "kw": "landlord cash flow monthly cash flow rental profit net rental income buy to let cash flow",
+   "how": "Monthly cash flow = rent × (1 − voids) − management − maintenance − fixed costs − mortgage payment."
+  },
+  {
+   "cat": "investing",
+   "slug": "cap-rate",
+   "title": "Cap rate",
+   "summary": "Net operating income against price, the investor measure.",
+   "kw": "cap rate capitalisation rate noi net operating income investment property",
+   "how": "NOI = rent × (1 − vacancy) − operating costs (no mortgage, no tax). Cap rate = NOI ÷ price."
+  },
+  {
+   "cat": "investing",
+   "slug": "break-even-rent",
+   "title": "Break-even rent",
+   "summary": "The lowest rent that still covers every cost.",
+   "kw": "break even rent minimum rent to cover mortgage landlord break-even",
+   "how": "Break-even rent R solves R × (1 − void) × (1 − management) − R × maintenance = mortgage + fixed costs, so R = (mortgage + fixed) ÷ ((1 − void) × (1 − management) − maintenance)."
+  },
+  {
+   "cat": "investing",
+   "slug": "capital-gain",
+   "title": "Capital gain",
+   "summary": "Real profit after every cost, then after tax.",
+   "kw": "capital gain capital gains tax profit on sale property gain cgt",
+   "how": "Gain = sale − selling costs − (purchase + purchase costs + improvements). Taxable gain = gain − allowance. Tax = taxable gain × rate. Rules and rates depend on the country and holding period."
+  },
+  {
+   "cat": "investing",
+   "slug": "cash-on-cash-return",
+   "title": "Cash-on-cash return",
+   "summary": "What your own money earns, not what the building earns.",
+   "kw": "cash on cash return coc return investment property cash invested",
+   "how": "Cash-on-cash = yearly cash flow after mortgage payments ÷ cash invested (deposit + purchase costs)."
+  },
+  {
+   "cat": "investing",
+   "slug": "gross-rent-multiplier",
+   "title": "Gross rent multiplier",
+   "summary": "The fastest first filter on a rental listing.",
+   "kw": "gross rent multiplier grm rent multiple price to rent filter",
+   "how": "GRM = price ÷ yearly gross rent. Lower is cheaper per unit of rent. 1 ÷ GRM is the gross yield."
+  },
+  {
+   "cat": "investing",
+   "slug": "rent-to-price-rule",
+   "title": "Rent-to-price rule",
+   "summary": "A thirty-second screen on any rental listing.",
+   "kw": "rent to price rule 1% rule 2% rule rent price ratio rental screen",
+   "how": "Rent-to-price = monthly rent ÷ price. The 1% rule says monthly rent should be at least 1% of the price. It is a fast filter, not a verdict."
+  },
+  {
+   "cat": "investing",
+   "slug": "debt-service-coverage",
+   "title": "Debt service coverage",
+   "summary": "The ratio lenders use to size an investment loan.",
+   "kw": "debt service coverage ratio dscr commercial loan lender investment loan sizing",
+   "how": "DSCR = net operating income ÷ yearly debt service. The most the lender will lend = (NOI ÷ target) as a payment, converted to a loan."
+  },
+  {
+   "cat": "investing",
+   "slug": "total-return",
+   "title": "Total return",
+   "summary": "All four ways a rental property makes money, in one number.",
+   "kw": "total return investment property appreciation cash flow loan paydown tax benefit four returns",
+   "how": "Year 1: cash flow (NOI − mortgage payments) + price growth + principal repaid + tax benefit, all ÷ cash invested."
+  },
+  {
+   "cat": "investing",
+   "slug": "rental-stress-test",
+   "title": "Rental stress test",
+   "summary": "The cover test that decides your buy-to-let loan size.",
+   "kw": "rental stress test icr interest cover ratio buy to let loan size rent cover",
+   "how": "Interest cover = yearly rent ÷ (loan × stressed rate). The most you can borrow = yearly rent ÷ (required cover × stressed rate)."
+  },
+  {
+   "cat": "investing",
+   "slug": "cost-of-a-void",
+   "title": "Cost of a void",
+   "summary": "What every empty day costs a landlord.",
+   "kw": "cost of a void void period empty property vacancy cost between tenants",
+   "how": "Lost rent = rent × 12 ÷ 365 × days. Costs while empty = bills × days ÷ 30, plus re-letting costs. The mortgage still has to be paid."
+  },
+  {
+   "cat": "investing",
+   "slug": "holiday-let-income",
+   "title": "Holiday let income",
+   "summary": "What a short-term let earns after every deduction.",
+   "kw": "holiday let income airbnb short term rental str vacation rental net income",
+   "how": "Revenue = rate × 365 × occupancy. Deduct platform and management fees, cleaning per stay, utilities and yearly fixed costs."
+  },
+  {
+   "cat": "investing",
+   "slug": "short-let-vs-long-let",
+   "title": "Short let vs long let",
+   "summary": "The net difference, and what it costs you in hours.",
+   "kw": "short let vs long let airbnb vs tenant holiday let vs assured tenancy compare",
+   "how": "Long-let net = rent × 12 × (1 − voids) × (1 − management). Short-let net = revenue − platform fee − cleaning − extra utilities. The difference per extra hour shows if the effort pays."
+  },
+  {
+   "cat": "investing",
+   "slug": "portfolio-loan-to-value",
+   "title": "Portfolio loan-to-value",
+   "summary": "Aggregate gearing, and what is left to borrow.",
+   "kw": "portfolio loan to value portfolio ltv gearing landlord portfolio refinance headroom",
+   "how": "Portfolio LTV = total debt ÷ total value. Headroom = total value × maximum LTV − total debt."
+  },
+  {
+   "cat": "investing",
+   "slug": "rent-guarantee-insurance",
+   "title": "Rent guarantee insurance",
+   "summary": "How likely a claim must be for the premium to pay.",
+   "kw": "rent guarantee insurance rent protection landlord insurance default tenant",
+   "how": "Expected payout = chance × months × rent. Premium = rent × 12 × rate. The break-even chance is premium ÷ (months × rent)."
+  },
+  {
+   "cat": "investing",
+   "slug": "self-manage-or-use-an-agent",
+   "title": "Self-manage or use an agent",
+   "summary": "What managing it yourself actually pays per hour.",
+   "kw": "self manage or use agent letting agent fee landlord diy management",
+   "how": "Agent cost a year = rent × 12 × fee. Your cost of managing = hours × 12 × hourly value. Effective pay = agent fee saved ÷ hours spent."
+  },
+  {
+   "cat": "investing",
+   "slug": "is-your-rent-keeping-pace",
+   "title": "Is your rent keeping pace?",
+   "summary": "What the rent would be if it had kept pace with inflation.",
+   "kw": "is your rent keeping pace rent review inflation increase rent underpriced below market rent",
+   "how": "Rent that kept pace = current rent × (1 + rate)^years. The gap shows how far behind the current rent is. This is a guide, not a legal limit."
+  },
+  {
+   "cat": "investing",
+   "slug": "management-fee-check",
+   "title": "Management fee check",
+   "summary": "The true percentage a letting agent takes.",
+   "kw": "management fee check letting agent fees true cost property management fee",
+   "how": "Yearly cost = management fee on rent + (tenant-find fee + inventory) spread over the tenancy + renewals + mark-up on repairs, then any tax. Dividing by yearly rent gives the true percentage."
+  },
+  {
+   "cat": "investing",
+   "slug": "arrears-recovery",
+   "title": "Arrears recovery",
+   "summary": "Whether chasing arrears beats cutting the losses.",
+   "kw": "arrears recovery rent arrears chase debt write off bad debt unpaid rent",
+   "how": "Expected value of chasing = chance × amount recovered − costs. Writing off is worth the tax relief only. The higher figure is the better route."
+  },
+  {
+   "cat": "investing",
+   "slug": "room-by-room-letting",
+   "title": "Room-by-room letting",
+   "summary": "What a multi-let actually nets after bills and voids.",
+   "kw": "room by room letting hmo multi let house share rooms rent each room",
+   "how": "Multi-let net = rooms × rent × (1 − voids) × (1 − management) − bills × 12 − licence. Single-let net = whole rent × 12 × (1 − voids) × (1 − management)."
+  },
+  {
+   "cat": "investing",
+   "slug": "property-vs-the-market",
+   "title": "Property vs the market",
+   "summary": "The comparison once transaction costs are counted.",
+   "kw": "property vs the market stocks vs property index fund compare investment returns",
+   "how": "Property: invest after buying costs, earn yield + growth each year (income reinvested), then pay selling costs. Market: compounds at the index return. Not adjusted for risk, leverage or tax."
+  },
+  {
+   "cat": "investing",
+   "slug": "student-let-yield",
+   "title": "Student let yield",
+   "summary": "Net yield when the year is only partly let.",
+   "kw": "student let yield student property hmo student rent academic year net yield",
+   "how": "Rent = rooms × weekly rent × weeks let. Net yield = (rent − management − bills − other costs) ÷ price."
+  },
+  {
+   "cat": "investing",
+   "slug": "mixed-use-apportionment",
+   "title": "Mixed-use apportionment",
+   "summary": "Splitting a building by value, not just by area.",
+   "kw": "mixed use apportionment split building residential commercial value allocation shop with flat",
+   "how": "Value share = area × relative value per unit ÷ total weighted area. Splitting by area alone ignores that the two uses are worth different amounts per unit."
+  },
+  {
+   "cat": "investing",
+   "slug": "landlord-cash-reserve",
+   "title": "Landlord cash reserve",
+   "summary": "The buffer a portfolio needs to survive a bad year.",
+   "kw": "landlord cash reserve emergency fund landlord buffer portfolio reserve void repair",
+   "how": "Reserve = properties × share empty × monthly fixed costs × months, plus a repair fund for every property."
+  },
+  {
+   "cat": "investing",
+   "slug": "refurbish-and-sell",
+   "title": "Refurbish and sell",
+   "summary": "What a flip nets once every cost is counted.",
+   "kw": "refurbish and sell flip house flipping property flip profit renovation resale",
+   "how": "Profit = sale − selling costs − purchase − buying costs − refurbishment − holding costs − loan interest. Maximum purchase price shows what to pay for a 20% margin on sale price."
+  },
+  {
+   "cat": "investing",
+   "slug": "rent-to-rent-margin",
+   "title": "Rent-to-rent margin",
+   "summary": "The margin, and the occupancy that wipes it out.",
+   "kw": "rent to rent margin rent2rent sublet serviced accommodation sa deal rent to rent profit",
+   "how": "Margin = rooms × rent × occupancy − rent paid − bills − other costs. Break-even occupancy = costs ÷ full rent roll."
+  },
+  {
+   "cat": "investing",
+   "slug": "sourcing-fee-check",
+   "title": "Sourcing fee check",
+   "summary": "Whether the discount survives the sourcing fee.",
+   "kw": "sourcing fee deal sourcing discount below market value bmv property sourcer fee",
+   "how": "Real discount = market value − (price + sourcing fee + buying costs + refurbishment). A deal worth taking leaves a discount after every cost."
+  },
+  {
+   "cat": "investing",
+   "slug": "parking-space-income",
+   "title": "Parking space income",
+   "summary": "What a spare space earns, and what it adds to value.",
+   "kw": "parking space income garage rent car park space income storage",
+   "how": "Net income = rent × 12 × occupancy − costs. Yield = net income ÷ cost. Value added = net income ÷ accepted yield."
+  },
+  {
+   "cat": "investing",
+   "slug": "annexe-income",
+   "title": "Annexe income",
+   "summary": "What a separate unit returns on the cost of building it.",
+   "kw": "annexe income granny flat adu garden room annex rental backyard cottage income",
+   "how": "Yield on cost = net income ÷ total cost. Value added = net income ÷ accepted yield. The difference to the cost is the profit created."
+  },
+  {
+   "cat": "investing",
+   "slug": "valuation-from-yield",
+   "title": "Valuation from yield",
+   "summary": "Income into capital value, and how sensitive it is.",
+   "kw": "valuation from yield capitalisation value yield valuation investment valuation income to value",
+   "how": "Value = net income ÷ yield. The table shows how much value moves when the yield moves by half a point."
+  },
+  {
+   "cat": "investing",
+   "slug": "internal-rate-of-return",
+   "title": "Internal rate of return",
+   "summary": "One annualised number for a whole holding period.",
+   "kw": "internal rate of return irr investment return annualised holding period property irr",
+   "how": "IRR is the discount rate at which the present value of all cash flows (year 0 outflow, yearly inflows, the exit) equals zero. It is found by repeated halving."
+  },
+  {
+   "cat": "investing",
+   "slug": "leverage-effect",
+   "title": "Leverage effect",
+   "summary": "What borrowing does to returns, both ways.",
+   "kw": "leverage effect gearing borrowing returns return on equity loan to value leveraged investment",
+   "how": "Return on equity = property return + (property return − interest rate) × debt ÷ equity. The same formula shows the loss when the property return falls."
+  },
+  {
+   "cat": "investing",
+   "slug": "hold-or-sell-now",
+   "title": "Hold or sell now",
+   "summary": "Whether holding beats releasing the capital.",
+   "kw": "hold or sell now sell investment property keep or sell reinvest release equity",
+   "how": "Hold return on equity = (net income − interest + price growth) ÷ equity. Sell: equity after selling costs earns the alternative return."
+  },
+  {
+   "cat": "investing",
+   "slug": "overseas-rental-income",
+   "title": "Overseas rental income",
+   "summary": "What foreign rent is worth once it reaches your account.",
+   "kw": "overseas rental income foreign property rent currency exchange tax nri rental abroad",
+   "how": "Net foreign = rent × (1 − foreign tax). Converted at the rate less margin, then home tax on the rest. The last row repeats the result if the exchange rate moves."
+  },
+  {
+   "cat": "investing",
+   "slug": "reit-or-direct-ownership",
+   "title": "REIT or direct ownership",
+   "summary": "Listed property against a building you own.",
+   "kw": "reit or direct ownership reit vs buy to let listed property fund invest compare",
+   "how": "REIT: yield + growth − charges, compounded. Direct: money after buying costs earns yield + growth, then selling costs. Direct ownership brings concentration, effort and illiquidity that this figure ignores."
+  },
+  {
+   "cat": "investing",
+   "slug": "short-let-compliance-cost",
+   "title": "Short-let compliance cost",
+   "summary": "The regulatory cost of running a short let.",
+   "kw": "short let compliance cost licence registration airbnb regulation 90 night limit permit",
+   "how": "Annual cost = licence + safety + insurance + other + per-night tax × nights. Compare with revenue to see how much of it compliance takes."
+  },
+  {
+   "cat": "investing",
+   "slug": "efficiency-standard-cost",
+   "title": "Efficiency standard cost",
+   "summary": "What compliance costs against the rent it protects.",
+   "kw": "efficiency standard cost minimum energy efficiency standard meets epc landlord compliance meps upgrade",
+   "how": "Cost to you = lower of the upgrade cost and the cap. Rent protected = yearly rent you could not legally collect without the upgrade. The ratio is the cost as months of rent."
+  },
+  {
+   "cat": "investing",
+   "slug": "subdivision-value",
+   "title": "Subdivision value",
+   "summary": "Whether splitting a property creates value or destroys it.",
+   "kw": "subdivision value split property subdivide lot split convert house into flats unlock value",
+   "how": "Gross value = units × value each. Costs = conversion + fees + holding costs + selling costs. Uplift = gross value − selling costs − conversion − fees − holding − current value."
+  },
+  {
+   "cat": "agents",
+   "slug": "agent-commission",
+   "title": "Agent commission",
+   "summary": "What the deal pays you, not what it pays the office.",
+   "kw": "agent commission real estate commission broker fee how much do agents make commission calculator",
+   "how": "Commission = price × rate. You keep commission × your share × (1 − referral). Tax is set aside from that."
+  },
+  {
+   "cat": "agents",
+   "slug": "cost-per-enquiry",
+   "title": "Cost per enquiry",
+   "summary": "The number that settles most advertising arguments.",
+   "kw": "cost per enquiry cost per lead cpl advertising spend lead cost marketing cost per deal",
+   "how": "Cost per enquiry = spend ÷ enquiries. The same spend divided by qualified leads, viewings, offers and deals shows where the money really goes."
+  },
+  {
+   "cat": "agents",
+   "slug": "commission-split",
+   "title": "Commission split",
+   "summary": "From gross commission to what lands in your account.",
+   "kw": "commission split agent split broker split brokerage split referral fee take home commission",
+   "how": "Your share = gross × split. Take away the referral fee and desk fee, then tax."
+  },
+  {
+   "cat": "agents",
+   "slug": "deals-to-hit-target",
+   "title": "Deals to hit target",
+   "summary": "Turn an income goal into a number of deals.",
+   "kw": "deals to hit target income goal how many deals how many sales do i need agent income goal",
+   "how": "Income needed before tax = goal ÷ (1 − tax) + expenses. Deals = that ÷ (average price × commission rate × your split)."
+  },
+  {
+   "cat": "agents",
+   "slug": "lead-conversion-funnel",
+   "title": "Lead conversion funnel",
+   "summary": "How many leads a sales target really needs.",
+   "kw": "lead conversion funnel leads needed sales funnel viewings to offers pipeline target",
+   "how": "Work backwards: offers = deals ÷ completion rate; viewings = offers ÷ offer rate; leads = viewings ÷ viewing rate."
+  },
+  {
+   "cat": "agents",
+   "slug": "marketing-return",
+   "title": "Marketing return",
+   "summary": "What each unit of advertising spend brings back.",
+   "kw": "marketing return roi advertising return real estate marketing roi spend per deal",
+   "how": "Return = (deals × commission × share − spend) ÷ spend. Return multiple = income ÷ spend."
+  },
+  {
+   "cat": "agents",
+   "slug": "agency-break-even",
+   "title": "Agency break-even",
+   "summary": "The deals a month that cover your costs.",
+   "kw": "agency break even estate agency costs deals per month overheads brokerage break-even",
+   "how": "Contribution per deal = income × (1 − variable cost). Break-even deals = fixed costs ÷ contribution."
+  },
+  {
+   "cat": "agents",
+   "slug": "lettings-book-value",
+   "title": "Lettings book value",
+   "summary": "What a managed portfolio earns, and what it is worth.",
+   "kw": "lettings book value rental management portfolio value property management business valuation",
+   "how": "Fee income = properties × rent × 12 × fee. Profit = fee income − running costs. Books are often sold at a multiple of recurring income; the multiple depends on market and quality."
+  },
+  {
+   "cat": "agents",
+   "slug": "referral-value",
+   "title": "Referral value",
+   "summary": "What a referral relationship is actually worth.",
+   "kw": "referral value referral fee referral partner lifetime value agent referrals worth",
+   "how": "Deals = referrals × conversion. Income = deals × commission. Net = income × (1 − referral fee). Lifetime value is the yearly net × years."
+  },
+  {
+   "cat": "agents",
+   "slug": "asking-vs-sold-ratio",
+   "title": "Asking vs sold ratio",
+   "summary": "How close your asking prices come to reality.",
+   "kw": "asking vs sold ratio sale to list price ratio listing accuracy sold price vs asking price",
+   "how": "Ratio = sold ÷ asking. A ratio far below 100% means listings were priced too high or sellers were over-promised."
+  },
+  {
+   "cat": "agents",
+   "slug": "viewings-per-offer",
+   "title": "Viewings per offer",
+   "summary": "The viewing volume a sales target actually needs.",
+   "kw": "viewings per offer viewings needed sales target viewing ratio how many viewings",
+   "how": "Offers = deals × offers per deal. Viewings = offers × viewings per offer. Viewings per day = viewings ÷ days."
+  },
+  {
+   "cat": "agents",
+   "slug": "desk-cost",
+   "title": "Desk cost",
+   "summary": "What one seat in the office actually costs.",
+   "kw": "desk cost office cost per agent desk fee brokerage overhead per desk seat cost",
+   "how": "Cost per desk = total monthly office costs ÷ desks. Deals to cover = cost per desk ÷ income per deal."
+  },
+  {
+   "cat": "agents",
+   "slug": "staff-cost-per-deal",
+   "title": "Staff cost per deal",
+   "summary": "What each transaction costs in salary and overhead.",
+   "kw": "staff cost per deal employee cost negotiator cost salary overhead per transaction hiring cost",
+   "how": "Total cost = salary × (1 + on-costs) + overhead. Cost per deal = total ÷ deals."
+  },
+  {
+   "cat": "agents",
+   "slug": "portal-subscription-return",
+   "title": "Portal subscription return",
+   "summary": "What the portal spend brings back in fees.",
+   "kw": "portal subscription return zillow rightmove portal fees listing portal roi 99acres magicbricks",
+   "how": "Deals a month = leads × conversion. Return = deals × commission − subscription. Cost per lead = fee ÷ leads."
+  },
+  {
+   "cat": "measurement",
+   "slug": "land-area-converter",
+   "title": "Land area converter",
+   "summary": "Every common area unit, converted at once.",
+   "kw": "land area converter area converter square feet to square meter acre hectare marla kanal gaj cent guntha bigha plot size unit conversion sqft sqm",
+   "how": "Everything is converted to square feet first, then divided by each unit's size. 1 sq m = 10.7639 sq ft, 1 sq yd (gaj) = 9 sq ft, 1 marla = 272.25 sq ft, 1 kanal = 20 marla, 1 cent = 435.6 sq ft, 1 guntha = 1,089 sq ft, 1 acre = 43,560 sq ft. Regional definitions of marla, bigha and similar units vary."
+  },
+  {
+   "cat": "measurement",
+   "slug": "flooring-cost",
+   "title": "Flooring cost",
+   "summary": "Materials, waste allowance and fitting, from room size.",
+   "kw": "flooring cost floor tiles laminate carpet wood flooring how much flooring floor area cost calculator",
+   "how": "Area = length × width. Order area = area × (1 + waste). Cost = order area × (material + underlay) + area × fitting."
+  },
+  {
+   "cat": "measurement",
+   "slug": "paint-quantity",
+   "title": "Paint quantity",
+   "summary": "How much paint a room actually needs.",
+   "kw": "paint quantity how much paint litres paint calculator room paint wall area gallons",
+   "how": "Wall area = 2 × (length + width) × height − doors (about 2 m² each) − windows (about 1.5 m² each). Litres = wall area × coats ÷ coverage."
+  },
+  {
+   "cat": "measurement",
+   "slug": "concrete-quantity",
+   "title": "Concrete quantity",
+   "summary": "Volume, weight and cost for a slab or footing.",
+   "kw": "concrete quantity concrete calculator slab footing cubic metres concrete volume foundation",
+   "how": "Volume = length × width × thickness. Order volume adds the waste allowance. Weight ≈ 2.4 tonnes per m³."
+  },
+  {
+   "cat": "measurement",
+   "slug": "roofing-quantity",
+   "title": "Roofing quantity",
+   "summary": "True roof area from the plan, allowing for pitch.",
+   "kw": "roofing quantity roof area roof tiles roof pitch shingles roof calculator",
+   "how": "True area = plan area ÷ cos(pitch). Plan area includes the overhang. Order area adds the waste allowance."
+  },
+  {
+   "cat": "measurement",
+   "slug": "brick-quantity",
+   "title": "Brick quantity",
+   "summary": "Bricks, mortar and cost for any wall.",
+   "kw": "brick quantity how many bricks brick calculator wall bricks mortar masonry",
+   "how": "Net area = length × height − openings. Bricks = net area × bricks per m² × (1 + waste). Mortar is roughly 0.03 m³ per m² for a single-skin wall."
+  },
+  {
+   "cat": "commercial",
+   "slug": "total-occupancy-cost",
+   "title": "Total occupancy cost",
+   "summary": "What a commercial lease really costs per square foot.",
+   "kw": "total occupancy cost commercial lease cost per square foot occupancy cost office rent true cost",
+   "how": "Total cost per unit = rent + service charge + rates + insurance + utilities + other. Multiply by area for the yearly total."
+  },
+  {
+   "cat": "commercial",
+   "slug": "rent-free-period-value",
+   "title": "Rent-free period value",
+   "summary": "What a lease really costs once incentives are counted.",
+   "kw": "rent free period lease incentive net effective rent commercial lease rent free months",
+   "how": "Net effective rent = (headline rent × term − rent-free value − contribution) ÷ term. Rent-free periods lower the effective rent but not the headline rent used in valuations."
+  },
+  {
+   "cat": "commercial",
+   "slug": "service-charge-share",
+   "title": "Service charge share",
+   "summary": "Your share of the building costs, checked.",
+   "kw": "service charge share commercial service charge apportionment tenant share building costs overcharge",
+   "how": "Fair share = budget × (your area ÷ total lettable area). Landlords should normally bear the share of vacant space; compare it with what you were billed."
+  },
+  {
+   "cat": "commercial",
+   "slug": "rent-review-uplift",
+   "title": "Rent review uplift",
+   "summary": "The new rent once caps and collars are applied.",
+   "kw": "rent review uplift commercial rent review cap collar upward only open market rent review",
+   "how": "New rent = the market rent, but no more than current × (1 + cap) and no less than current × (1 + collar)."
+  },
+  {
+   "cat": "commercial",
+   "slug": "break-clause-value",
+   "title": "Break clause value",
+   "summary": "Whether exercising the break actually saves money.",
+   "kw": "break clause value lease break option commercial break exit lease early",
+   "how": "Saving = (current cost − new premises cost) × months left − penalty − dilapidations − moving costs. A positive figure means breaking is worth it."
+  },
+  {
+   "cat": "commercial",
+   "slug": "dilapidations-estimate",
+   "title": "Dilapidations estimate",
+   "summary": "The exit liability, and the cap that limits it.",
+   "kw": "dilapidations estimate dilapidations schedule lease exit liability reinstatement repairs commercial",
+   "how": "Estimate = area × (repairs + reinstatement) × (1 + fees). A statutory or lease cap (often the loss of rent) can reduce the liability."
+  },
+  {
+   "cat": "commercial",
+   "slug": "turnover-rent",
+   "title": "Turnover rent",
+   "summary": "Base rent plus a share of sales, and where it starts.",
+   "kw": "turnover rent percentage rent retail lease breakpoint sales rent shop lease",
+   "how": "Rent payable = the higher of the base rent and the percentage of turnover. The breakpoint is the sales level where the percentage starts to exceed the base rent: base ÷ percentage."
+  },
+  {
+   "cat": "commercial",
+   "slug": "sale-and-leaseback",
+   "title": "Sale and leaseback",
+   "summary": "The cash released, and what it has to earn to be worth it.",
+   "kw": "sale and leaseback sale leaseback release capital business property sell and lease back",
+   "how": "Cash released = value − costs − debt. The rent is a permanent cost, so the cash released must earn at least rent ÷ cash released, or the deal loses money."
+  },
+  {
+   "cat": "commercial",
+   "slug": "covenant-strength",
+   "title": "Covenant strength",
+   "summary": "What the tenant credit is worth in capital value.",
+   "kw": "covenant strength tenant covenant credit quality commercial investment yield tenant strength",
+   "how": "Value = rent ÷ yield. A stronger tenant lowers the yield investors demand, so the same rent is worth more. The difference is what the covenant is worth."
+  },
+  {
+   "cat": "commercial",
+   "slug": "empty-property-tax",
+   "title": "Empty property tax",
+   "summary": "What an empty commercial unit costs to hold.",
+   "kw": "empty property tax empty rates vacant commercial property empty business rates void costs",
+   "how": "Rates payable = value × multiplier ÷ 12 for each month after the relief period. Add insurance, security and utilities for the whole empty period."
+  },
+  {
+   "cat": "commercial",
+   "slug": "commercial-fit-out-cost",
+   "title": "Commercial fit-out cost",
+   "summary": "A fit-out budget that includes what quotes leave out.",
+   "kw": "commercial fit out cost office fit-out shop fitting cost refurbishment budget cat a cat b",
+   "how": "Build cost = area × basic × (1 + mechanical and electrical). Add fees and contingency, furniture, and any unrecoverable sales tax."
+  },
+  {
+   "cat": "development",
+   "slug": "residual-land-value",
+   "title": "Residual land value",
+   "summary": "The most a site is worth once everything is paid for.",
+   "kw": "residual land value land valuation development appraisal how much to pay for land site value gdv",
+   "how": "Residual = GDV − build − fees − sales costs − levies − finance − developer profit. The land price that leaves room for land buying costs = residual ÷ (1 + land costs)."
+  },
+  {
+   "cat": "development",
+   "slug": "build-cost-estimate",
+   "title": "Build cost estimate",
+   "summary": "The construction budget, not just the builder quote.",
+   "kw": "build cost estimate construction cost per square foot house build cost new build budget cost to build",
+   "how": "Build = area × base rate × specification factor. Add external works, professional fees and contingency, then any sales tax you cannot reclaim."
+  },
+  {
+   "cat": "development",
+   "slug": "floor-area-ratio",
+   "title": "Floor area ratio",
+   "summary": "How much floor space a plot actually permits.",
+   "kw": "floor area ratio far fsi floor space index plot ratio buildable area how much can i build plot coverage",
+   "how": "Maximum floor area = plot area × FAR. Footprint is capped by coverage. Floors achievable = maximum floor area ÷ footprint."
+  },
+  {
+   "cat": "development",
+   "slug": "construction-finance-cost",
+   "title": "Construction finance cost",
+   "summary": "What funding a build actually costs before it sells.",
+   "kw": "construction finance cost development finance interest build loan site finance cost",
+   "how": "Interest = land × rate × time + build × average drawn share × rate × time. Add the arrangement fee on the facility and monitoring costs."
+  },
+  {
+   "cat": "development",
+   "slug": "land-holding-cost",
+   "title": "Land holding cost",
+   "summary": "What holding land through planning really costs.",
+   "kw": "land holding cost holding land planning delay land bank cost of capital land carrying costs",
+   "how": "Holding cost = land × cost of capital × time + taxes + insurance and security + planning costs."
+  },
+  {
+   "cat": "development",
+   "slug": "building-heat-loss",
+   "title": "Building heat loss",
+   "summary": "The heat a building loses, and the boiler it needs.",
+   "kw": "building heat loss heat loss calculation u value boiler size heat pump sizing insulation degree days",
+   "how": "Fabric loss (W/K) = Σ area × U-value. Ventilation loss = 0.33 × volume × air changes. Heat loss (W) = total W/K × temperature difference. Yearly energy ≈ W/K × degree-days × 24 ÷ 1000. Boiler size adds a 15% margin."
+  },
+  {
+   "cat": "development",
+   "slug": "demolition-cost",
+   "title": "Demolition cost",
+   "summary": "Clearing the site, including what the quote omits.",
+   "kw": "demolition cost demolish house knock down rebuild site clearance asbestos removal demolition quote",
+   "how": "Demolition = area × rate. Add asbestos, services, waste, fees and contingency, which quotes often omit."
+  },
+  {
+   "cat": "development",
+   "slug": "planning-application-cost",
+   "title": "Planning application cost",
+   "summary": "What an application costs before any decision.",
+   "kw": "planning application cost planning permission cost permit fee architect fees planning consultant",
+   "how": "Total = fee + drawings + surveys + consultant + legal. Expected cost per approval = total ÷ chance of approval, because failed applications are paid for too."
+  },
+  {
+   "cat": "development",
+   "slug": "party-wall-cost",
+   "title": "Party wall cost",
+   "summary": "What notifiable works cost in surveyor fees.",
+   "kw": "party wall cost party wall award surveyor fees party wall act notice neighbour works",
+   "how": "Total = owners × (surveyor fee × surveyors + notice cost) + schedule of condition. A surveyor each doubles the surveyor fees, paid by the building owner."
+  },
+  {
+   "cat": "development",
+   "slug": "scaffolding-cost",
+   "title": "Scaffolding cost",
+   "summary": "Erection, hire by the week, and the permit.",
+   "kw": "scaffolding cost scaffold hire scaffolding quote scaffold erection cost per week",
+   "how": "Area = perimeter × height. Cost = area × (erection + hire × weeks) + permit + extras."
+  },
+  {
+   "cat": "development",
+   "slug": "waste-disposal-cost",
+   "title": "Waste disposal cost",
+   "summary": "Skips needed once waste bulks up, and what they cost.",
+   "kw": "waste disposal cost skip hire how many skips construction waste skip size rubbish removal",
+   "how": "Waste volume = area × factor × (1 + bulking). Skips = volume ÷ skip size, rounded up. Cost = skips × (skip cost + permit)."
+  },
+  {
+   "cat": "development",
+   "slug": "retention-and-stage-payments",
+   "title": "Retention and stage payments",
+   "summary": "What each stage pays, and what is held back.",
+   "kw": "retention stage payments construction retention stage payment schedule builder payments defects retention",
+   "how": "Each stage pays its percentage of the contract less the retention. Retention is held until the defects period ends. The stage percentages should add to 100."
+  },
+  {
+   "cat": "development",
+   "slug": "self-build-budget",
+   "title": "Self-build budget",
+   "summary": "Everything a self-build costs, against what it will be worth.",
+   "kw": "self build budget self build cost custom home budget build your own house total cost land build",
+   "how": "Total cost = land + build × (1 + fees + contingency) + services + finance. Profit = expected value − total cost."
+  },
+  {
+   "cat": "development",
+   "slug": "rooftop-airspace-value",
+   "title": "Rooftop airspace value",
+   "summary": "What the space above a building is actually worth.",
+   "kw": "rooftop airspace value air rights roof extension add floors upward extension development rights",
+   "how": "New area = footprint × floors. Value created = area × (value − build × (1 + fees) − value × profit). The existing owners' share is deducted to give what the airspace is worth to the developer."
+  }
+ ]
+}

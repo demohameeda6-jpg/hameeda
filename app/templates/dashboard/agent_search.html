@@ -1,0 +1,190 @@
+{% load i18n %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ LAYOUT_DIR }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Document" %}</title>
+</head>
+<body>
+
+
+<div class="max-w-7xl mx-auto p-6">
+
+  
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold mb-2">{% trans "Search Agent" %}</h2>
+    <input
+      id="agentSearch"
+      type="text"
+      placeholder="{% trans 'Search agent name...' %}"
+      class="w-full p-3 border rounded-lg focus:outline-none focus:ring"
+      autocomplete="off"
+    />
+    <div
+      id="searchResults"
+      class="bg-white border rounded-lg mt-2 shadow hidden"
+    ></div>
+  </div>
+
+  
+  <div
+    id="agentProfile"
+    class="hidden bg-white p-6 rounded-lg shadow mb-6"
+  ></div>
+
+  
+  <div
+    id="propertiesSection"
+    class="hidden"
+  >
+    <h3 class="text-xl font-semibold mb-4">
+      {% trans "Listings (" %}<span id="propertyCount">0</span>)
+    </h3>
+
+    <div
+      id="propertiesGrid"
+      class="grid grid-cols-1 md:grid-cols-3 gap-6"
+    ></div>
+  </div>
+
+</div>
+
+<script>
+const searchInput = document.getElementById("agentSearch");
+const resultsBox = document.getElementById("searchResults");
+const profileBox = document.getElementById("agentProfile");
+const propertiesSection = document.getElementById("propertiesSection");
+const propertiesGrid = document.getElementById("propertiesGrid");
+const propertyCount = document.getElementById("propertyCount");
+
+let searchTimeout = null;
+
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimeout);
+
+  const q = searchInput.value.trim();
+  if (q.length < 2) {
+    resultsBox.classList.add("hidden");
+    return;
+  }
+
+  searchTimeout = setTimeout(() => {
+    fetch(`{{ country_prefix }}/api/agents/search/?q=${encodeURIComponent(q)}`)
+      .then(res => res.json())
+      .then(data => {
+        resultsBox.innerHTML = "";
+        if (!data.success || data.agents.length === 0) {
+          resultsBox.innerHTML =
+            `<div class="p-3 text-gray-500">No agents found</div>`;
+          resultsBox.classList.remove("hidden");
+          return;
+        }
+
+        data.agents.forEach(agent => {
+          const div = document.createElement("div");
+          div.className =
+            "p-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3";
+
+          div.innerHTML = `
+            <img src="${agent.photo || 'https://via.placeholder.com/40'}"
+                 class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <div class="font-medium">${agent.name}</div>
+              <div class="text-sm text-gray-500">${agent.agency || ''}</div>
+            </div>
+          `;
+
+          div.onclick = () => selectAgent(agent.id);
+          resultsBox.appendChild(div);
+        });
+
+        resultsBox.classList.remove("hidden");
+      });
+  }, 400);
+});
+
+function selectAgent(agentId) {
+  resultsBox.classList.add("hidden");
+  profileBox.innerHTML = "Loading agent profile...";
+  profileBox.classList.remove("hidden");
+
+  propertiesSection.classList.add("hidden");
+  propertiesGrid.innerHTML = "";
+
+  fetch(`{{ country_prefix }}/api/agents/${agentId}/`)
+    .then(res => res.json())
+    .then(data => {
+      if (!data.success) {
+        profileBox.innerHTML = "Failed to load agent profile";
+        return;
+      }
+
+      const a = data.agent;
+
+      profileBox.innerHTML = `
+        <div class="flex gap-4 items-center">
+          <img src="${a.photo || 'https://via.placeholder.com/80'}"
+               class="w-20 h-20 rounded-full object-cover">
+          <div>
+            <h3 class="text-xl font-bold">${a.name}</h3>
+            <p class="text-gray-600">${a.agency || ''}</p>
+            <p class="text-sm text-gray-500">${a.phone || ''}</p>
+          </div>
+        </div>
+      `;
+
+      fetchProperties(agentId);
+    });
+}
+
+function fetchProperties(agentId) {
+  propertiesSection.classList.remove("hidden");
+  propertiesGrid.innerHTML = "Loading properties...";
+
+  fetch(`{{ country_prefix }}/api/agents/${agentId}/properties/`)
+    .then(res => res.json())
+    .then(data => {
+      if (!data.success) {
+        propertiesGrid.innerHTML = "Failed to load properties";
+        return;
+      }
+
+      propertyCount.innerText = data.total;
+      propertiesGrid.innerHTML = "";
+
+      if (data.total === 0) {
+        propertiesGrid.innerHTML =
+          "<div class='text-gray-500'>No properties listed</div>";
+        return;
+      }
+
+      data.properties.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow overflow-hidden";
+
+        card.innerHTML = `
+          <img src="${p.cover_photo || 'https://via.placeholder.com/400x250'}"
+               class="w-full h-48 object-cover">
+          <div class="p-4">
+            <div class="font-semibold mb-1">${p.title || 'Property'}</div>
+            <div class="text-green-600 font-bold mb-1">
+              AED ${Number(p.price).toLocaleString()}
+            </div>
+            <div class="text-sm text-gray-500">
+              ${p.rooms || 0} Beds · ${p.baths || 0} Baths · ${p.area || 0} sqft
+            </div>
+          </div>
+        `;
+
+        propertiesGrid.appendChild(card);
+      });
+    });
+}
+</script>
+
+{% include "partials/locale_widgets.html" %}
+</body>
+</html>

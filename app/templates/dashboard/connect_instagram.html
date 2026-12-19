@@ -1,0 +1,37 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Connect Instagram" %}{% endblock %}{% block h1 %}{% trans "Instagram" %}{% endblock %}
+{% block css %}<style>.q{border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}.q .r{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.q label{display:inline-flex;gap:6px;align-items:center;margin-inline-start:14px;cursor:pointer}
+.q ol{margin:12px 0 0 20px;color:var(--muted);font-size:13px}.q ol[hidden]{display:none}.pane[hidden]{display:none}</style>{% endblock %}
+{% block body %}
+<p class="sub">{% trans "View and manage your account connection from here." %}</p>
+<div class="card" style="max-width:760px">
+<h3><span><i class="fa-brands fa-instagram" style="color:var(--pink)"></i> {% trans "Account Status" %}</span></h3>
+<div class="steps"><b id="p1" class="on"><span class="n">1</span>{% trans "Confirm" %}</b><hr><b id="p2"><span class="n">2</span>{% trans "Access" %}</b><hr><b id="p3"><span class="n">3</span>{% trans "Connect" %}</b></div>
+
+<div class="pane" id="step1">
+<div class="q"><div class="r"><b>{% trans "Do you have an Instagram professional account?" %}</b><span><label><input type="radio" name="pro" value="yes"> {% trans "Yes" %}</label><label><input type="radio" name="pro" value="no"> {% trans "No" %}</label></span></div>
+<ol id="proHelp" hidden><li>{% trans "Instagram → Profile" %}</li><li>{% trans "☰ Menu → Settings & privacy" %}</li><li>{% trans "Account type and tools" %}</li><li>{% trans "Switch to professional" %}</li></ol></div>
+<div class="q"><div class="r"><b>{% trans "Is your Instagram linked to a Facebook Page?" %}</b><span><label><input type="radio" name="fb" value="yes"> {% trans "Yes" %}</label><label><input type="radio" name="fb" value="no"> {% trans "No" %}</label></span></div>
+<ol id="fbHelp" hidden><li>{% trans "Instagram Settings" %}</li><li>{% trans "Accounts → Sharing" %}</li><li>{% trans "Connect Facebook Page" %}</li></ol></div>
+<button class="btn full" id="step1Btn" disabled>{% trans "Continue" %}</button></div>
+
+<div class="pane" id="step2" hidden>
+<div class="q"><b style="display:block;margin-bottom:10px">{% trans "Is access to messages enabled on your Instagram professional account?" %}</b><label style="margin:0 18px 0 0"><input type="radio" name="msg" value="yes"> {% trans "Yes" %}</label><label style="margin:0"><input type="radio" name="msg" value="no"> {% trans "No" %}</label>
+<ol id="msgHelp" hidden><li>{% trans "Instagram → Profile" %}</li><li>{% trans "☰ Menu → Settings & privacy" %}</li><li>{% trans "Messages and story replies" %}</li><li>{% trans "Message controls" %}</li><li>{% trans "Enable Access to Messages" %}</li></ol></div>
+<button class="btn full" id="step2Btn" disabled>{% trans "Continue" %}</button></div>
+
+<div class="pane" id="step3" hidden style="text-align:center;padding:10px 0">
+<div style="display:flex;gap:14px;justify-content:center;align-items:center;font-size:28px;margin-bottom:16px"><span class="pi instagram" style="width:56px;height:56px"><i class="fa-brands fa-instagram"></i></span><i class="fas fa-arrow-right-arrow-left" style="color:var(--muted);font-size:18px"></i><span class="av" style="width:56px;height:56px;font-size:22px">H</span></div>
+<h2>{% trans "Final Step" %}</h2><p class="hint" style="max-width:420px;margin:8px auto 20px">{% trans "You will be redirected to Facebook Business Manager to complete the connection." %}</p>
+<a class="btn" href="{% url 'connect_instagram' %}" style="padding:11px 28px">{% trans "Connect Instagram" %}</a></div>
+</div>
+{% endblock %}
+{% block js %}<script>
+const v=n=>document.querySelector('input[name="'+n+'"]:checked')?.value;
+function go(n){['step1','step2','step3'].forEach((id,i)=>{document.getElementById(id).hidden=(i+1)!==n;document.getElementById('p'+(i+1)).classList.toggle('on',(i+1)<=n)})}
+function c1(){proHelp.hidden=v('pro')!=='no';fbHelp.hidden=v('fb')!=='no';step1Btn.disabled=!(v('pro')==='yes'&&v('fb')==='yes')}
+function c2(){msgHelp.hidden=v('msg')!=='no';step2Btn.disabled=v('msg')!=='yes'}
+document.querySelectorAll('input[name=pro],input[name=fb]').forEach(r=>r.addEventListener('change',c1));
+document.querySelectorAll('input[name=msg]').forEach(r=>r.addEventListener('change',c2));
+step1Btn.onclick=()=>go(2);step2Btn.onclick=()=>go(3);
+</script>{% endblock %}

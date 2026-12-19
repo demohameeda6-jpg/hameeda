@@ -1,0 +1,19 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Gmail Connected" %}{% endblock %}{% block h1 %}{% trans "Email Connected" %}{% endblock %}
+{% block css %}<style>.caps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:22px 0;text-align:start}.caps div{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:10px}.caps i{color:var(--primary)}
+.acct{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--border);border-radius:12px;text-align:start;margin-top:20px}.acct .n{flex:1;min-width:0}.acct small{color:var(--muted);display:block}.big{width:72px;height:72px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:30px}</style>{% endblock %}
+{% block body %}
+<div class="card center">
+{% if error %}
+<div class="big" style="background:#fee2e2;color:#dc2626"><i class="fas fa-triangle-exclamation"></i></div>
+<h2>{% trans "Something went wrong. Please try again." %}</h2><p class="hint" style="margin:10px 0 20px">{{ error }}</p>
+<a class="btn" href="{% url 'connect_email' %}">{% trans "Connect Email" %}</a>
+{% else %}
+<div class="big" style="background:#dcfce7;color:#16a34a"><i class="fas fa-check"></i></div>
+<h2>{% trans "Gmail Connected Successfully 🎉" %}</h2><p class="hint" style="margin-top:8px">{% trans "Your Gmail account has been linked and is ready to use across your workspace." %}</p>
+<div class="acct"><span class="ico" style="background:#fee2e2;color:#dc2626"><i class="fa-brands fa-google"></i></span><div class="n"><small>{% trans "Connected Account" %}</small><b>{{ gmail_email|default:"Gmail" }}</b><small>{% trans "Google Workspace · OAuth 2.0" %}</small></div><span class="chip green">{% trans "Active" %}</span></div>
+<div class="caps"><div><i class="fas fa-envelope"></i>{% trans "Read & send emails" %}</div><div><i class="fas fa-pen"></i>{% trans "Auto-reply drafts" %}</div><div><i class="fas fa-search"></i>{% trans "Search & filter threads" %}</div><div><i class="fas fa-chart-simple"></i>{% trans "Inbox analytics" %}</div></div>
+<p class="hint" style="margin-bottom:18px"><i class="fas fa-shield-halved"></i> {% trans "Access can be revoked anytime from your Google account settings under Security → Third-party apps." %}</p>
+<a class="btn full" href="{% url 'dashboard' %}">{% trans "Go to Dashboard" %}</a>
+{% endif %}</div>
+{% endblock %}

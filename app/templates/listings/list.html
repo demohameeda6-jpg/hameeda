@@ -1,0 +1,216 @@
+{% extends "listings/base.html" %}
+{% block title %}Listings — form{% endblock %}
+
+{% block head %}
+<style>
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+.search-panel h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem; font-weight: 700;
+  margin-bottom: 1.1rem;
+  display: flex; align-items: center; gap: .5rem;
+  color: var(--muted);
+  text-transform: uppercase; letter-spacing: .06em; font-size: .78rem;
+}
+.search-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.8fr auto;
+  gap: .75rem; align-items: end;
+}
+.sf { display: flex; flex-direction: column; gap: .3rem; }
+.sf label { font-size: .75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.sf input, .sf select {
+  border: 1.5px solid var(--border); border-radius: 7px;
+  padding: .5rem .8rem; font: .9rem 'Sora', sans-serif; color: var(--ink);
+  background: var(--bg); transition: border-color .15s;
+}
+.sf input:focus, .sf select:focus { outline: none; border-color: var(--accent); background: #fff; }
+.cost-range { display: flex; align-items: center; gap: .5rem; }
+.cost-range span { color: var(--muted); font-size: .85rem; flex-shrink: 0; }
+
+
+.stats { display: flex; gap: 1.2rem; margin-bottom: 1.5rem; }
+.stat-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: .6rem 1.2rem;
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .85rem; font-weight: 500;
+}
+.stat-pill .num { font-family: 'Libre Baskerville', serif; font-size: 1.3rem; font-weight: 700; }
+.stat-pill.flat-stat .num  { color: var(--flat-c); }
+.stat-pill.kothi-stat .num { color: var(--kothi-c); }
+.stat-pill.plot-stat .num  { color: var(--plot-c); }
+
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.1rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.3rem;
+  position: relative; overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+  display: flex; flex-direction: column;
+}
+.card::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+}
+.card.flat::after  { background: var(--flat-c); }
+.card.kothi::after { background: var(--kothi-c); }
+.card.plot::after  { background: var(--plot-c); }
+.card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); transform: translateY(-2px); }
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .6rem; }
+.card-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem; font-weight: 700;
+  margin: .45rem 0 .5rem;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card-meta { font-size: .8rem; color: var(--muted); line-height: 1.7; flex: 1; }
+.card-meta strong { color: var(--ink); }
+.card-price {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.2rem; color: var(--accent); font-weight: 700;
+  margin: .75rem 0 .9rem;
+}
+.card-price small { font-size: .75rem; color: var(--muted); font-family: 'Sora', sans-serif; font-weight: 400; }
+.card-actions { display: flex; gap: .5rem; border-top: 1px solid var(--border); padding-top: .85rem; margin-top: auto; }
+
+
+.empty { text-align: center; padding: 4rem 2rem; color: var(--muted); }
+.empty h2 { font-family: 'Libre Baskerville', serif; font-size: 1.4rem; color: var(--ink); margin: .75rem 0 .5rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <h1>Property Listings</h1>
+  <div class="ph-actions">
+    <a href="/propertyform/add/" class="btn btn-primary">+ Add Listing</a>
+  </div>
+</div>
+
+
+<div class="search-panel">
+  <h2>🔍 Search / Filter Output</h2>
+  <form method="GET">
+    <div class="search-grid">
+      <div class="sf">
+        <label>Property Type</label>
+        {{ form.property_type }}
+      </div>
+      <div class="sf">
+        <label>Cost From (₹)</label>
+        {{ form.cost_min }}
+      </div>
+      <div class="sf">
+        <label>Cost To (₹)</label>
+        {{ form.cost_max }}
+      </div>
+      <div class="sf">
+        <label>Location</label>
+        {{ form.location }}
+      </div>
+      <div class="sf">
+        <label>&nbsp;</label>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </div>
+    </div>
+    {% if searched %}
+    <div style="margin-top:.75rem;">
+      <a href="/propertyform/" style="font-size:.82rem;color:var(--accent);">✕ Clear filters</a>
+    </div>
+    {% endif %}
+  </form>
+</div>
+
+
+{% with all=listings %}
+<div class="stats">
+  <div class="stat-pill">
+    <span class="num">{{ listings|length }}</span>
+    <span>{{ searched|yesno:"results,total listings" }}</span>
+  </div>
+
+</div>
+{% endwith %}
+
+
+{% if listings %}
+<div class="listing-grid">
+  {% for l in listings %}
+  <div class="card {{ l.property_type }}">
+    <div class="card-top">
+      <div>
+        <span class="badge badge-{{ l.property_type }}">{{ l.get_property_type_display }}</span>
+        {% if l.bhk_type %}<span class="badge badge-bhk">{{ l.bhk_type }}</span>{% endif %}
+      </div>
+      <small style="color:var(--muted);font-size:.75rem;">{{ l.listing_date|default:"" }}</small>
+    </div>
+
+    <div class="card-title">
+      {{ l.address|default:l.location|default:"No address provided" }}
+    </div>
+
+    <div class="card-meta">
+      {% if l.property_type == 'flat' %}
+        {% if l.super_area %}<strong>Super:</strong> {{ l.super_area }} sqft{% endif %}
+        {% if l.carpet_area %} &nbsp;·&nbsp; <strong>Carpet:</strong> {{ l.carpet_area }} sqft{% endif %}
+        {% if l.area_built_up %}<br><strong>Built-up:</strong> {{ l.area_built_up }} sqft{% endif %}
+        {% if l.builder %}<br><strong>Builder:</strong> {{ l.builder }}{% endif %}
+
+      {% elif l.property_type == 'kothi' %}
+        {% if l.size %}<strong>Size:</strong> {{ l.size }} sqyd{% endif %}
+        {% if l.dimension_l and l.dimension_w %} &nbsp;·&nbsp; {{ l.dimension_l }}×{{ l.dimension_w }} ft{% endif %}
+        {% if l.area_built_up %}<br><strong>Built-up:</strong> {{ l.area_built_up }} sqft{% endif %}
+
+      {% elif l.property_type == 'plot' %}
+        {% if l.size %}<strong>Size:</strong> {{ l.size }} sqyd{% endif %}
+        {% if l.dimension_l and l.dimension_w %} &nbsp;·&nbsp; {{ l.dimension_l }}×{{ l.dimension_w }} ft{% endif %}
+      {% endif %}
+
+      {% if l.reference %}<br><strong>Ref:</strong> {{ l.reference }}{% endif %}
+    </div>
+
+    {% if l.expected_rate %}
+    <div class="card-price">
+      ₹{{ l.expected_rate|floatformat:0 }}
+      {% if l.rate_per_sqft %}<small>&nbsp;(₹{{ l.rate_per_sqft|floatformat:0 }}/sqft)</small>{% endif %}
+    </div>
+    {% else %}
+    <div class="card-price" style="color:var(--muted);font-size:.9rem;">Rate not specified</div>
+    {% endif %}
+
+    <div class="card-actions">
+      <a href="/propertyform/{{ l.pk }}/" class="btn btn-ghost btn-sm">View</a>
+      <a href="/propertyform/{{ l.pk }}/edit/" class="btn btn-ghost btn-sm">Edit</a>
+      <a href="/propertyform/{{ l.pk }}/delete/" class="btn btn-danger btn-sm">Delete</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% else %}
+<div class="empty">
+  <div style="font-size:3rem;">🏘️</div>
+  <h2>{% if searched %}No matching listings{% else %}No listings yet{% endif %}</h2>
+  <p>{% if searched %}Try adjusting your filters.{% else %}Add your first property to get started.{% endif %}</p>
+  <br>
+
+</div>
+{% endif %}
+{% endblock %}

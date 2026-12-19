@@ -1,0 +1,2037 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hameeda 1.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: app/templates/partials/locale_widgets.html
+msgid "Choose your language"
+msgstr "اختر لغتك"
+
+#: app/templates/partials/locale_widgets.html
+msgid ""
+"The whole website will be shown in the language you select. You can change "
+"it any time."
+msgstr "سيتم عرض الموقع بالكامل باللغة التي تختارها. يمكنك تغييرها في أي وقت."
+
+#: app/templates/partials/locale_widgets.html
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Continue"
+msgstr "متابعة"
+
+#: app/templates/partials/locale_widgets.html
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/settings.html
+msgid "Country"
+msgstr "الدولة"
+
+#: app/templates/partials/locale_widgets.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Language"
+msgstr "اللغة"
+
+#: app/templates/partials/locale_widgets.html
+msgid "Apply"
+msgstr "تطبيق"
+
+#: app/templates/partials/locale_widgets.html
+#: app/templates/app/corrections.html app/templates/app/conversations.html
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+
+#: app/i18n_config.py app/templates/auth/signup_step1.html
+msgid "India"
+msgstr "الهند"
+
+#: app/i18n_config.py app/templates/auth/signup_step1.html
+msgid "Dubai"
+msgstr "دبي"
+
+#: app/views.py
+msgid "Please wait a few seconds before requesting another code."
+msgstr "يرجى الانتظار بضع ثوانٍ قبل طلب رمز آخر."
+
+#: app/views.py
+msgid "Failed to send OTP"
+msgstr "فشل إرسال رمز التحقق"
+
+#: app/views.py
+msgid "OTP not found"
+msgstr "لم يتم العثور على رمز التحقق"
+
+#: app/views.py
+msgid "OTP expired"
+msgstr "انتهت صلاحية رمز التحقق"
+
+#: app/views.py
+msgid "Too many attempts. Request a new code."
+msgstr "محاولات كثيرة جدًا. اطلب رمزًا جديدًا."
+
+#: app/views.py app/templates/auth/signup_step1.html
+#: app/templates/auth/login.html
+msgid "Invalid OTP"
+msgstr "رمز التحقق غير صحيح"
+
+#: app/views.py
+msgid "OTP verified"
+msgstr "تم التحقق من الرمز"
+
+#: app/views.py
+msgid "Email is required"
+msgstr "البريد الإلكتروني مطلوب"
+
+#: app/views.py
+msgid "Email is already registered"
+msgstr "البريد الإلكتروني مسجّل بالفعل"
+
+#: app/views.py
+msgid "Email already registered"
+msgstr "البريد الإلكتروني مسجّل بالفعل"
+
+#: app/views.py
+msgid "OTP sent successfully"
+msgstr "تم إرسال رمز التحقق بنجاح"
+
+#: app/views.py
+msgid "Email not verified"
+msgstr "لم يتم التحقق من البريد الإلكتروني"
+
+#: app/views.py
+msgid "Password must be at least 8 characters"
+msgstr "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"
+
+#: app/views.py
+msgid "Email required"
+msgstr "البريد الإلكتروني مطلوب"
+
+#: app/views.py app/views.py
+msgid "Account not found"
+msgstr "الحساب غير موجود"
+
+#: app/views.py app/views.py
+msgid "Invalid email or password"
+msgstr "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+
+#: app/views.py
+msgid "Please select your country"
+msgstr "يرجى اختيار دولتك"
+
+#: app/views.py
+msgid "Account created"
+msgstr "تم إنشاء الحساب"
+
+#: app/views.py
+msgid "Invalid country"
+msgstr "دولة غير صالحة"
+
+#: app/views.py
+msgid "Invalid language for this country"
+msgstr "لغة غير متاحة لهذه الدولة"
+
+#: app/templates/auth/login.html app/templates/auth/index.html
+msgid "Enter your email"
+msgstr "أدخل بريدك الإلكتروني"
+
+#: app/templates/auth/login.html app/templates/auth/login.html
+#: app/templates/app/thread.html
+msgid "Network error"
+msgstr "خطأ في الشبكة"
+
+#: app/templates/auth/login.html
+msgid "Enter OTP"
+msgstr "أدخل رمز التحقق"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Something went wrong"
+msgstr "حدث خطأ ما"
+
+#: app/templates/auth/signup_step1.html
+msgid "Error creating account"
+msgstr "حدث خطأ أثناء إنشاء الحساب"
+
+#: app/templates/auth/login.html
+msgid "Don’t have an account?"
+msgstr "ليس لديك حساب؟"
+
+#: app/templates/auth/login_with_password.html
+msgid "Don't have an account?"
+msgstr "ليس لديك حساب؟"
+
+#: app/templates/auth/signup_step1.html
+msgid "Have an account?"
+msgstr "لديك حساب؟"
+
+#: app/templates/auth/signup_step1.html
+msgid "or sign up with email"
+msgstr "أو سجّل باستخدام البريد الإلكتروني"
+
+#: app/templates/auth/login.html
+msgid "or sign in with email"
+msgstr "أو سجّل الدخول بالبريد الإلكتروني"
+
+#: app/templates/auth/login_with_password.html
+msgid "Welcome back!"
+msgstr "مرحبًا بعودتك!"
+
+#: app/templates/auth/login.html
+msgid "Welcome back! Please sign in to continue"
+msgstr "مرحبًا بعودتك! يرجى تسجيل الدخول للمتابعة"
+
+#: app/templates/auth/login_with_password.html
+msgid "Please enter your details"
+msgstr "يرجى إدخال بياناتك"
+
+#: app/templates/auth/signup_step1.html
+msgid "Signup - Hameeda AI"
+msgstr "إنشاء حساب - حميدة AI"
+
+#: app/templates/auth/login_with_password.html
+msgid "Login - Welcome Back"
+msgstr "تسجيل الدخول - مرحبًا بعودتك"
+
+#: app/templates/auth/login.html
+msgid "Login – Hameeda AI"
+msgstr "تسجيل الدخول – حميدة AI"
+
+#: app/templates/app/overview.html app/templates/dashboard/dashboard.html
+msgid "Dashboard - Hameeda"
+msgstr "لوحة التحكم - حميدة"
+
+#: app/templates/auth/login_with_password.html
+msgid "Hameeda"
+msgstr "حميدة"
+
+#: app/templates/auth/login_with_password.html
+msgid "Log in with Google"
+msgstr "تسجيل الدخول عبر Google"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: app/templates/auth/login.html app/templates/auth/index.html
+msgid "Sign up"
+msgstr "إنشاء حساب"
+
+#: app/templates/auth/login_with_password.html
+msgid "Sign Up"
+msgstr "إنشاء حساب"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/signup_step1.html
+msgid "SignUp"
+msgstr "إنشاء حساب"
+
+#: app/templates/auth/login.html
+msgid "Login with password?"
+msgstr "تسجيل الدخول بكلمة المرور؟"
+
+#: app/templates/auth/login_with_password.html
+msgid "Login with OTP"
+msgstr "تسجيل الدخول برمز التحقق"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Send OTP"
+msgstr "إرسال رمز التحقق"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Resend Code"
+msgstr "إعادة إرسال الرمز"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Experiencing issues receiving the code?"
+msgstr "هل تواجه مشكلة في استلام الرمز؟"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Enter your one-time password"
+msgstr "أدخل رمز التحقق لمرة واحدة"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "We've sent a code to your email. Please enter it below."
+msgstr "لقد أرسلنا رمزًا إلى بريدك الإلكتروني. يرجى إدخاله أدناه."
+
+#: app/templates/auth/signup_step1.html
+msgid "Complete your profile"
+msgstr "أكمل ملفك الشخصي"
+
+#: app/templates/auth/signup_step1.html
+msgid ""
+"You're almost there! Please provide a few more details to set up your "
+"account."
+msgstr "أوشكت على الانتهاء! يرجى تقديم بعض التفاصيل الإضافية لإعداد حسابك."
+
+#: app/templates/auth/signup_step1.html app/templates/dashboard/settings.html
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+#: app/templates/auth/signup_step1.html app/templates/dashboard/settings.html
+msgid "Company Name"
+msgstr "اسم الشركة"
+
+#: app/templates/auth/signup_step1.html
+msgid "Country / Region"
+msgstr "الدولة / المنطقة"
+
+#: app/templates/auth/signup_step1.html
+msgid "Select Country / Region"
+msgstr "اختر الدولة / المنطقة"
+
+#: app/templates/auth/signup_step1.html
+msgid "Create a Password"
+msgstr "أنشئ كلمة مرور"
+
+#: app/templates/auth/signup_step1.html
+msgid "This password will be used to log in to your account."
+msgstr "ستُستخدم كلمة المرور هذه لتسجيل الدخول إلى حسابك."
+
+#: app/templates/auth/signup_step1.html
+msgid "Why are you using it?"
+msgstr "لماذا تستخدمه؟"
+
+#: app/templates/auth/signup_step1.html
+msgid "Select an option"
+msgstr "اختر خيارًا"
+
+#: app/templates/auth/signup_step1.html
+msgid "Business automation"
+msgstr "أتمتة الأعمال"
+
+#: app/templates/auth/signup_step1.html
+msgid "Customer support"
+msgstr "دعم العملاء"
+
+#: app/templates/auth/signup_step1.html
+msgid "Internal tools"
+msgstr "الأدوات الداخلية"
+
+#: app/templates/auth/signup_step1.html
+msgid "AI experimentation"
+msgstr "تجارب الذكاء الاصطناعي"
+
+#: app/templates/auth/signup_step1.html
+msgid "Other"
+msgstr "أخرى"
+
+#: app/templates/auth/signup_step1.html
+msgid "Start your journey of automation!"
+msgstr "ابدأ رحلتك نحو الأتمتة!"
+
+#: app/templates/auth/signup_step1.html
+msgid ""
+"By creating an account, you agree to our Terms of Service and Privacy Policy"
+msgstr "بإنشاء حساب، فإنك توافق على شروط الخدمة وسياسة الخصوصية"
+
+#: app/templates/auth/login_with_password.html
+msgid "Terms of Service"
+msgstr "شروط الخدمة"
+
+#: app/templates/auth/login_with_password.html
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
+#: app/templates/auth/signup.html app/templates/auth/login_with_password.html
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: app/templates/auth/signup_step1.html
+msgid "password"
+msgstr "كلمة المرور"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/signup.html
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/login.html
+msgid "Email id"
+msgstr "البريد الإلكتروني"
+
+#: app/templates/auth/index.html app/templates/dashboard/dashboard.html
+msgid "Name"
+msgstr "الاسم"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Secure & Private"
+msgstr "آمن وخاص"
+
+#: app/templates/dashboard/dashboard.html
+msgid "24/7 availability"
+msgstr "متاح على مدار الساعة"
+
+#: app/templates/auth/index.html app/templates/app/overview.html
+#: app/templates/app/base.html
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Welcome back to your dashboard"
+msgstr "مرحبًا بعودتك إلى لوحة التحكم"
+
+msgid "← Back to Dashboard"
+msgstr "→ العودة إلى لوحة التحكم"
+
+#: app/templates/app/base.html app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: app/templates/app/base.html app/templates/dashboard/ai_settings.html
+#: app/templates/dashboard/dashboard.html
+msgid "AI Customization"
+msgstr "تخصيص الذكاء الاصطناعي"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/conversations.html
+msgid "Conversations"
+msgstr "المحادثات"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Total Leads"
+msgstr "إجمالي العملاء المحتملين"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/conversations.html
+msgid "Leads"
+msgstr "العملاء المحتملون"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/analytics.html
+msgid "Hot Leads"
+msgstr "عملاء محتملون ساخنون"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/analytics.html
+msgid "Warm Leads"
+msgstr "عملاء محتملون دافئون"
+
+#: app/templates/app/overview.html app/templates/app/conversations.html
+#: app/templates/app/analytics.html
+msgid "Cold Leads"
+msgstr "عملاء محتملون باردون"
+
+#: app/templates/app/overview.html app/templates/dashboard/dashboard.html
+msgid "Recent Leads"
+msgstr "أحدث العملاء المحتملين"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "No leads yet"
+msgstr "لا يوجد عملاء محتملون بعد"
+
+#: app/templates/dashboard/dashboard.html
+msgid "No hot leads yet"
+msgstr "لا يوجد عملاء محتملون ساخنون بعد"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Conversion Rate"
+msgstr "معدل التحويل"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Conversation Ratio"
+msgstr "نسبة المحادثات"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Avg. Response Time"
+msgstr "متوسط وقت الاستجابة"
+
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+msgid "from last month"
+msgstr "مقارنة بالشهر الماضي"
+
+#: app/templates/dashboard/dashboard.html
+msgid "View Conversation"
+msgstr "عرض المحادثة"
+
+#: app/templates/app/overview.html app/templates/app/overview.html
+#: app/templates/dashboard/dashboard.html
+msgid "View all"
+msgstr "عرض الكل"
+
+#: app/templates/dashboard/dashboard.html
+msgid "View Stats"
+msgstr "عرض الإحصائيات"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/app/analytics.html
+msgid "Analytics"
+msgstr "التحليلات"
+
+#: app/templates/app/base.html app/templates/dashboard/dashboard.html
+msgid "Add Ons"
+msgstr "الإضافات"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Help Center"
+msgstr "مركز المساعدة"
+
+#: app/templates/app/base.html app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/calendar_url.html
+msgid "Calendar"
+msgstr "التقويم"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Scheduled Follow-ups"
+msgstr "المتابعات المجدولة"
+
+#: app/templates/dashboard/dashboard.html
+msgid "No follow-ups scheduled"
+msgstr "لا توجد متابعات مجدولة"
+
+#: app/templates/app/overview.html app/templates/dashboard/dashboard.html
+msgid "Connected Channels"
+msgstr "القنوات المتصلة"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Available Channels"
+msgstr "القنوات المتاحة"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Choose platforms to connect and automate"
+msgstr "اختر المنصات للربط والأتمتة"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Manage Email Channel"
+msgstr "إدارة قناة البريد الإلكتروني"
+
+#: app/templates/app/connections.html
+#: app/templates/dashboard/gmail_success.html
+#: app/templates/dashboard/dashboard.html
+msgid "Connect Email"
+msgstr "ربط البريد الإلكتروني"
+
+#: app/templates/app/connections.html app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/connect_instagram.html
+msgid "Connect Instagram"
+msgstr "ربط إنستغرام"
+
+#: app/templates/dashboard/dashboard.html
+msgid "App Password"
+msgstr "كلمة مرور التطبيق"
+
+#: app/templates/dashboard/dashboard.html
+msgid ""
+"Your credentials are encrypted and securely stored. We never access your "
+"messages without permission."
+msgstr "بيانات اعتمادك مشفّرة ومخزّنة بأمان. لا نصل إلى رسائلك أبدًا دون إذن."
+
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/conversation_detail.html
+#: app/templates/dashboard/connect_instagram.html
+msgid "Instagram"
+msgstr "إنستغرام"
+
+#: app/templates/dashboard/dashboard.html
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Website Chat"
+msgstr "دردشة الموقع"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Social Media"
+msgstr "وسائل التواصل الاجتماعي"
+
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+#: app/templates/dashboard/dashboard.html
+msgid "Coming Soon"
+msgstr "قريبًا"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Automate DM responses and engage with your followers instantly"
+msgstr "أتمت الردود على الرسائل الخاصة وتفاعل مع متابعيك فورًا"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Intelligent email responses powered by AI for faster support"
+msgstr "ردود بريد إلكتروني ذكية مدعومة بالذكاء الاصطناعي لدعم أسرع"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Automate WhatsApp Business conversations at scale"
+msgstr "أتمت محادثات واتساب للأعمال على نطاق واسع"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Embed AI-powered chat widget on your website"
+msgstr "أضف أداة دردشة مدعومة بالذكاء الاصطناعي إلى موقعك"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Auto-reply to DMs"
+msgstr "رد تلقائي على الرسائل الخاصة"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Smart auto-replies"
+msgstr "ردود تلقائية ذكية"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Business API integration"
+msgstr "تكامل واجهة برمجة تطبيقات الأعمال"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Template messages"
+msgstr "رسائل القوالب"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Lead qualification"
+msgstr "تأهيل العملاء المحتملين"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Email classification"
+msgstr "تصنيف البريد الإلكتروني"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Custom signatures"
+msgstr "توقيعات مخصصة"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Rich media support"
+msgstr "دعم الوسائط المتعددة"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Visitor tracking"
+msgstr "تتبع الزوار"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Customizable design"
+msgstr "تصميم قابل للتخصيص"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Easy embed code"
+msgstr "كود تضمين سهل"
+
+#: app/templates/dashboard/properties.html
+msgid "Property Manager"
+msgstr "مدير العقارات"
+
+#: app/templates/dashboard/properties.html
+msgid "Products Manager"
+msgstr "مدير المنتجات"
+
+#: app/templates/dashboard/properties.html
+msgid "All Properties"
+msgstr "جميع العقارات"
+
+#: app/templates/dashboard/properties.html
+msgid "Loading properties…"
+msgstr "جارٍ تحميل العقارات…"
+
+#: app/templates/dashboard/properties.html
+msgid "Upload Property CSV"
+msgstr "رفع ملف CSV للعقارات"
+
+#: app/templates/dashboard/properties.html
+msgid "Only .csv files are supported"
+msgstr "ملفات .csv فقط مدعومة"
+
+#: app/templates/dashboard/properties.html
+msgid "Click to upload"
+msgstr "انقر للرفع"
+
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "or drag & drop"
+msgstr "أو اسحب وأفلت"
+
+#: app/templates/dashboard/properties.html
+msgid "Upload"
+msgstr "رفع"
+
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "Title"
+msgstr "العنوان"
+
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "Type"
+msgstr "النوع"
+
+#: app/templates/app/listing_review.html
+#: app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "Price"
+msgstr "السعر"
+
+#: app/templates/agent/edit.html app/templates/dashboard/property_form.html
+#: app/templates/dashboard/properties.html
+msgid "City"
+msgstr "المدينة"
+
+#: app/templates/app/connections.html app/templates/app/connections.html
+#: app/templates/app/connections.html
+msgid "Status"
+msgstr "الحالة"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Action"
+msgstr "الإجراء"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Date"
+msgstr "التاريخ"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Channel"
+msgstr "القناة"
+
+#: app/templates/app/connections.html app/templates/app/connections.html
+#: app/templates/app/base.html
+msgid "Connection"
+msgstr "الاتصال"
+
+#: app/templates/auth/index.html app/templates/auth/login_with_password.html
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#: app/templates/app/connections.html app/templates/app/connections.html
+#: app/templates/app/connections.html
+msgid "Active"
+msgstr "نشط"
+
+#: app/templates/agent/edit.html app/templates/dashboard/property_form.html
+#: app/templates/dashboard/dashboard.html
+msgid "Save"
+msgstr "حفظ"
+
+#: app/templates/app/conversations.html app/templates/app/bookings.html
+#: app/templates/app/connections.html
+msgid "Delete"
+msgstr "حذف"
+
+#: app/templates/app/conversations.html app/templates/app/connections.html
+#: app/templates/app/connections.html
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Manage"
+msgstr "إدارة"
+
+#: app/templates/dashboard/dashboard.html
+msgid "Hide"
+msgstr "إخفاء"
+
+#: app/templates/auth/signup_step1.html app/templates/auth/signup.html
+msgid "Create Account"
+msgstr "إنشاء حساب"
+
+msgid "Canada"
+msgstr "كندا"
+
+msgid "United States"
+msgstr "الولايات المتحدة"
+
+msgid "France"
+msgstr "فرنسا"
+
+#: app/templates/dashboard/settings.html
+msgid "Settings — Hameeda"
+msgstr "الإعدادات — حميدة"
+
+#: app/templates/dashboard/settings.html
+msgid "Manage your account, country and website language."
+msgstr "أدر حسابك ودولتك ولغة الموقع."
+
+#: app/templates/dashboard/settings.html
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Your profile details"
+msgstr "تفاصيل ملفك الشخصي"
+
+#: app/templates/auth/signup.html app/templates/dashboard/settings.html
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#: app/templates/dashboard/settings.html
+msgid "Member since"
+msgstr "عضو منذ"
+
+#: app/templates/dashboard/settings.html
+msgid "Country & language"
+msgstr "الدولة واللغة"
+
+#: app/templates/dashboard/settings.html
+msgid "The whole website is shown in the language you choose."
+msgstr "يُعرض الموقع بالكامل باللغة التي تختارها."
+
+#: app/templates/dashboard/settings.html
+msgid "Session"
+msgstr "الجلسة"
+
+#: app/templates/dashboard/settings.html
+msgid "Sign out of Hameeda on this device."
+msgstr "تسجيل الخروج من حميدة على هذا الجهاز."
+
+#: app/templates/dashboard/settings.html
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+#: app/templates/auth/index.html
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "How it works"
+msgstr "كيف يعمل"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "When you step in"
+msgstr "متى تتدخل أنت"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Lead scoring"
+msgstr "تقييم العملاء"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Pricing"
+msgstr "الأسعار"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Calculators"
+msgstr "الحاسبات"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Open dashboard"
+msgstr "افتح لوحة التحكم"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Start free trial"
+msgstr "ابدأ التجربة المجانية"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Capture"
+msgstr "التقاط"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Reply"
+msgstr "الرد"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Qualify"
+msgstr "التأهيل"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Recommend"
+msgstr "الترشيح"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Book"
+msgstr "الحجز"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Measure"
+msgstr "القياس"
+
+#: app/templates/auth/index.html app/templates/app/analytics.html
+msgid "New"
+msgstr "جديد"
+
+#: app/templates/auth/index.html
+msgid "Visits now sync to Google Calendar"
+msgstr "الزيارات تتزامن الآن مع تقويم Google"
+
+#: app/templates/auth/index.html
+msgid "The AI agent that turns"
+msgstr "وكيل الذكاء الاصطناعي الذي يحوّل"
+
+#: app/templates/auth/index.html
+msgid "property chats into site visits"
+msgstr "محادثات العقارات إلى زيارات ميدانية"
+
+#: app/templates/auth/index.html
+msgid ""
+"Connect WhatsApp, Instagram and email once. hameeda replies in seconds in "
+"Hindi, Hinglish or English, sends the right listings and books site visits. "
+"When a buyer is ready to talk price, or it doesn't know an answer, it hands "
+"the chat to you."
+msgstr ""
+"اربط WhatsApp وInstagram والبريد الإلكتروني مرة واحدة. يرد hameeda خلال "
+"ثوانٍ بالهندية أو الهنجليزية أو الإنجليزية، ويرسل العقارات المناسبة ويحجز "
+"الزيارات الميدانية. وعندما يصبح المشتري مستعدًا للتفاوض على السعر، أو لا "
+"يعرف hameeda الإجابة، يحوّل المحادثة إليك."
+
+#: app/templates/auth/index.html
+msgid "Start your 7-day free trial"
+msgstr "ابدأ تجربتك المجانية لمدة 7 أيام"
+
+#: app/templates/auth/index.html
+msgid "See a live conversation"
+msgstr "شاهد محادثة مباشرة"
+
+#: app/templates/auth/index.html
+msgid "Watch hameeda walkthrough"
+msgstr "شاهد جولة تعريفية في hameeda"
+
+#: app/templates/auth/index.html
+msgid "No card needed"
+msgstr "لا حاجة لبطاقة"
+
+#: app/templates/auth/index.html
+msgid "We load your listings for you"
+msgstr "نحن نرفع عقاراتك نيابةً عنك"
+
+#: app/templates/auth/index.html
+msgid "Prices in ₹, GST invoice"
+msgstr "الأسعار بالروبية، مع فاتورة GST"
+
+#: app/templates/auth/index.html
+msgid "New enquiry on WhatsApp"
+msgstr "استفسار جديد على WhatsApp"
+
+#: app/templates/auth/index.html
+msgid "Aarav: “Any 3 BHK near Golf Course Road?”"
+msgstr "آراف: “هل توجد شقة 3 غرف قرب طريق Golf Course؟”"
+
+#: app/templates/auth/index.html
+msgid "Priya Nair is now Hot"
+msgstr "بريا ناير الآن عميل ساخن"
+
+#: app/templates/auth/index.html
+msgid "Budget confirmed, wants a visit this week"
+msgstr "الميزانية مؤكدة، وتريد زيارة هذا الأسبوع"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Visit booked"
+msgstr "تم حجز الزيارة"
+
+#: app/templates/auth/index.html
+msgid "Sat 21 Nov, 11:00 AM, added to calendar"
+msgstr "السبت 21 نوفمبر، 11:00 صباحًا، أُضيفت إلى التقويم"
+
+#: app/templates/auth/index.html
+msgid "Works where your buyers already message you"
+msgstr "يعمل حيث يراسلك المشترون بالفعل"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Instagram DMs"
+msgstr "رسائل Instagram المباشرة"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Excel, CSV or we load them"
+msgstr "Excel أو CSV أو نرفعها نحن"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Hindi · Hinglish · English"
+msgstr "الهندية · الهنجليزية · الإنجليزية"
+
+#: app/templates/auth/index.html
+msgid "Set it up once. hameeda runs the conversations."
+msgstr "اضبطه مرة واحدة، ويتولى hameeda المحادثات."
+
+#: app/templates/auth/index.html
+msgid ""
+"Connecting your channels takes about ten minutes. Listings take as long as "
+"you want them to: upload a file, or send them to us and our team loads them "
+"for you."
+msgstr ""
+"ربط قنواتك يستغرق نحو عشر دقائق. أما العقارات فتأخذ الوقت الذي تريده: ارفع "
+"ملفًا، أو أرسلها إلينا وسيرفعها فريقنا نيابةً عنك."
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "of 4"
+msgstr "من 4"
+
+#: app/templates/auth/index.html app/templates/app/connections.html
+msgid "Connect your channels"
+msgstr "اربط قنواتك"
+
+#: app/templates/auth/index.html
+msgid ""
+"Link WhatsApp, Instagram and Gmail from the Connection page. One account per"
+" channel, and you can disconnect at any time."
+msgstr ""
+"اربط WhatsApp وInstagram وGmail من صفحة الاتصال. حساب واحد لكل قناة، ويمكنك "
+"فصل الاتصال في أي وقت."
+
+#: app/templates/auth/index.html
+msgid "Secure Google sign-in for Gmail"
+msgstr "تسجيل دخول آمن عبر Google لحساب Gmail"
+
+#: app/templates/auth/index.html
+msgid "Instagram professional accounts"
+msgstr "حسابات Instagram الاحترافية"
+
+#: app/templates/auth/index.html
+msgid "WhatsApp Business app or a dedicated AI number"
+msgstr "تطبيق WhatsApp Business أو رقم مخصص للذكاء الاصطناعي"
+
+#: app/templates/auth/index.html
+msgid "Add your listings"
+msgstr "أضف عقاراتك"
+
+#: app/templates/auth/index.html
+msgid ""
+"No CSV? No problem. WhatsApp us your Excel sheet, a PDF price list, photos, "
+"or the links to your 99acres, MagicBricks or Housing.com ads. Our team sets "
+"them up and you approve them before the AI uses them."
+msgstr ""
+"لا يوجد ملف CSV؟ لا مشكلة. أرسل إلينا عبر WhatsApp ملف Excel أو قائمة أسعار "
+"PDF أو صورًا أو روابط إعلاناتك على 99acres أو MagicBricks أو Housing.com. "
+"يجهّزها فريقنا وتوافق عليها أنت قبل أن يستخدمها الذكاء الاصطناعي."
+
+#: app/templates/auth/index.html
+msgid "Our team loads your listings for you"
+msgstr "يرفع فريقنا عقاراتك نيابةً عنك"
+
+#: app/templates/auth/index.html
+msgid "You approve every listing before the AI uses it"
+msgstr "توافق على كل عقار قبل أن يستخدمه الذكاء الاصطناعي"
+
+#: app/templates/auth/index.html
+msgid "Or upload a CSV, or add one at a time with photos"
+msgstr "أو ارفع ملف CSV، أو أضف عقارًا واحدًا في كل مرة مع الصور"
+
+#: app/templates/auth/index.html
+msgid "Make the AI yours"
+msgstr "اجعل الذكاء الاصطناعي خاصًا بك"
+
+#: app/templates/auth/index.html
+msgid ""
+"Give the assistant a name, a tone and an email signature. Add personality "
+"traits and rules it must always follow."
+msgstr ""
+"امنح المساعد اسمًا ونبرة وتوقيعًا للبريد الإلكتروني. أضف سمات شخصية وقواعد "
+"يلتزم بها دائمًا."
+
+#: app/templates/auth/index.html
+msgid "8 response tones"
+msgstr "8 نبرات للرد"
+
+#: app/templates/auth/index.html
+msgid "Concise, balanced or detailed replies"
+msgstr "ردود موجزة أو متوازنة أو مفصّلة"
+
+#: app/templates/auth/index.html
+msgid "Greetings, follow-ups and emoji on or off"
+msgstr "التحية والمتابعات والرموز التعبيرية: تشغيل أو إيقاف"
+
+#: app/templates/auth/index.html
+msgid "Watch it sell"
+msgstr "شاهده يبيع"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda replies, recommends, follows up, scores every lead and books visits "
+"into your calendar. You see it all happen live."
+msgstr ""
+"يرد hameeda ويرشّح ويتابع ويقيّم كل عميل ويحجز الزيارات في تقويمك. وترى كل "
+"ذلك يحدث مباشرةً."
+
+#: app/templates/auth/index.html
+msgid "Every action logged in the dashboard"
+msgstr "كل إجراء مسجّل في لوحة التحكم"
+
+#: app/templates/auth/index.html
+msgid "Reply yourself and the AI goes quiet on that chat"
+msgstr "رُدّ بنفسك وسيتوقف الذكاء الاصطناعي في تلك المحادثة"
+
+#: app/templates/auth/index.html
+msgid "Price talks, complaints and unknown answers come to you"
+msgstr "مفاوضات السعر والشكاوى والأسئلة غير المعروفة تصل إليك"
+
+#: app/templates/auth/index.html
+msgid "See it in action"
+msgstr "شاهده أثناء العمل"
+
+#: app/templates/auth/index.html
+msgid "Watch a buyer go from “hi” to a booked visit."
+msgstr "شاهد مشتريًا ينتقل من “مرحبًا” إلى زيارة محجوزة."
+
+#: app/templates/auth/index.html
+msgid ""
+"Pick a channel. On the right you can see what the AI picked up from each "
+"message and why the lead's score changed."
+msgstr ""
+"اختر قناة. وسترى بجانبها ما فهمه الذكاء الاصطناعي من كل رسالة ولماذا تغيّر "
+"تقييم العميل."
+
+#: app/templates/auth/index.html
+msgid "Buying a flat"
+msgstr "شراء شقة"
+
+#: app/templates/auth/index.html
+msgid "Renting a home"
+msgstr "استئجار منزل"
+
+#: app/templates/auth/index.html
+msgid "Investor enquiry"
+msgstr "استفسار مستثمر"
+
+#: app/templates/auth/index.html app/templates/agent/edit.html
+#: app/templates/dashboard/calendar_url.html
+msgid "Live"
+msgstr "مباشر"
+
+#: app/templates/auth/index.html
+msgid "What the AI understood"
+msgstr "ما فهمه الذكاء الاصطناعي"
+
+#: app/templates/auth/index.html
+msgid "Greeted"
+msgstr "الترحيب"
+
+#: app/templates/auth/index.html
+msgid "Qualified"
+msgstr "التأهيل"
+
+#: app/templates/auth/index.html
+msgid "Recommended"
+msgstr "الترشيح"
+
+#: app/templates/auth/index.html
+msgid "Booked"
+msgstr "الحجز"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Cold"
+msgstr "بارد"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Hot"
+msgstr "ساخن"
+
+#: app/templates/auth/index.html
+msgid "Warm"
+msgstr "دافئ"
+
+#: app/templates/auth/index.html
+msgid "Actions taken"
+msgstr "الإجراءات المتخذة"
+
+#: app/templates/auth/index.html
+msgid "Step 1 of 6"
+msgstr "الخطوة 1 من 6"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+msgid "Step 2 of 6"
+msgstr "الخطوة 2 من 6"
+
+#: app/templates/auth/index.html
+msgid "Step 3 of 6"
+msgstr "الخطوة 3 من 6"
+
+#: app/templates/auth/index.html
+msgid "Step 4 of 6"
+msgstr "الخطوة 4 من 6"
+
+#: app/templates/auth/index.html
+msgid "Step 5 of 6"
+msgstr "الخطوة 5 من 6"
+
+#: app/templates/auth/index.html
+msgid "Step 6 of 6"
+msgstr "الخطوة 6 من 6"
+
+#: app/templates/auth/index.html
+msgid "Three inboxes. One agent that never misses a message."
+msgstr "ثلاثة صناديق وارد. ووكيل واحد لا تفوته أي رسالة."
+
+#: app/templates/auth/index.html
+msgid ""
+"Buyers message at midnight, on Sundays, in the middle of your site visits. "
+"hameeda sits across all your channels, knows every listing you have, and "
+"answers the way your best salesperson would."
+msgstr ""
+"يراسلك المشترون عند منتصف الليل، وفي أيام العطل، وأثناء زياراتك الميدانية. "
+"يعمل hameeda عبر جميع قنواتك، ويعرف كل عقار لديك، ويجيب كما يجيب أفضل مندوب "
+"مبيعات لديك."
+
+#: app/templates/auth/index.html
+msgid "“Is the 2 BHK still available?”"
+msgstr "“هل شقة الغرفتين ما زالت متاحة؟”"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/index.html
+msgid "Connected"
+msgstr "متصل"
+
+#: app/templates/auth/index.html
+msgid "“Price for the villa? 🏡”"
+msgstr "“كم سعر الفيلا؟ 🏡”"
+
+#: app/templates/auth/index.html
+msgid "“Please share the brochure”"
+msgstr "“أرسل الكتيّب من فضلك”"
+
+#: app/templates/auth/index.html
+msgid "listening"
+msgstr "يستمع"
+
+#: app/templates/auth/index.html
+msgid "Replied in 3s"
+msgstr "رد خلال 3 ثوانٍ"
+
+#: app/templates/auth/index.html
+msgid "In the buyer's language"
+msgstr "بلغة المشتري"
+
+#: app/templates/auth/index.html
+msgid "Homes suggested"
+msgstr "منازل مقترحة"
+
+#: app/templates/auth/index.html
+msgid "Matched to budget"
+msgstr "مطابقة للميزانية"
+
+#: app/templates/auth/index.html
+msgid "Lead scored"
+msgstr "تم تقييم العميل"
+
+#: app/templates/auth/index.html
+msgid "Hot, Warm or Cold"
+msgstr "ساخن أو دافئ أو بارد"
+
+#: app/templates/auth/index.html
+msgid "On Google Calendar"
+msgstr "على تقويم Google"
+
+#: app/templates/auth/index.html
+msgid "Gmail in about a minute"
+msgstr "Gmail في نحو دقيقة"
+
+#: app/templates/auth/index.html
+msgid "Secure Google sign-in. No password is shared."
+msgstr "تسجيل دخول آمن عبر Google، دون مشاركة أي كلمة مرور."
+
+#: app/templates/auth/index.html
+msgid "Instagram in two"
+msgstr "Instagram في دقيقتين"
+
+#: app/templates/auth/index.html
+msgid "Connect your professional account and DMs are answered automatically."
+msgstr "اربط حسابك الاحترافي وسيتم الرد على الرسائل المباشرة تلقائيًا."
+
+#: app/templates/auth/index.html
+msgid "WhatsApp in three"
+msgstr "WhatsApp في ثلاث دقائق"
+
+#: app/templates/auth/index.html
+msgid ""
+"Use the WhatsApp Business app and the AI on the same number, or a dedicated "
+"one."
+msgstr ""
+"استخدم تطبيق WhatsApp Business والذكاء الاصطناعي على الرقم نفسه، أو على رقم "
+"مخصص."
+
+#: app/templates/auth/index.html
+msgid "Replies that sound like your business."
+msgstr "ردود تشبه أسلوب عملك."
+
+#: app/templates/auth/index.html
+msgid ""
+"These are the same settings you get in the dashboard. Change the name, tone "
+"or length and the reply to a real buyer question rewrites itself."
+msgstr ""
+"هذه هي الإعدادات نفسها الموجودة في لوحة التحكم. غيّر الاسم أو النبرة أو "
+"الطول، وسيُعاد كتابة الرد على سؤال مشترٍ حقيقي تلقائيًا."
+
+#: app/templates/auth/index.html
+msgid "How the agent introduces itself"
+msgstr "كيف يعرّف الوكيل بنفسه"
+
+#: app/templates/auth/index.html
+msgid "Tone"
+msgstr "النبرة"
+
+#: app/templates/auth/index.html
+msgid "Warm, approachable and conversational"
+msgstr "ودّية وقريبة وحوارية"
+
+#: app/templates/auth/index.html
+msgid "Length"
+msgstr "الطول"
+
+#: app/templates/auth/index.html
+msgid "How much detail goes into each reply"
+msgstr "مقدار التفاصيل في كل رد"
+
+#: app/templates/auth/index.html
+msgid "Concise"
+msgstr "موجز"
+
+#: app/templates/auth/index.html
+msgid "Balanced"
+msgstr "متوازن"
+
+#: app/templates/auth/index.html
+msgid "Detailed"
+msgstr "مفصّل"
+
+#: app/templates/auth/index.html
+msgid "Behaviour"
+msgstr "السلوك"
+
+#: app/templates/auth/index.html
+msgid "Small touches you can switch off"
+msgstr "لمسات صغيرة يمكنك إيقافها"
+
+#: app/templates/auth/index.html
+msgid "Greeting"
+msgstr "التحية"
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/app/overview.html
+msgid "Follow-ups"
+msgstr "المتابعات"
+
+#: app/templates/auth/index.html
+msgid "Emojis"
+msgstr "الرموز التعبيرية"
+
+#: app/templates/auth/index.html
+msgid "Email signature"
+msgstr "توقيع البريد الإلكتروني"
+
+#: app/templates/auth/index.html
+msgid "Added to the first email reply"
+msgstr "يُضاف إلى أول رد بالبريد الإلكتروني"
+
+#: app/templates/auth/index.html
+msgid "Rules"
+msgstr "القواعد"
+
+#: app/templates/auth/index.html
+msgid "Lines the agent never crosses"
+msgstr "حدود لا يتجاوزها الوكيل أبدًا"
+
+#: app/templates/auth/index.html
+msgid "Never confirm a final price without the owner's approval."
+msgstr "لا تؤكد سعرًا نهائيًا أبدًا دون موافقة المالك."
+
+#: app/templates/auth/index.html
+msgid "Speaks your buyer's language. All of them."
+msgstr "يتحدث لغة مشتريك. بكل اللغات."
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda detects the language each buyer writes in and replies in it, "
+"Hinglish included, with the tone you set."
+msgstr ""
+"يكتشف hameeda اللغة التي يكتب بها كل مشترٍ ويرد بها، بما في ذلك الهنجليزية، "
+"وبالنبرة التي تحددها."
+
+#: app/templates/auth/index.html
+msgid "Buyer writes"
+msgstr "المشتري يكتب"
+
+#: app/templates/auth/index.html
+msgid "Detected: English"
+msgstr "اللغة المكتشفة: الإنجليزية"
+
+#: app/templates/auth/index.html
+msgid "hameeda replies"
+msgstr "hameeda يرد"
+
+#: app/templates/auth/index.html
+msgid "Know who's ready to buy before you pick up the phone."
+msgstr "اعرف من هو مستعد للشراء قبل أن ترفع الهاتف."
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda reads the whole conversation, not just the last message. Each buying"
+" signal adds to the score, and the lead lands in Hot, Warm or Cold. Pick a "
+"lead to see why it scored the way it did."
+msgstr ""
+"يقرأ hameeda المحادثة كاملة، لا الرسالة الأخيرة فقط. كل إشارة شراء ترفع "
+"التقييم، ويُصنَّف العميل ساخنًا أو دافئًا أو باردًا. اختر عميلًا لترى سبب "
+"تقييمه."
+
+#: app/templates/auth/index.html
+msgid "Reads the conversation"
+msgstr "يقرأ المحادثة"
+
+#: app/templates/auth/index.html
+msgid "Weighs each signal"
+msgstr "يزن كل إشارة"
+
+#: app/templates/auth/index.html
+msgid "Scores and sorts"
+msgstr "يقيّم ويصنّف"
+
+#: app/templates/auth/index.html
+msgid "Call these today"
+msgstr "اتصل بهؤلاء اليوم"
+
+#: app/templates/auth/index.html
+msgid "hameeda keeps nurturing"
+msgstr "hameeda يواصل الاهتمام بهم"
+
+#: app/templates/auth/index.html
+msgid "Gentle follow-ups later"
+msgstr "متابعات لطيفة لاحقًا"
+
+#: app/templates/auth/index.html
+msgid "Add your listings once. hameeda recommends the right one every time."
+msgstr "أضف عقاراتك مرة واحدة، ويرشّح hameeda العقار المناسب في كل مرة."
+
+#: app/templates/auth/index.html
+msgid ""
+"Your inventory becomes the AI's knowledge. It matches budget, area, type and"
+" size to each buyer and shares only the properties that fit."
+msgstr ""
+"يصبح مخزونك معرفةً لدى الذكاء الاصطناعي. فهو يطابق الميزانية والمنطقة والنوع"
+" والمساحة لكل مشترٍ، ولا يرسل إلا العقارات المناسبة."
+
+#: app/templates/auth/index.html
+msgid "Public profile"
+msgstr "الملف العام"
+
+#: app/templates/auth/index.html
+msgid "A shareable page that works like a storefront."
+msgstr "صفحة قابلة للمشاركة تعمل كواجهة متجر."
+
+#: app/templates/auth/index.html
+msgid ""
+"Every dealer gets a public page with all live listings, filters for sale and"
+" rent, a map on every property, WhatsApp and call buttons, and a call-back "
+"form. Enquiries from it land in the same inbox, where hameeda picks them up."
+msgstr ""
+"يحصل كل وسيط على صفحة عامة تضم كل العقارات المتاحة، وفلاتر للبيع والإيجار، "
+"وخريطة لكل عقار، وأزرار WhatsApp والاتصال، ونموذج طلب معاودة الاتصال. وتصل "
+"الاستفسارات منها إلى صندوق الوارد نفسه، حيث يتولاها hameeda."
+
+#: app/templates/auth/index.html
+msgid "Listings, areas, experience and reviews"
+msgstr "العقارات والمناطق والخبرة والتقييمات"
+
+#: app/templates/auth/index.html
+msgid "Estimated EMI on every property"
+msgstr "قسط شهري تقديري لكل عقار"
+
+#: app/templates/auth/index.html
+msgid "Share it on Instagram, WhatsApp or your website"
+msgstr "شاركها على Instagram أو WhatsApp أو موقعك الإلكتروني"
+
+#: app/templates/auth/index.html
+msgid "Visits and meetings, booked inside the chat."
+msgstr "زيارات واجتماعات تُحجز داخل المحادثة."
+
+#: app/templates/auth/index.html
+msgid ""
+"When a buyer wants to see a property, hameeda asks for the day, time and "
+"name, checks your calendar and confirms. The visit shows up in Booking Meets"
+" and in Google Calendar."
+msgstr ""
+"عندما يريد مشترٍ معاينة عقار، يسأل hameeda عن اليوم والوقت والاسم، ويتحقق من"
+" تقويمك ثم يؤكد الموعد. وتظهر الزيارة في Booking Meets وفي تقويم Google."
+
+#: app/templates/auth/index.html
+msgid "Never double-booked."
+msgstr "لا حجز مزدوج أبدًا."
+
+#: app/templates/auth/index.html
+msgid "hameeda checks your Google Calendar first and only offers free slots."
+msgstr "يتحقق hameeda من تقويم Google أولًا ولا يعرض إلا الأوقات المتاحة."
+
+#: app/templates/auth/index.html
+msgid "Stays in sync."
+msgstr "متزامن دائمًا."
+
+#: app/templates/auth/index.html
+msgid "Reschedules move on your calendar. Cancellations disappear."
+msgstr "تنتقل المواعيد المعدّلة في تقويمك، وتختفي المواعيد الملغاة."
+
+#: app/templates/auth/index.html
+msgid "Reminders go out for you."
+msgstr "التذكيرات تُرسل نيابةً عنك."
+
+#: app/templates/auth/index.html
+msgid "Buyers get a reminder before the visit, so fewer no-shows."
+msgstr "يتلقى المشترون تذكيرًا قبل الزيارة، فيقل عدد المتغيبين."
+
+#: app/templates/auth/index.html
+msgid "Your hours."
+msgstr "ساعات عملك."
+
+#: app/templates/auth/index.html
+msgid ""
+"Visits are offered between 9:00 and 20:00, or share your own booking page."
+msgstr "تُعرض الزيارات بين 9:00 و20:00، أو شارك صفحة الحجز الخاصة بك."
+
+#: app/templates/auth/index.html
+msgid "Analytics that tell you where your next deal comes from."
+msgstr "تحليلات تخبرك من أين ستأتي صفقتك القادمة."
+
+#: app/templates/auth/index.html
+msgid ""
+"Message volume by channel, reply rate, lead quality and your busiest days, "
+"for the last 7, 14, 30 or 90 days. Try the range buttons."
+msgstr ""
+"حجم الرسائل حسب القناة، ونسبة الرد، وجودة العملاء، وأكثر أيامك ازدحامًا، "
+"لآخر 7 أو 14 أو 30 أو 90 يومًا. جرّب أزرار الفترة."
+
+#: app/templates/auth/index.html
+msgid "Spot your busiest days"
+msgstr "اكتشف أكثر أيامك ازدحامًا"
+
+#: app/templates/auth/index.html
+msgid "See exactly when buyers message, and plan your site visits around it."
+msgstr "اعرف بدقة متى يراسلك المشترون، وخطّط زياراتك الميدانية وفقًا لذلك."
+
+#: app/templates/auth/index.html
+msgid "Know which channel sells"
+msgstr "اعرف أي قناة تحقق المبيعات"
+
+#: app/templates/auth/index.html
+msgid "Compare WhatsApp, Instagram and email by volume and lead quality."
+msgstr ""
+"قارن بين WhatsApp وInstagram والبريد الإلكتروني من حيث الحجم وجودة العملاء."
+
+#: app/templates/auth/index.html
+msgid "Track every reply"
+msgstr "تابع كل رد"
+
+#: app/templates/auth/index.html
+msgid "Reply rate and response counts show the AI is on top of every chat."
+msgstr "تُظهر نسبة الرد وعدد الردود أن الذكاء الاصطناعي يتابع كل محادثة."
+
+#: app/templates/auth/index.html
+msgid "Security"
+msgstr "الأمان"
+
+#: app/templates/auth/index.html
+msgid "Your leads stay yours. Locked down by design."
+msgstr "عملاؤك يبقون لك. محميون بحكم التصميم."
+
+#: app/templates/auth/index.html
+msgid ""
+"Every buyer conversation and every listing is business-critical data. "
+"hameeda is built to protect it, and you can switch anything off at any time."
+msgstr ""
+"كل محادثة مع مشترٍ وكل عقار هي بيانات حيوية لعملك. صُمّم hameeda لحمايتها، "
+"ويمكنك إيقاف أي شيء في أي وقت."
+
+#: app/templates/auth/index.html
+msgid "Encrypted connections"
+msgstr "اتصالات مشفّرة"
+
+#: app/templates/auth/index.html
+msgid ""
+"Every channel connection is encrypted and credentials are stored securely."
+msgstr "كل اتصال بقناة مشفّر، وبيانات الدخول محفوظة بأمان."
+
+#: app/templates/auth/index.html
+msgid "No passwords shared"
+msgstr "لا مشاركة لكلمات المرور"
+
+#: app/templates/auth/index.html
+msgid ""
+"Gmail connects through secure Google sign-in. We never see your password."
+msgstr "يتصل Gmail عبر تسجيل دخول آمن من Google، ولا نرى كلمة مرورك أبدًا."
+
+#: app/templates/auth/index.html
+msgid "Never accessed without permission"
+msgstr "لا وصول دون إذنك أبدًا"
+
+#: app/templates/auth/index.html
+msgid "We don't open your conversations or listings unless you ask us to."
+msgstr "لا نفتح محادثاتك أو عقاراتك إلا إذا طلبت منا ذلك."
+
+#: app/templates/auth/index.html
+msgid "You stay in control"
+msgstr "السيطرة بيدك"
+
+#: app/templates/auth/index.html
+msgid ""
+"Disconnect any channel at any time. Deleting a connection permanently "
+"removes its conversations."
+msgstr "افصل أي قناة في أي وقت. حذف الاتصال يزيل محادثاته نهائيًا."
+
+#: app/templates/auth/index.html
+msgid "Why hameeda"
+msgstr "لماذا hameeda"
+
+#: app/templates/auth/index.html
+msgid "Built for dealers who'd rather be closing."
+msgstr "صُمّم للوسطاء الذين يفضّلون التركيز على إتمام الصفقات."
+
+#: app/templates/auth/index.html
+msgid "What changes when an AI agent handles your enquiries."
+msgstr "ما الذي يتغير عندما يتولى وكيل ذكاء اصطناعي استفساراتك."
+
+#: app/templates/auth/index.html
+msgid "Without hameeda"
+msgstr "بدون hameeda"
+
+#: app/templates/auth/index.html
+msgid "With hameeda"
+msgstr "مع hameeda"
+
+#: app/templates/auth/index.html
+msgid "First reply"
+msgstr "الرد الأول"
+
+#: app/templates/auth/index.html
+msgid "Hours later, often the next day"
+msgstr "بعد ساعات، وغالبًا في اليوم التالي"
+
+#: app/templates/auth/index.html
+msgid "In seconds, 24/7"
+msgstr "خلال ثوانٍ، على مدار الساعة"
+
+#: app/templates/auth/index.html
+msgid "Forgotten when the week gets busy"
+msgstr "تُنسى عندما يزدحم الأسبوع"
+
+#: app/templates/auth/index.html
+msgid "Sent automatically at the right time"
+msgstr "تُرسل تلقائيًا في الوقت المناسب"
+
+#: app/templates/auth/index.html
+msgid "Which lead to call"
+msgstr "بأي عميل تتصل"
+
+#: app/templates/auth/index.html
+msgid "Guesswork from memory"
+msgstr "تخمين من الذاكرة"
+
+#: app/templates/auth/index.html
+msgid "Hot, Warm and Cold from the full chat"
+msgstr "ساخن ودافئ وبارد من المحادثة كاملة"
+
+#: app/templates/auth/index.html
+msgid "Site visits"
+msgstr "الزيارات الميدانية"
+
+#: app/templates/auth/index.html
+msgid "Calls and messages back and forth"
+msgstr "مكالمات ورسائل ذهابًا وإيابًا"
+
+#: app/templates/auth/index.html
+msgid "Booked in the chat, on your calendar"
+msgstr "تُحجز في المحادثة وتظهر في تقويمك"
+
+#: app/templates/auth/index.html
+msgid "Languages"
+msgstr "اللغات"
+
+#: app/templates/auth/index.html
+msgid "Only what your team speaks"
+msgstr "فقط ما يتحدثه فريقك"
+
+#: app/templates/auth/index.html
+msgid "Whatever the buyer writes in"
+msgstr "أي لغة يكتب بها المشتري"
+
+#: app/templates/auth/index.html
+msgid "Growing volume"
+msgstr "تزايد حجم الاستفسارات"
+
+#: app/templates/auth/index.html
+msgid "Hire more people"
+msgstr "توظيف المزيد من الأشخاص"
+
+#: app/templates/auth/index.html
+msgid "Same team, more conversations"
+msgstr "الفريق نفسه، ومحادثات أكثر"
+
+#: app/templates/auth/index.html
+msgid "Works while you sleep"
+msgstr "يعمل وأنت نائم"
+
+#: app/templates/auth/index.html
+msgid "Night-time enquiries get answered in seconds."
+msgstr "يُرد على استفسارات الليل خلال ثوانٍ."
+
+#: app/templates/auth/index.html
+msgid "Effortless to use"
+msgstr "سهل الاستخدام"
+
+#: app/templates/auth/index.html
+msgid "No complicated workflows. Connect and go."
+msgstr "لا إجراءات معقدة. اربط وابدأ."
+
+#: app/templates/auth/index.html
+msgid "Grows with you"
+msgstr "ينمو معك"
+
+#: app/templates/auth/index.html
+msgid "Secure, scalable, and fast as you grow."
+msgstr "آمن وقابل للتوسع وسريع مع نمو عملك."
+
+#: app/templates/auth/index.html
+msgid "Always-on support"
+msgstr "دعم متواصل"
+
+#: app/templates/auth/index.html
+msgid "Help with setup and integrations, around the clock."
+msgstr "مساعدة في الإعداد والتكاملات على مدار الساعة."
+
+#: app/templates/auth/index.html
+msgid "A plan built around your business."
+msgstr "خطة مصممة حول عملك."
+
+#: app/templates/auth/index.html
+msgid "Talk to us for pricing"
+msgstr "تواصل معنا لمعرفة الأسعار"
+
+#: app/templates/auth/index.html
+msgid ""
+"Tell us how many enquiries you get and which channels you use. We'll suggest"
+" the right plan and help you set everything up."
+msgstr ""
+"أخبرنا بعدد الاستفسارات التي تصلك والقنوات التي تستخدمها، وسنقترح الخطة "
+"المناسبة ونساعدك في إعداد كل شيء."
+
+#: app/templates/auth/index.html
+msgid "7-day free trial"
+msgstr "تجربة مجانية لمدة 7 أيام"
+
+#: app/templates/auth/index.html
+msgid "Help with setup"
+msgstr "مساعدة في الإعداد"
+
+#: app/templates/auth/index.html
+msgid "Cancel any time"
+msgstr "إلغاء في أي وقت"
+
+#: app/templates/auth/index.html
+msgid "Contact now"
+msgstr "تواصل الآن"
+
+#: app/templates/auth/index.html
+msgid "Questions, answered."
+msgstr "أسئلتك، وإجاباتنا."
+
+#: app/templates/auth/index.html
+msgid "Everything dealers usually ask before they switch hameeda on."
+msgstr "كل ما يسأل عنه الوسطاء عادةً قبل تشغيل hameeda."
+
+#: app/templates/auth/index.html
+msgid "Still have a question?"
+msgstr "هل لديك سؤال آخر؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Our team replies around the clock and can set everything up with you on a "
+"call."
+msgstr "يرد فريقنا على مدار الساعة، ويمكنه إعداد كل شيء معك عبر مكالمة."
+
+#: app/templates/auth/index.html app/templates/auth/index.html
+#: app/templates/auth/price.html
+msgid "Email support"
+msgstr "الدعم عبر البريد الإلكتروني"
+
+#: app/templates/auth/index.html
+msgid "General"
+msgstr "عام"
+
+#: app/templates/auth/index.html
+msgid "Setup"
+msgstr "الإعداد"
+
+#: app/templates/auth/index.html
+msgid "AI and leads"
+msgstr "الذكاء الاصطناعي والعملاء"
+
+#: app/templates/auth/index.html
+msgid "Security and billing"
+msgstr "الأمان والفوترة"
+
+#: app/templates/auth/index.html
+msgid "What is hameeda?"
+msgstr "ما هو hameeda؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda is an AI platform for property businesses. It connects to your "
+"WhatsApp, Instagram and email, answers buyers, recommends properties from "
+"your listings, follows up, books site visits and meetings, and sorts every "
+"lead into Hot, Warm or Cold."
+msgstr ""
+"hameeda منصة ذكاء اصطناعي لشركات العقارات. يتصل بحساباتك على WhatsApp "
+"وInstagram والبريد الإلكتروني، ويرد على المشترين، ويرشّح عقارات من قوائمك، "
+"ويتابع، ويحجز الزيارات الميدانية والاجتماعات، ويصنّف كل عميل إلى ساخن أو "
+"دافئ أو بارد."
+
+#: app/templates/auth/index.html
+msgid "Who is it for?"
+msgstr "لمن هذا المنتج؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Property dealers, brokers, agencies and developers who get enquiries on "
+"WhatsApp, Instagram or email and want every one answered quickly, without "
+"hiring more people."
+msgstr ""
+"وسطاء العقارات والسماسرة والوكالات والمطورون الذين تصلهم استفسارات عبر "
+"WhatsApp أو Instagram أو البريد الإلكتروني، ويريدون الرد على كل منها بسرعة "
+"دون توظيف المزيد من الأشخاص."
+
+#: app/templates/auth/index.html
+msgid "Does it really work 24/7?"
+msgstr "هل يعمل فعلًا على مدار الساعة؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Yes. hameeda replies, follows up and manages conversations around the clock,"
+" including nights, weekends and holidays."
+msgstr ""
+"نعم. يرد hameeda ويتابع ويدير المحادثات على مدار الساعة، بما في ذلك الليل "
+"وعطلات نهاية الأسبوع والإجازات."
+
+#: app/templates/auth/index.html
+msgid "Can I still reply to buyers myself?"
+msgstr "هل يمكنني الرد على المشترين بنفسي؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Yes. Open any conversation from the dashboard whenever you want. You can "
+"also keep using the WhatsApp Business app on the same number."
+msgstr ""
+"نعم. افتح أي محادثة من لوحة التحكم متى شئت. ويمكنك أيضًا الاستمرار في "
+"استخدام تطبيق WhatsApp Business على الرقم نفسه."
+
+#: app/templates/auth/index.html
+msgid "How long does setup take?"
+msgstr "كم يستغرق الإعداد؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"About ten minutes. Gmail connects in about a minute, Instagram in two, "
+"WhatsApp in three. Then upload your listings and choose your AI's name and "
+"tone."
+msgstr ""
+"نحو عشر دقائق. يتصل Gmail في دقيقة تقريبًا، وInstagram في دقيقتين، وWhatsApp"
+" في ثلاث. ثم ارفع عقاراتك واختر اسم مساعدك ونبرته."
+
+#: app/templates/auth/index.html
+msgid "How do I add my property listings?"
+msgstr "كيف أضيف عقاراتي؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Upload a CSV with all your properties, or add them one at a time with a "
+"simple form and photos from your device. More integrations are coming soon."
+msgstr ""
+"ارفع ملف CSV بكل عقاراتك، أو أضفها واحدًا تلو الآخر عبر نموذج بسيط وصور من "
+"جهازك. والمزيد من التكاملات قادم قريبًا."
+
+#: app/templates/auth/index.html
+msgid "Can I use my existing WhatsApp number?"
+msgstr "هل يمكنني استخدام رقم WhatsApp الحالي؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Yes. Use the WhatsApp Business app and hameeda on the same number, or "
+"connect a separate number used only by the AI. One WhatsApp number per "
+"workspace."
+msgstr ""
+"نعم. استخدم تطبيق WhatsApp Business وhameeda على الرقم نفسه، أو اربط رقمًا "
+"منفصلًا يستخدمه الذكاء الاصطناعي فقط. رقم WhatsApp واحد لكل مساحة عمل."
+
+#: app/templates/auth/index.html
+msgid "How does visit booking work with my calendar?"
+msgstr "كيف يعمل حجز الزيارات مع تقويمي؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Connect Google Calendar and every booking is added to it. hameeda checks it "
+"first so it never books a visit when you're busy, and reschedules or "
+"cancellations update automatically."
+msgstr ""
+"اربط تقويم Google وستُضاف إليه كل الحجوزات. يتحقق hameeda منه أولًا حتى لا "
+"يحجز زيارة أثناء انشغالك، وتُحدَّث إعادة الجدولة والإلغاءات تلقائيًا."
+
+#: app/templates/auth/index.html
+msgid "How does hameeda decide if a lead is Hot, Warm or Cold?"
+msgstr "كيف يقرر hameeda إن كان العميل ساخنًا أو دافئًا أو باردًا؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"It reads the entire conversation: budget, location, timeline, whether the "
+"buyer asked for a visit, how quickly they reply and how engaged they are. "
+"The label updates as the conversation moves."
+msgstr ""
+"يقرأ المحادثة كاملة: الميزانية والموقع والإطار الزمني، وهل طلب المشتري "
+"زيارة، ومدى سرعة رده ومدى تفاعله. ويتحدث التصنيف مع تقدّم المحادثة."
+
+#: app/templates/auth/index.html
+msgid "Can I change how the AI talks?"
+msgstr "هل يمكنني تغيير طريقة حديث الذكاء الاصطناعي؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Completely. Set the assistant's name, email signature, tone, response "
+"length, personality traits and rules. Turn greetings, follow-ups and emoji "
+"on or off."
+msgstr ""
+"بالكامل. حدّد اسم المساعد وتوقيع البريد الإلكتروني والنبرة وطول الرد والسمات"
+" الشخصية والقواعد. وشغّل التحية والمتابعات والرموز التعبيرية أو أوقفها."
+
+#: app/templates/auth/index.html
+msgid "Which languages does it speak?"
+msgstr "ما اللغات التي يتحدثها؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda replies in the language your customer writes in, including Hindi, "
+"Punjabi, Hinglish, Arabic and many more, while keeping the tone you set."
+msgstr ""
+"يرد hameeda باللغة التي يكتب بها عميلك، بما فيها الهندية والبنجابية "
+"والهنجليزية والعربية وغيرها الكثير، مع الحفاظ على النبرة التي تحددها."
+
+#: app/templates/auth/index.html
+msgid "Is my data secure?"
+msgstr "هل بياناتي آمنة؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Connections are encrypted, credentials are stored securely, Gmail uses "
+"Google sign-in so no password is shared, and we never access your data "
+"without permission."
+msgstr ""
+"الاتصالات مشفّرة، وبيانات الدخول محفوظة بأمان، ويستخدم Gmail تسجيل الدخول "
+"عبر Google فلا تُشارك أي كلمة مرور، ولا نصل إلى بياناتك أبدًا دون إذنك."
+
+#: app/templates/auth/index.html
+msgid "What happens if I disconnect a channel?"
+msgstr "ماذا يحدث إذا فصلت قناة؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"The AI stops replying on that channel straight away. Deleting a connection "
+"permanently removes its conversations."
+msgstr ""
+"يتوقف الذكاء الاصطناعي عن الرد على تلك القناة فورًا. وحذف الاتصال يزيل "
+"محادثاته نهائيًا."
+
+#: app/templates/auth/index.html
+msgid "Is there a free trial? Can I cancel any time?"
+msgstr "هل توجد تجربة مجانية؟ وهل يمكنني الإلغاء في أي وقت؟"
+
+#: app/templates/auth/index.html
+msgid ""
+"Every plan starts with a 7-day free trial. You can upgrade, downgrade or "
+"cancel any time."
+msgstr ""
+"تبدأ كل خطة بتجربة مجانية لمدة 7 أيام، ويمكنك الترقية أو التخفيض أو الإلغاء "
+"في أي وقت."
+
+#: app/templates/auth/index.html
+msgid "Your next buyer is messaging right now."
+msgstr "مشتريك القادم يراسلك الآن."
+
+#: app/templates/auth/index.html
+msgid "Let hameeda answer. Set up in minutes, free for 7 days."
+msgstr "دع hameeda يجيب. إعداد خلال دقائق، ومجانًا لمدة 7 أيام."
+
+#: app/templates/auth/index.html
+msgid "Start your free trial"
+msgstr "ابدأ تجربتك المجانية"
+
+#: app/templates/auth/index.html
+msgid "Book a demo"
+msgstr "احجز عرضًا توضيحيًا"
+
+#: app/templates/auth/index.html
+msgid "Automate. Analyze. Achieve."
+msgstr "أتمِت. حلّل. حقّق."
+
+#: app/templates/auth/index.html
+msgid ""
+"An AI-first assistant that automates conversations, follow-ups and lead "
+"intelligence for property businesses, securely and at scale."
+msgstr ""
+"مساعد قائم على الذكاء الاصطناعي يؤتمت المحادثات والمتابعات وتحليل العملاء "
+"لشركات العقارات، بأمان وعلى نطاق واسع."
+
+#: app/templates/auth/index.html
+msgid "Email address"
+msgstr "عنوان البريد الإلكتروني"
+
+#: app/templates/auth/index.html
+msgid "Subscribe"
+msgstr "اشترك"
+
+#: app/templates/auth/index.html
+msgid "Product"
+msgstr "المنتج"
+
+#: app/templates/auth/index.html
+msgid "AI customization"
+msgstr "تخصيص الذكاء الاصطناعي"
+
+#: app/templates/auth/index.html
+msgid "Resources"
+msgstr "الموارد"
+
+#: app/templates/auth/index.html
+msgid "Help center"
+msgstr "مركز المساعدة"
+
+#: app/templates/auth/index.html
+msgid "Property calculators"
+msgstr "حاسبات العقارات"
+
+#: app/templates/auth/index.html
+msgid "Company"
+msgstr "الشركة"
+
+#: app/templates/auth/index.html
+msgid "About hameeda"
+msgstr "عن hameeda"
+
+#: app/templates/auth/index.html
+msgid "© 2026 hameeda. All rights reserved."
+msgstr "© 2026 hameeda. جميع الحقوق محفوظة."
+
+#: app/templates/auth/index.html app/templates/agent/profile.html
+#: app/templates/dashboard/property_details.html
+msgid "Terms"
+msgstr "الشروط"
+
+#: app/templates/auth/index.html app/templates/agent/profile.html
+#: app/templates/dashboard/property_details.html
+msgid "Privacy"
+msgstr "الخصوصية"
+
+#: app/templates/auth/index.html app/templates/agent/profile.html
+#: app/templates/dashboard/property_details.html
+msgid "Cookies"
+msgstr "ملفات تعريف الارتباط"
+
+#: app/templates/auth/index.html
+msgid "Data deletion"
+msgstr "حذف البيانات"
+
+#: app/templates/auth/index.html
+msgid "AI sales agent for property dealers"
+msgstr "وكيل مبيعات بالذكاء الاصطناعي لوسطاء العقارات"
+
+#: app/templates/auth/index.html
+msgid "hameeda walkthrough"
+msgstr "جولة تعريفية في hameeda"
+
+#: app/templates/auth/index.html
+msgid "Close video"
+msgstr "إغلاق الفيديو"
+
+#: app/templates/auth/index.html
+msgid "Subscribed. Updates will go to"
+msgstr "تم الاشتراك. ستصل التحديثات إلى"
+
+#: app/templates/auth/index.html
+msgid ""
+"hameeda connects to WhatsApp, Instagram and email, replies to buyers in "
+"Hindi, Hinglish, English and Punjabi, recommends properties, follows up, "
+"scores leads Hot, Warm or Cold, and books site visits from the chat."
+msgstr ""
+"يتصل hameeda بـ WhatsApp وInstagram والبريد الإلكتروني، ويرد على المشترين "
+"بالهندية والهنجليزية والإنجليزية والبنجابية، ويرشّح العقارات، ويتابع، ويقيّم"
+" العملاء إلى ساخن أو دافئ أو بارد، ويحجز الزيارات الميدانية من المحادثة."

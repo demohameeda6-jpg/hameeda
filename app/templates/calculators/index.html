@@ -1,0 +1,33 @@
+{% extends "calculators/base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>Free property calculators</h1>
+  <p class="lede">{{ total }} calculators for mortgage repayments, affordability, rent vs buy, rental yield, commission and more. No sign-up needed, and the numbers stay in your browser.</p>
+  <div class="search"><input id="q" type="search" placeholder="Search, e.g. EMI, stamp duty, rental yield" aria-label="Search calculators" autocomplete="off"></div>
+  <div class="chips">{% for c in categories %}<a href="#{{ c.slug }}">{{ c.name }} ({{ c.count }})</a>{% endfor %}</div>
+</div>
+<div id="none" class="empty" hidden>No calculator matches that. Try a shorter word.</div>
+{% for g in groups %}
+<section class="grp" id="{{ g.cat.slug }}">
+  <div class="cat-head"><h2>{{ g.cat.name }}</h2><a href="{% url 'calculators_category' g.cat.slug %}">All {{ g.cat.name|lower }} calculators &rarr;</a></div>
+  <p class="cat-blurb">{{ g.cat.blurb }}</p>
+  <div class="cards">{% for c in g.items %}{% include "calculators/_card.html" %}{% endfor %}</div>
+</section>
+{% endfor %}
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var q=document.getElementById('q'),none=document.getElementById('none');
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),any=false;
+    document.querySelectorAll('.grp').forEach(function(g){
+      var n=0;
+      g.querySelectorAll('.card').forEach(function(c){var s=c.getAttribute('data-s'),ok=t.every(function(w){return s.indexOf(w)>-1});c.hidden=!ok;if(ok)n++;});
+      g.hidden=!n;if(n)any=true;
+    });
+    none.hidden=any||!t.length;
+  });
+})();
+</script>
+{% endblock %}

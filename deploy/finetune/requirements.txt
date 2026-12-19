@@ -1,0 +1,7 @@
+torch>=2.3
+transformers>=4.51
+trl>=0.19
+peft>=0.12
+bitsandbytes>=0.43
+accelerate>=0.30
+datasets>=2.20

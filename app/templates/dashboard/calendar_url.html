@@ -1,0 +1,38 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Calendar Link — Hameeda" %}{% endblock %}{% block h1 %}<i class="fas fa-calendar-check" style="color:var(--primary);font-size:15px"></i> {% trans "Calendar Link" %}{% endblock %}
+{% block css %}<style>
+.live{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid #bbf7d0;background:rgba(22,163,74,.08);border-radius:12px;margin-bottom:18px}.live .d{width:9px;height:9px;border-radius:50%;background:var(--green);flex-shrink:0}.live .u{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12.5px}.live b{color:var(--green)}
+.urlrow{display:flex;gap:10px;flex-wrap:wrap}.urlrow .w{flex:1;min-width:240px;position:relative}.urlrow .w i{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--muted)}.urlrow input{padding-inline-start:36px}
+.how{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.how>div{display:flex;gap:12px}.how h4{margin-bottom:2px}.how p{color:var(--muted);font-size:13px}
+</style>{% endblock %}
+{% block body %}
+<h2 style="font-size:20px;margin-bottom:4px">{% trans "Calendar" %}</h2>
+<p class="sub" style="margin-top:0">{% trans "Hameeda books visits for you inside the chat. Connect your Google Calendar and every booking is added to it too." %}</p>
+
+<div class="card">
+<div class="head"><div class="ico green"><i class="fa-brands fa-google"></i></div><div><h3>{% trans "Google Calendar sync" %}</h3><p>{% trans "Bookings made in chats appear on your calendar, move when the customer reschedules and disappear when cancelled." %}</p></div></div>
+{% if conn %}
+<div class="live"><span class="d"></span><div style="flex:1;min-width:0"><b>{% trans "Connected" %}</b><div class="u">{{ conn.google_account|default:conn.calendar_id }}</div></div>
+<form method="post" action="{% url 'calendar_disconnect' %}" onsubmit="return confirm('{% trans "Disconnect Google Calendar? New bookings will no longer be added to it." %}')">{% csrf_token %}<button type="submit" class="btn r sm"><i class="fas fa-unlink"></i> {% trans "Disconnect" %}</button></form></div>
+<p class="hint">{% trans "Hameeda also checks this calendar, so it never books a visit when you are busy." %}</p>
+{% else %}
+{% if conn_lost %}<div class="warnbox" style="margin-top:0"><i class="fas fa-circle-exclamation" style="margin-top:2px"></i><div>{% trans "Google access was removed. Connect again to keep adding bookings to your calendar." %}</div></div>{% endif %}
+{% if google_ready %}<a class="btn" href="{% url 'calendar_connect' %}"><i class="fa-brands fa-google"></i> {% if conn_lost %}{% trans "Reconnect Google Calendar" %}{% else %}{% trans "Connect Google Calendar" %}{% endif %}</a>
+<p class="hint">{% trans "You will be asked to allow Hameeda to add and edit events on your calendar. Nothing else is accessed." %}</p>
+{% else %}<p class="hint">{% trans "Google sign-in is not configured on this server yet (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET in .env)." %}</p>{% endif %}
+{% endif %}
+</div>
+
+<div class="card">
+<div class="head"><div class="ico blue"><i class="fas fa-link"></i></div><div><h3>{% trans "Booking page link (optional)" %}</h3><p>{% trans "Only used when a customer prefers to choose a slot on their own." %}</p></div></div>
+{% if agent.calendar_url %}<div class="live"><span class="d"></span><div style="flex:1;min-width:0"><b>{% trans "Live" %}</b><div class="u">{{ agent.calendar_url }}</div></div><a href="{{ agent.calendar_url }}" target="_blank" rel="noopener" class="btn o sm">{% trans "Test" %} <i class="fas fa-external-link-alt" style="font-size:10px"></i></a></div>{% endif %}
+<form method="post">{% csrf_token %}
+<label for="calendar_url" style="font-weight:600;display:block;margin-bottom:7px">{% trans "Your booking page URL" %}</label>
+<div class="urlrow"><div class="w"><i class="fas fa-link"></i><input class="f" type="url" id="calendar_url" name="calendar_url" value="{{ agent.calendar_url|default:'' }}" placeholder="{% trans 'https://calendar.google.com/calendar/appointments/schedules/...' %}" autocomplete="off" spellcheck="false"></div>
+<button type="submit" class="btn"><i class="fas fa-save"></i> {% trans "Save" %}</button></div>
+<p class="hint">{% trans "Google Calendar →" %} <strong>{% trans "Create" %}</strong> → <strong>{% trans "Appointment schedule" %}</strong> {% trans "→ open the booking page → copy the URL. &nbsp;" %} <a href="https://support.google.com/calendar/answer/10729749" target="_blank" rel="noopener" style="color:var(--primary)">{% trans "Guide →" %}</a></p></form></div>
+<div class="card"><h3>{% trans "How it works" %}</h3><div class="how">
+<div><div class="ico"><i class="fas fa-comments"></i></div><div><h4>{% trans "Customer asks for a visit" %}</h4><p>{% trans "In WhatsApp, Instagram or Gmail. Hameeda asks for the property, day, time and name." %}</p></div></div>
+<div><div class="ico green"><i class="fas fa-calendar-check"></i></div><div><h4>{% trans "Booked in the chat" %}</h4><p>{% trans "Hameeda confirms the visit, remembers it, adds it to Booking Meets and your Google Calendar, and sends a reminder before it." %}</p></div></div></div>
+<p class="hint" style="margin-top:12px">{% trans "Visits are offered between 9:00 and 20:00." %} <a href="{% url 'bookings' %}" style="color:var(--primary)">{% trans "Open Booking Meets →" %}</a></p></div>
+{% endblock %}

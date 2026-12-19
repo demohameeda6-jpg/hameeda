@@ -1,0 +1,37 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Settings — Hameeda" %}{% endblock %}{% block h1 %}{% trans "Settings" %}{% endblock %}
+{% block css %}<style>
+.ur{display:flex;gap:14px;align-items:center;margin-bottom:18px}.ur .av{width:52px;height:52px;font-size:20px}.ur p{color:var(--muted)}
+.ig{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ig div{padding:12px 14px;border:1px solid var(--border);border-radius:10px}.ig .k{color:var(--muted);font-size:12px}.ig .v{font-weight:600;margin-top:2px;word-break:break-all}
+.sel{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:16px}.sel label{display:block;font-weight:600;margin-bottom:6px}.perr{color:var(--red);margin-top:10px;min-height:18px}
+</style>{% endblock %}
+{% block body %}
+<p class="sub">{% trans "Manage your account, country and website language." %}</p>
+<div class="card"><h3>{% trans "Account" %}</h3>
+<div class="ur"><div class="av">{{ display_name|first|upper }}</div><div><b>{{ display_name }}</b><p>{{ request.user.email }}</p></div></div>
+<div class="ig">
+<div><div class="k">{% trans "Full name" %}</div><div class="v">{{ request.user.first_name|default:"—" }}</div></div>
+<div><div class="k">{% trans "Company Name" %}</div><div class="v">{{ request.user.last_name|default:"—" }}</div></div>
+<div><div class="k">{% trans "Email" %}</div><div class="v">{{ request.user.email|default:"—" }}</div></div>
+<div><div class="k">{% trans "Username" %}</div><div class="v">{{ request.user.username }}</div></div>
+<div><div class="k">{% trans "Member since" %}</div><div class="v">{{ request.user.date_joined|date:"d M Y" }}</div></div></div></div>
+
+<div class="card"><h3>{% trans "Country & language" %}</h3><p class="hint" style="margin:-6px 0 14px">{% trans "The whole website is shown in the language you choose." %}</p>
+<div class="sel">
+<div><label for="prefCountry">{% trans "Country" %}</label><select class="f" id="prefCountry">{% for slug, name in country_options %}<option value="{{ slug }}" {% if slug == country %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+<div><label for="prefLang">{% trans "Language" %}</label><select class="f" id="prefLang">{% for code, label in language_options %}<option value="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div></div>
+<button type="button" class="btn" id="prefSave"><i class="fas fa-save"></i> {% trans "Save" %}</button><div class="perr" id="prefErr"></div></div>
+
+<div class="card"><h3>{% trans "Session" %}</h3><p class="hint" style="margin:-6px 0 14px">{% trans "Sign out of Hameeda on this device." %}</p>
+<a class="btn r" href="{% url 'logout' %}"><i class="fas fa-right-from-bracket"></i> {% trans "Log out" %}</a></div>
+{% endblock %}
+{% block js %}<script>
+(function(){
+ const map=JSON.parse(document.getElementById("hgLocaleMap").textContent),cSel=prefCountry,lSel=prefLang,btn=prefSave,err=prefErr;
+ const fail="{% trans 'Something went wrong. Please try again.' as fm %}{{ fm|escapejs }}";
+ cSel.addEventListener("change",()=>{const prev=lSel.value;lSel.innerHTML="";map[cSel.value].forEach(l=>{const o=document.createElement("option");o.value=l[0];o.textContent=l[1];if(l[0]===prev)o.selected=true;lSel.appendChild(o)})});
+ btn.addEventListener("click",()=>{btn.disabled=true;err.textContent="";
+  fetch("{{ country_prefix }}/preferences/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded","X-CSRFToken":HG.csrf()},body:new URLSearchParams({country:cSel.value,language:lSel.value,next:"/settings/"})})
+  .then(r=>r.json()).then(d=>{if(d.success)location.href=d.redirect;else{err.textContent=d.message||fail;btn.disabled=false}}).catch(()=>{err.textContent=fail;btn.disabled=false})});
+})();
+</script>{% endblock %}

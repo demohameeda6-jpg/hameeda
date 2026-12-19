@@ -1,0 +1,10 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Instagram Connected" %}{% endblock %}{% block h1 %}{% trans "Instagram" %}{% endblock %}
+{% block body %}
+<div class="card center">
+<div style="width:72px;height:72px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:30px;background:#dcfce7;color:#16a34a"><i class="fas fa-check"></i></div>
+<h2>{% trans "Instagram Connected Successfully 🎉" %}</h2><p class="hint" style="margin-top:8px">{% trans "Your Instagram account has been successfully connected and is ready to use." %}</p>
+<div style="display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--border);border-radius:12px;text-align:start;margin:22px 0"><span class="pi instagram" style="width:46px;height:46px"><i class="fa-brands fa-instagram"></i></span><div><small class="hint">{% trans "Connected Account" %}</small><b style="display:block">{% if instagram_username %}@{{ instagram_username }}{% else %}Instagram{% endif %}</b><small style="color:var(--primary)">{% trans "Business / Professional Account" %}</small></div></div>
+<div style="background:var(--glow);border-radius:10px;padding:14px;color:var(--primary);margin-bottom:18px">{% trans "You can now manage Instagram messages, automate replies, and view conversations directly from your dashboard." %}</div>
+<a class="btn full" href="{% url 'dashboard' %}">{% trans "Go to Dashboard" %}</a></div>
+{% endblock %}

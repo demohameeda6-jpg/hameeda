@@ -1,0 +1,232 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Connection" %} - Hameeda{% endblock %}{% block h1 %}{% trans "Connection" %}{% endblock %}
+{% block css %}<style>
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.pagehead h2{font-size:20px;margin-bottom:4px}.pagehead p{color:var(--muted);max-width:560px}
+.summary{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--border);border-radius:99px;background:var(--surface);font-weight:600;font-size:13px}
+.summary .bar{display:flex;gap:4px}.summary .bar i{width:22px;height:6px;border-radius:99px;background:var(--border)}.summary .bar i.on{background:var(--green)}
+.cgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.ch{display:flex;flex-direction:column;padding:0;overflow:hidden;transition:box-shadow .2s,border-color .2s}.ch+.ch{margin-top:0}
+.ch:hover{box-shadow:0 10px 30px var(--glow)}
+.ch.live{border-color:rgba(22,163,74,.45)}
+.ch-top{display:flex;gap:14px;align-items:flex-start;padding:20px 20px 0}
+.logo{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex-shrink:0}
+.logo.mail{background:linear-gradient(135deg,#ef4444,#f97316)}.logo.ig{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6)}.logo.wa{background:#22c55e}
+.ch-top .nm{flex:1;min-width:0}.ch-top h3{display:block;margin:0;font-size:16px}.ch-top p{color:var(--muted);font-size:12.5px;margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.on{background:#dcfce7;color:#15803d}.pill.off{background:var(--bg);color:var(--muted);border:1px solid var(--border)}.pill.paused{background:#fef3c7;color:#b45309}.pill.soon{background:#ede9fe;color:#6d28d9}.pill.soon:before{display:none}
+body.dark .pill.on{background:rgba(22,163,74,.2);color:#86efac}body.dark .pill.paused{background:rgba(245,158,11,.2);color:#fcd34d}body.dark .pill.soon{background:rgba(139,92,246,.2);color:#c4b5fd}
+.ch-body{padding:18px 20px;flex:1}
+.acct{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.acct .pi{width:40px;height:40px}.acct .who{flex:1;min-width:0}.acct .who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct .who span{color:var(--muted);font-size:12.5px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.meta div{font-size:12px;color:var(--muted)}.meta b{display:block;color:var(--text);font-size:13px;margin-top:2px}
+.blank{text-align:center;padding:8px 4px}.blank .art{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--glow);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:22px}
+.blank b{display:block;margin-bottom:4px}.blank p{color:var(--muted);font-size:12.5px;max-width:260px;margin:0 auto}
+.perks{list-style:none;display:grid;gap:7px;margin-top:14px;text-align:start;font-size:12.5px;color:var(--muted)}.perks i{color:var(--green);margin-inline-end:8px}
+.ch-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:space-between;align-items:center;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.ch-foot small{color:var(--muted);font-size:12px}
+.btn.del{background:transparent;color:var(--red);border:1px solid #fecaca}.btn.del:hover{background:#fef2f2}
+body.dark .btn.del{border-color:rgba(239,68,68,.35)}body.dark .btn.del:hover{background:rgba(239,68,68,.15)}
+.soon-body{opacity:.75}
+.warnbox{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;margin:4px 0 18px;font-size:13px}
+body.dark .warnbox{background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.3)}
+.mb .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}.btn.danger{background:var(--red)}.btn.danger:hover{background:#dc2626}
+.toast{position:fixed;inset-inline-end:20px;bottom:76px;z-index:99999;background:var(--text);color:var(--surface);padding:12px 16px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);font-weight:600;display:none;max-width:340px}
+.toast.show{display:flex;gap:10px;align-items:center}.toast.err{background:var(--red);color:#fff}
+</style>{% endblock %}
+{% block body %}
+<div class="pagehead">
+ <div><h2>{% trans "Connect your channels" %}</h2><p>{% trans "Hameeda replies to customers on the channels you connect. You can connect one account per channel — delete it to switch to a different one." %}</p></div>
+ <div class="summary"><span class="bar"><i class="{% if email_ch %}on{% endif %}"></i><i class="{% if ig_ch %}on{% endif %}"></i><i class="{% if wa_ch %}on{% endif %}"></i></span>{% blocktrans with n=connected_count %}{{ n }} of 3 channels connected{% endblocktrans %}</div>
+</div>
+
+<div class="cgrid">
+
+ 
+ <div class="card ch {% if email_ch %}live{% endif %}" id="card-email">
+  <div class="ch-top"><span class="logo mail"><i class="fas fa-envelope"></i></span>
+   <div class="nm"><h3>{% trans "Email" %}</h3><p>{% trans "Read and answer customer emails with AI." %}</p></div>
+   {% if email_ch %}<span class="pill {% if email_ch.active %}on{% else %}paused{% endif %}">{% if email_ch.active %}{% trans "Connected" %}{% else %}{% trans "Paused" %}{% endif %}</span>{% else %}<span class="pill off">{% trans "Not connected" %}</span>{% endif %}</div>
+  <div class="ch-body">
+   {% if email_ch %}
+    <div class="acct"><div class="pi email"><i class="{% if email_ch.provider == 'gmail_api' %}fa-brands fa-google{% else %}fas fa-envelope{% endif %}"></i></div>
+     <div class="who"><b title="{{ email_ch.email }}">{{ email_ch.email }}</b><span>{% if email_ch.provider == 'gmail_api' %}Gmail · Google OAuth{% else %}{% trans "Email" %} · IMAP / SMTP{% endif %}</span></div></div>
+    <div class="meta"><div>{% trans "Connected on" %}<b>{{ email_ch.connected_at|date:"d M Y" }}</b></div><div>{% trans "Status" %}<b>{% if email_ch.active %}{% trans "Active" %}{% else %}{% trans "Paused" %}{% endif %}</b></div></div>
+   {% else %}
+    <div class="blank"><div class="art"><i class="fa-brands fa-google"></i></div><b>{% trans "No email connected yet" %}</b><p>{% trans "Connect your Gmail inbox in under a minute." %}</p>
+     <ul class="perks"><li><i class="fas fa-check-circle"></i>{% trans "Secure Google sign-in, no password shared" %}</li><li><i class="fas fa-check-circle"></i>{% trans "Disconnect any time" %}</li></ul></div>
+   {% endif %}
+  </div>
+  <div class="ch-foot">
+   {% if email_ch %}<small><i class="fas fa-lock"></i> {% trans "One email account per workspace" %}</small>
+    <button type="button" class="btn del sm" data-del="email" data-id="{{ email_ch.id }}" data-name="{{ email_ch.email }}" data-url="{{ country_prefix }}/channels/delete/{{ email_ch.id }}/"><i class="fas fa-trash-can"></i> {% trans "Delete" %}</button>
+   {% else %}<small>{% trans "Takes about a minute" %}</small><a class="btn sm" href="{% url 'connect_email' %}"><i class="fas fa-plus"></i> {% trans "Connect Email" %}</a>{% endif %}
+  </div>
+ </div>
+
+ 
+ <div class="card ch {% if ig_ch %}live{% endif %}" id="card-ig">
+  <div class="ch-top"><span class="logo ig"><i class="fa-brands fa-instagram"></i></span>
+   <div class="nm"><h3>Instagram</h3><p>{% trans "Answer Instagram DMs automatically." %}</p></div>
+   {% if ig_ch %}<span class="pill {% if ig_ch.active %}on{% else %}paused{% endif %}">{% if ig_ch.active %}{% trans "Connected" %}{% else %}{% trans "Paused" %}{% endif %}</span>{% else %}<span class="pill off">{% trans "Not connected" %}</span>{% endif %}</div>
+  <div class="ch-body">
+   {% if ig_ch %}
+    <div class="acct"><div class="pi instagram"><i class="fa-brands fa-instagram"></i></div>
+     <div class="who"><b title="@{{ ig_ch.username }}">@{{ ig_ch.username }}</b><span>{% trans "Instagram professional account" %}</span></div></div>
+    <div class="meta"><div>{% trans "Connected on" %}<b>{{ ig_ch.connected_at|date:"d M Y" }}</b></div><div>{% trans "Status" %}<b>{% if ig_ch.active %}{% trans "Active" %}{% else %}{% trans "Paused" %}{% endif %}</b></div></div>
+   {% else %}
+    <div class="blank"><div class="art"><i class="fa-brands fa-instagram"></i></div><b>{% trans "No Instagram connected yet" %}</b><p>{% trans "Link your professional account to handle DMs." %}</p>
+     <ul class="perks"><li><i class="fas fa-check-circle"></i>{% trans "Needs a professional account linked to a Facebook Page" %}</li><li><i class="fas fa-check-circle"></i>{% trans "Disconnect any time" %}</li></ul></div>
+   {% endif %}
+  </div>
+  <div class="ch-foot">
+   {% if ig_ch %}<small><i class="fas fa-lock"></i> {% trans "One Instagram account per workspace" %}</small>
+    <button type="button" class="btn del sm" data-del="instagram" data-id="{{ ig_ch.id }}" data-name="@{{ ig_ch.username }}" data-url="{{ country_prefix }}/channels/instagram/delete/{{ ig_ch.id }}/"><i class="fas fa-trash-can"></i> {% trans "Delete" %}</button>
+   {% else %}<small>{% trans "Takes about two minutes" %}</small><a class="btn sm" href="{% url 'connect_instagramlink' %}"><i class="fas fa-plus"></i> {% trans "Connect Instagram" %}</a>{% endif %}
+  </div>
+ </div>
+
+ 
+ <div class="card ch {% if wa_ch %}live{% endif %}" id="card-wa">
+  <div class="ch-top"><span class="logo wa"><i class="fab fa-whatsapp"></i></span>
+   <div class="nm"><h3>WhatsApp</h3><p>{% trans "Answer WhatsApp messages automatically." %}</p></div>
+   {% if wa_ch %}<span class="pill {% if wa_ch.active %}on{% else %}paused{% endif %}">{% if wa_ch.active %}{% trans "Connected" %}{% else %}{% trans "Paused" %}{% endif %}</span>{% else %}<span class="pill off">{% trans "Not connected" %}</span>{% endif %}</div>
+  <div class="ch-body">
+   {% if wa_ch %}
+    <div class="acct"><div class="pi whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
+     <div class="who"><b title="{{ wa_ch.display_phone_number }}">{{ wa_ch.display_phone_number|default:wa_ch.phone_number_id }}</b><span>{% if wa_ch.verified_name %}{{ wa_ch.verified_name }} · {% endif %}{% if wa_ch.is_coexistence %}{% trans "WhatsApp Business app + AI" %}{% else %}{% trans "AI only (Cloud API number)" %}{% endif %}</span></div></div>
+    <div class="meta"><div>{% trans "Connected on" %}<b>{{ wa_ch.connected_at|date:"d M Y" }}</b></div><div>{% trans "Status" %}<b>{% if wa_ch.active %}{% trans "Active" %}{% else %}{% trans "Paused" %}{% endif %}</b></div>
+     {% if wa_ch.token_expires_at %}<div>{% trans "Access valid until" %}<b>{{ wa_ch.token_expires_at|date:"d M Y" }}</b></div>{% endif %}</div>
+    {% if not wa_ch.active %}<div class="warnbox" style="margin:12px 0 0"><i class="fas fa-circle-exclamation" style="margin-top:2px"></i><div>{% trans "Meta disconnected this number. Reconnect it to resume replies." %}</div></div>{% endif %}
+    {% if wa_expiring %}<div class="warnbox" style="margin:12px 0 0"><i class="fas fa-clock" style="margin-top:2px"></i><div>{% trans "The WhatsApp access is about to expire. Reconnect to renew it." %}</div></div>{% endif %}
+   {% else %}
+    <div class="blank"><div class="art"><i class="fab fa-whatsapp"></i></div><b>{% trans "No WhatsApp connected yet" %}</b><p>{% trans "Connect a WhatsApp number to let Hameeda reply to customers." %}</p>
+     <ul class="perks">
+      {% if wa_cfg.coexistence %}<li><i class="fas fa-check-circle"></i>{% trans "Keep using the WhatsApp Business app on the same number" %}</li>{% endif %}
+      <li><i class="fas fa-check-circle"></i>{% trans "Or connect a new number used only by the AI" %}</li>
+      <li><i class="fas fa-check-circle"></i>{% trans "Disconnect any time" %}</li></ul></div>
+   {% endif %}
+   {% if not wa_cfg.enabled %}<div class="warnbox" style="margin:12px 0 0"><i class="fas fa-circle-exclamation" style="margin-top:2px"></i><div>WHATSAPP_CONFIG_ID / META_APP_ID missing in .env</div></div>{% endif %}
+  </div>
+  <div class="ch-foot">
+   {% if wa_ch %}<small><i class="fas fa-lock"></i> {% trans "One WhatsApp number per workspace" %}</small>
+    <span style="display:flex;gap:8px">{% if wa_cfg.enabled %}<button type="button" class="btn o sm" data-wa="{% if wa_ch.is_coexistence %}coex{% else %}api{% endif %}"><i class="fas fa-rotate"></i> {% trans "Reconnect" %}</button>{% endif %}
+    <button type="button" class="btn del sm" data-del="whatsapp" data-id="{{ wa_ch.id }}" data-name="{{ wa_ch.display_phone_number|default:'WhatsApp' }}" data-url="{{ country_prefix }}/channels/whatsapp/delete/{{ wa_ch.id }}/"><i class="fas fa-trash-can"></i> {% trans "Delete" %}</button></span>
+   {% else %}<small>{% trans "Takes about three minutes" %}</small>
+    <span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+     {% if wa_cfg.coexistence %}<button type="button" class="btn sm" data-wa="coex" {% if not wa_cfg.enabled %}disabled{% endif %}><i class="fab fa-whatsapp"></i> {% trans "Use WhatsApp Business app" %}</button>{% endif %}
+     <button type="button" class="btn {% if wa_cfg.coexistence %}o {% endif %}sm" data-wa="api" {% if not wa_cfg.enabled %}disabled{% endif %}><i class="fas fa-plus"></i> {% trans "Connect new number" %}</button>
+     <button type="button" class="btn o sm" id="waManualOpen"><i class="fas fa-key"></i> {% trans "Enter token manually" %}</button></span>
+   {% endif %}
+  </div>
+ </div>
+</div>
+
+<div class="mo" id="delModal"><div class="mb">
+ <h3><i class="fas fa-triangle-exclamation" style="color:var(--red)"></i> <span id="delTitle"></span></h3>
+ <div class="warnbox"><i class="fas fa-circle-exclamation" style="margin-top:2px"></i><div>{% trans "The connection and all conversations and messages from this account will be permanently deleted. This cannot be undone." %}</div></div>
+ <div class="acts"><button type="button" class="btn o" id="delCancel">{% trans "Cancel" %}</button><button type="button" class="btn danger" id="delOk"><i class="fas fa-trash-can"></i> {% trans "Delete" %}</button></div>
+</div></div>
+<div class="mo" id="waManualModal"><div class="mb">
+ <h3><i class="fab fa-whatsapp" style="color:#22c55e"></i> {% trans "Connect WhatsApp manually" %}</h3>
+ <p style="color:var(--muted);font-size:13px;margin:0 0 12px">{% trans "For testing: paste the details from Meta (WhatsApp → API Setup) and a System User token." %}</p>
+ <label style="font-size:12px;color:var(--muted)">{% trans "WhatsApp Business Account ID" %}</label><input class="f" id="waManWaba" inputmode="numeric" style="width:100%;margin:4px 0 10px">
+ <label style="font-size:12px;color:var(--muted)">{% trans "Phone number ID" %}</label><input class="f" id="waManPid" inputmode="numeric" style="width:100%;margin:4px 0 10px">
+ <label style="font-size:12px;color:var(--muted)">{% trans "Access token" %}</label><input class="f" id="waManTok" type="password" autocomplete="off" style="width:100%;margin:4px 0 4px">
+ <div class="acts"><button type="button" class="btn o" id="waManCancel">{% trans "Cancel" %}</button><button type="button" class="btn" id="waManOk"><i class="fas fa-link"></i> {% trans "Connect" %}</button></div>
+</div></div>
+<div class="toast" id="toast"><i class="fas fa-circle-info"></i><span id="toastTxt"></span></div>
+{% endblock %}
+{% block js %}<script>
+(function(){
+ const T={fail:"{% trans 'Something went wrong. Please try again.' as m %}{{ m|escapejs }}",done:"{% trans 'Connection deleted' as m %}{{ m|escapejs }}",ttl:"{% trans 'Delete this connection?' as m %}{{ m|escapejs }}"};
+ const modal=document.getElementById('delModal'),ok=document.getElementById('delOk'),toast=document.getElementById('toast');
+ let cur=null;
+ function say(msg,err){document.getElementById('toastTxt').textContent=msg;toast.classList.toggle('err',!!err);toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),3500)}
+ document.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{cur=b;document.getElementById('delTitle').textContent=T.ttl+' '+b.dataset.name;HG.modal('delModal',true)}));
+ document.getElementById('delCancel').onclick=()=>{HG.modal('delModal',false);cur=null};
+ ok.onclick=async()=>{
+  if(!cur)return;const b=cur;ok.disabled=true;const old=ok.innerHTML;ok.innerHTML='<i class="fas fa-spinner fa-spin"></i>';
+  try{
+   const r=await fetch(b.dataset.url,{method:'POST',credentials:'same-origin',headers:{'X-CSRFToken':HG.csrf()}});
+   let d={};try{d=await r.json()}catch(e){}
+   if(r.ok&&d.deleted){HG.modal('delModal',false);say(T.done);setTimeout(()=>location.reload(),700);return}
+   say(d.message||T.fail,true);
+  }catch(e){say(T.fail,true)}
+  ok.disabled=false;ok.innerHTML=old;
+ };
+})();
+</script>{{ wa_cfg|json_script:"waCfg" }}
+<script>
+(function(){
+ const open=document.getElementById('waManualOpen');if(!open)return;
+ const CFG=JSON.parse(document.getElementById('waCfg').textContent),toast=document.getElementById('toast'),ok=document.getElementById('waManOk');
+ function say(msg,err){document.getElementById('toastTxt').textContent=msg;toast.classList.toggle('err',!!err);toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),6000)}
+ open.onclick=()=>HG.modal('waManualModal',true);
+ document.getElementById('waManCancel').onclick=()=>HG.modal('waManualModal',false);
+ ok.onclick=async()=>{
+  ok.disabled=true;
+  try{
+   const r=await fetch(CFG.manual_url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':HG.csrf()},
+    body:JSON.stringify({waba_id:document.getElementById('waManWaba').value,phone_number_id:document.getElementById('waManPid').value,access_token:document.getElementById('waManTok').value})});
+   let d={};try{d=await r.json()}catch(e){}
+   if(r.ok&&d.success){say(d.warnings&&d.warnings.length?d.warnings.join(' | '):'OK',!!(d.warnings&&d.warnings.length));setTimeout(()=>location.reload(),d.warnings&&d.warnings.length?4500:700);return}
+   say(d.message||'Error',true);
+  }catch(e){say('Error',true)}
+  ok.disabled=false;
+ };
+})();
+</script>
+<script>
+(function(){
+ const el=document.getElementById('waCfg');if(!el)return;
+ const CFG=JSON.parse(el.textContent);if(!CFG.enabled)return;
+ const toast=document.getElementById('toast');
+ function say(msg,err){document.getElementById('toastTxt').textContent=msg;toast.classList.toggle('err',!!err);toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),6000)}
+ const M={sdk:"{% trans 'Facebook is still loading, please try again in a moment.' as m %}{{ m|escapejs }}",
+  cancel:"{% trans 'WhatsApp setup was cancelled.' as m %}{{ m|escapejs }}",
+  work:"{% trans 'Finishing the WhatsApp connection…' as m %}{{ m|escapejs }}",
+  fail:"{% trans 'Something went wrong. Please try again.' as m %}{{ m|escapejs }}"};
+ let ready=false,code=null,session=null,coex=false,sent=false,timer=null;
+ window.fbAsyncInit=function(){FB.init({appId:CFG.app_id,autoLogAppEvents:true,xfbml:true,version:CFG.graph_version});ready=true};
+ const s=document.createElement('script');s.src='https://connect.facebook.net/en_US/sdk.js';s.async=true;s.defer=true;s.crossOrigin='anonymous';document.body.appendChild(s);
+ const btns=[...document.querySelectorAll('[data-wa]')];
+ function busy(on){btns.forEach(b=>b.disabled=on)}
+
+ window.addEventListener('message',function(ev){
+  let host='';try{host=new URL(ev.origin).hostname}catch(e){return}
+  if(!(host==='facebook.com'||host.endsWith('.facebook.com')))return;
+  let d;try{d=JSON.parse(ev.data)}catch(e){return}
+  if(!d||d.type!=='WA_EMBEDDED_SIGNUP')return;
+  if(d.event&&String(d.event).indexOf('FINISH')===0){session=d.data||{};if(code)send()}
+  else if(d.event==='CANCEL'){busy(false);say(M.cancel,true)}
+  else if(d.event==='ERROR'){busy(false);say((d.data&&d.data.error_message)||M.fail,true)}
+ });
+ async function send(){
+  if(sent||!code)return;sent=true;clearTimeout(timer);say(M.work);
+  try{
+   const r=await fetch(CFG.complete_url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':HG.csrf()},
+    body:JSON.stringify({code:code,waba_id:session&&session.waba_id||'',phone_number_id:session&&session.phone_number_id||'',coexistence:coex})});
+   let d={};try{d=await r.json()}catch(e){}
+   if(r.ok&&d.success){if(d.warnings&&d.warnings.length)say(d.warnings.join(' | '),true);setTimeout(()=>location.reload(),d.warnings&&d.warnings.length?4500:900);return}
+   say(d.message||M.fail,true);
+  }catch(e){say(M.fail,true)}
+  busy(false);
+ }
+ function launch(useCoex){
+  if(!ready||!window.FB){say(M.sdk,true);return}
+  code=null;session=null;sent=false;coex=useCoex;busy(true);
+  const extras={setup:{}};
+  if(useCoex)extras.featureType='whatsapp_business_app_onboarding';
+  FB.login(function(res){
+   if(res.authResponse&&res.authResponse.code){code=res.authResponse.code;
+    if(session)send();else timer=setTimeout(send,4000);
+   }else{busy(false);say(M.cancel,true)}
+  },{config_id:CFG.config_id,response_type:'code',override_default_response_type:true,extras:extras});
+ }
+ btns.forEach(b=>b.addEventListener('click',()=>launch(b.dataset.wa==='coex')));
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1.7
+FROM python:3.12-slim AS build
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential gettext && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+COPY requirements.txt .
+RUN python -m venv /venv && /venv/bin/pip install -r requirements.txt
+
+FROM python:3.12-slim AS runtime
+ENV PATH=/venv/bin:$PATH PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DJANGO_SETTINGS_MODULE=backend.settings
+RUN apt-get update && apt-get install -y --no-install-recommends gettext tini curl && rm -rf /var/lib/apt/lists/* \
+    && groupadd -g 10001 app && useradd -u 10001 -g app -m -s /usr/sbin/nologin app
+COPY --from=build /venv /venv
+WORKDIR /srv
+COPY --chown=app:app . .
+RUN DEBUG=true SECRET_KEY=build python manage.py compilemessages -l hi -l pa -l ar >/dev/null 2>&1 || true \
+    && DEBUG=true SECRET_KEY=build python manage.py collectstatic --noinput >/dev/null \
+    && mkdir -p /srv/logs /srv/var /srv/media && chown -R app:app /srv/logs /srv/var /srv/media /srv/staticfiles
+USER app
+EXPOSE 8000
+HEALTHCHECK --interval=20s --timeout=3s --retries=3 CMD curl -fsS http://127.0.0.1:8000/healthz || exit 1
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["gunicorn", "backend.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "4", "--threads", "4", \
+     "--worker-class", "gthread", "--timeout", "60", "--graceful-timeout", "30", "--max-requests", "2000", \
+     "--max-requests-jitter", "200", "--access-logfile", "-"]

@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hameeda
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hameeda-config
+  namespace: hameeda
+data:
+  DEBUG: "false"
+  ENVIRONMENT: production
+  ALLOWED_HOSTS: app.hameeda.ai
+  SITE_URL: https://app.hameeda.ai
+  CSRF_TRUSTED_ORIGINS: https://app.hameeda.ai
+  TIME_ZONE: Asia/Kolkata
+  LOG_JSON: "true"
+  TRUSTED_PROXY_COUNT: "1"
+  INFERENCE_URL: http://inference.hameeda.svc.cluster.local:9000
+  VLLM_CHAT_URL: http://vllm-chat.hameeda.svc.cluster.local:8000/v1
+  VLLM_SMALL_URL: http://vllm-small.hameeda.svc.cluster.local:8000/v1
+  VLLM_CHAT_MODEL: Qwen/Qwen3-14B-AWQ
+  VLLM_SMALL_MODEL: Qwen/Qwen3-4B-AWQ
+  VLLM_VISION_URL: http://vllm-vision.hameeda.svc.cluster.local:8000/v1
+  VLLM_VISION_MODEL: Qwen/Qwen2.5-VL-7B-Instruct-AWQ
+  CLOUD_FALLBACK_ENABLED: "false"
+  INTERNAL_SERVICE_HOSTS: inference.hameeda.svc.cluster.local,vllm-chat.hameeda.svc.cluster.local,vllm-small.hameeda.svc.cluster.local,vllm-vision.hameeda.svc.cluster.local
+  AI_DEFAULT_PRIVACY: local_only
+  BILLING_ENFORCE: "true"
+  CSP_REPORT_ONLY: "false"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability:4317
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: hameeda-secrets
+  namespace: hameeda
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { kind: ClusterSecretStore, name: aws-secrets-manager }
+  target: { name: hameeda-secrets }
+  dataFrom:
+    - extract: { key: prod/hameeda }

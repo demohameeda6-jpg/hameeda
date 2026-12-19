@@ -1,0 +1,156 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: vllm-chat, namespace: hameeda }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: vllm-chat } }
+  template:
+    metadata: { labels: { app: vllm-chat, tier: models } }
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: { nvidia.com/gpu.product: NVIDIA-L40S }
+      tolerations: [{ key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }]
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:latest
+          args: ["--model", "$(VLLM_CHAT_MODEL)", "--served-model-name", "$(VLLM_CHAT_MODEL)", "--max-model-len", "32768",
+                 "--gpu-memory-utilization", "0.92", "--enable-prefix-caching", "--enable-auto-tool-choice",
+                 "--tool-call-parser", "hermes", "--reasoning-parser", "qwen3", "--max-num-seqs", "128",
+                 "--api-key", "$(VLLM_API_KEY)", "--disable-log-requests"]
+          env:
+            - { name: VLLM_CHAT_MODEL, valueFrom: { configMapKeyRef: { name: hameeda-config, key: VLLM_CHAT_MODEL } } }
+            - { name: VLLM_API_KEY, valueFrom: { secretKeyRef: { name: hameeda-secrets, key: VLLM_API_KEY } } }
+            - { name: HF_HOME, value: /models }
+          ports: [{ containerPort: 8000 }]
+          resources: { limits: { nvidia.com/gpu: 1, memory: 40Gi }, requests: { cpu: "4", memory: 24Gi } }
+          readinessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15, failureThreshold: 3 }
+          startupProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15, failureThreshold: 80 }
+          volumeMounts: [{ name: models, mountPath: /models }, { name: shm, mountPath: /dev/shm }]
+      volumes:
+        - { name: models, persistentVolumeClaim: { claimName: hf-models } }
+        - { name: shm, emptyDir: { medium: Memory, sizeLimit: 8Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: vllm-chat, namespace: hameeda }
+spec: { selector: { app: vllm-chat }, ports: [{ port: 8000 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: vllm-small, namespace: hameeda }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: vllm-small } }
+  template:
+    metadata: { labels: { app: vllm-small, tier: models } }
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: { nvidia.com/gpu.product: NVIDIA-L4 }
+      tolerations: [{ key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }]
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:latest
+          args: ["--model", "$(VLLM_SMALL_MODEL)", "--served-model-name", "$(VLLM_SMALL_MODEL)", "--max-model-len", "16384",
+                 "--gpu-memory-utilization", "0.90", "--enable-prefix-caching", "--enable-auto-tool-choice",
+                 "--tool-call-parser", "hermes", "--reasoning-parser", "qwen3", "--api-key", "$(VLLM_API_KEY)", "--disable-log-requests"]
+          env:
+            - { name: VLLM_SMALL_MODEL, valueFrom: { configMapKeyRef: { name: hameeda-config, key: VLLM_SMALL_MODEL } } }
+            - { name: VLLM_API_KEY, valueFrom: { secretKeyRef: { name: hameeda-secrets, key: VLLM_API_KEY } } }
+            - { name: HF_HOME, value: /models }
+          ports: [{ containerPort: 8000 }]
+          resources: { limits: { nvidia.com/gpu: 1, memory: 20Gi }, requests: { cpu: "2", memory: 12Gi } }
+          readinessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15 }
+          startupProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15, failureThreshold: 60 }
+          volumeMounts: [{ name: models, mountPath: /models }, { name: shm, mountPath: /dev/shm }]
+      volumes:
+        - { name: models, persistentVolumeClaim: { claimName: hf-models } }
+        - { name: shm, emptyDir: { medium: Memory, sizeLimit: 4Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: vllm-small, namespace: hameeda }
+spec: { selector: { app: vllm-small }, ports: [{ port: 8000 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: vllm-vision, namespace: hameeda }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: vllm-vision } }
+  template:
+    metadata: { labels: { app: vllm-vision, tier: models } }
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: { nvidia.com/gpu.product: NVIDIA-L4 }
+      tolerations: [{ key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }]
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:latest
+          args: ["--model", "$(VLLM_VISION_MODEL)", "--served-model-name", "$(VLLM_VISION_MODEL)", "--max-model-len", "16384",
+                 "--gpu-memory-utilization", "0.90", "--limit-mm-per-prompt", "image=1", "--api-key", "$(VLLM_API_KEY)",
+                 "--disable-log-requests"]
+          env:
+            - { name: VLLM_VISION_MODEL, valueFrom: { configMapKeyRef: { name: hameeda-config, key: VLLM_VISION_MODEL } } }
+            - { name: VLLM_API_KEY, valueFrom: { secretKeyRef: { name: hameeda-secrets, key: VLLM_API_KEY } } }
+            - { name: HF_HOME, value: /models }
+          ports: [{ containerPort: 8000 }]
+          resources: { limits: { nvidia.com/gpu: 1, memory: 24Gi }, requests: { cpu: "2", memory: 12Gi } }
+          readinessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15 }
+          startupProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15, failureThreshold: 60 }
+          volumeMounts: [{ name: models, mountPath: /models }, { name: shm, mountPath: /dev/shm }]
+      volumes:
+        - { name: models, persistentVolumeClaim: { claimName: hf-models } }
+        - { name: shm, emptyDir: { medium: Memory, sizeLimit: 4Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: vllm-vision, namespace: hameeda }
+spec: { selector: { app: vllm-vision }, ports: [{ port: 8000 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: inference, namespace: hameeda }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: inference } }
+  template:
+    metadata: { labels: { app: inference, tier: models } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10002, seccompProfile: { type: RuntimeDefault } }
+      nodeSelector: { nvidia.com/gpu.product: NVIDIA-L4 }
+      tolerations: [{ key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }]
+      containers:
+        - name: inference
+          image: registry.example.com/hameeda/inference:IMAGE_TAG
+          env:
+            - { name: INFERENCE_TOKEN, valueFrom: { secretKeyRef: { name: hameeda-secrets, key: INFERENCE_TOKEN } } }
+            - { name: EMBED_MODEL, value: BAAI/bge-m3 }
+            - { name: RERANK_MODEL, value: BAAI/bge-reranker-v2-m3 }
+            - { name: ASR_MODEL, value: large-v3-turbo }
+            - { name: IMAGE_MODEL, value: google/siglip-base-patch16-256-multilingual }
+            - { name: NLI_MODEL, value: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7 }
+            - { name: INJECTION_MODEL, value: protectai/deberta-v3-base-prompt-injection-v2 }
+            - { name: SAFETY_MODEL, value: Qwen/Qwen3Guard-Gen-0.6B }
+            - { name: INFERENCE_ENABLED, value: "embed,rerank,langid,sentiment,pii,asr,image,nli,guard" }
+            - { name: HF_HOME, value: /models }
+          ports: [{ containerPort: 9000 }]
+          resources: { limits: { nvidia.com/gpu: 1, memory: 16Gi }, requests: { cpu: "2", memory: 8Gi } }
+          readinessProbe: { httpGet: { path: /healthz, port: 9000 }, periodSeconds: 10 }
+          startupProbe: { httpGet: { path: /healthz, port: 9000 }, periodSeconds: 10, failureThreshold: 60 }
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: models, mountPath: /models }]
+      volumes: [{ name: models, persistentVolumeClaim: { claimName: hf-models } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: inference, namespace: hameeda }
+spec: { selector: { app: inference }, ports: [{ port: 9000 }] }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: hf-models, namespace: hameeda }
+spec:
+  accessModes: [ReadWriteMany]
+  resources: { requests: { storage: 200Gi } }
+  storageClassName: efs-sc

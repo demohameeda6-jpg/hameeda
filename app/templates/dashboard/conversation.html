@@ -1,0 +1,26 @@
+{% load i18n %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ LAYOUT_DIR }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "conversations" %}</title>
+</head>
+<body>
+    <h2>Conversation with {{ conv.sender }}</h2>
+
+{% for m in messages %}
+<div style="margin-bottom:10px;">
+    <b>{{ m.sender }}:</b>
+    <p>{{ m.body }}</p>
+
+    {% if m.replied %}
+        <div style="margin-left:20px; color:green;">
+            <b>{% trans "You:" %}</b> {{ m.reply_body }}
+        </div>
+    {% endif %}
+</div>
+{% endfor %}
+
+{% include "partials/locale_widgets.html" %}
+</body>
+</html>

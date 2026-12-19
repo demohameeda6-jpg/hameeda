@@ -1,0 +1,77 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{{ name }} - Hameeda{% endblock %}{% block h1 %}<a href="{% url 'conversations' %}" style="color:var(--muted)"><i class="fas fa-arrow-left"></i></a> {{ name }}{% endblock %}
+{% block css %}<style>.tw{display:flex;flex-direction:column;height:calc(100vh - 150px);padding:0}.msgs{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:72%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-break:break-word;line-height:1.5}.b small{display:block;opacity:.65;font-size:10.5px;margin-top:4px}
+.b.in{background:var(--bg);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px}.b.out{background:var(--primary);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.b.out.human{background:#0f766e}.b .fx{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px;font-size:11px}
+.b .fx button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:2px 9px;font:inherit;font-size:11px;cursor:pointer}.b .fx button:hover{background:rgba(255,255,255,.25)}
+.b .fx .done{opacity:.85}
+.cp{display:flex;gap:10px;padding:14px;border-top:1px solid var(--border)}.cp textarea{flex:1;resize:none;min-height:44px;max-height:140px}.err{color:var(--red);font-size:12.5px;padding:0 16px 10px;min-height:6px}
+.ho{margin:12px 16px 0;padding:12px 14px;border-radius:12px;border:1px solid #fecaca;background:#fef2f2;color:#7f1d1d;font-size:13px}.ho b{display:block;margin-bottom:2px}.ho p{white-space:pre-wrap;margin:4px 0}
+.ho .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ho small{color:#991b1b;opacity:.8}
+.ho.p{border-color:#ddd6fe;background:#f5f3ff;color:#4c1d95}
+body.dark .ho{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#fecaca}body.dark .ho.p{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3);color:#ddd6fe}
+.orig{white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;max-height:140px;overflow:auto;margin-bottom:14px}
+.ck{display:flex;gap:8px;align-items:center;font-size:13px;margin:-6px 0 16px}</style>{% endblock %}
+{% block body %}
+<div class="card tw"><div class="row" style="padding:12px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap"><div class="pi {{ conv.platform }}"><i class="fa-brands fa-{% if conv.platform == 'email' %}google{% elif conv.platform == 'whatsapp' %}whatsapp{% else %}instagram{% endif %}"></i></div><div><b>{{ name }}</b><br><small style="color:var(--muted)">{{ conv.sender }}</small></div><span id="lead" style="margin-inline-start:auto"></span>
+<button type="button" class="btn o sm" id="aiBtn"></button>
+<button type="button" class="btn del sm" id="delConv"><i class="fas fa-trash-can"></i> {% trans "Delete" %}</button></div>
+<div id="hoBox"></div>
+<div class="msgs" id="msgs"></div><div id="fu" style="padding:0 16px 8px;font-size:12.5px;color:var(--muted)"></div><div class="err" id="err"></div>
+<div class="cp"><textarea class="f" id="t" rows="1" placeholder="{% trans 'Type a reply…' %}"></textarea><button class="btn" id="send"><i class="fas fa-paper-plane"></i> {% trans "Send" %}</button></div></div>
+
+<div class="mo" id="delModal"><div class="mb">
+<h3><i class="fas fa-triangle-exclamation" style="color:var(--red)"></i> {% trans "Delete this conversation?" %}</h3>
+<div class="warnbox"><i class="fas fa-circle-exclamation" style="margin-top:2px"></i><div>{% trans "The conversation, all its messages and any scheduled follow-up will be permanently deleted. Meetings already booked stay in Booking Meets. This cannot be undone." %}</div></div>
+<div class="acts"><button type="button" class="btn o" onclick="HG.modal('delModal',false)">{% trans "Cancel" %}</button><button type="button" class="btn danger" id="delOk"><i class="fas fa-trash-can"></i> {% trans "Delete" %}</button></div></div></div>
+
+<div class="mo" id="fixModal"><div class="mb">
+<h3><i class="fas fa-pen-to-square" style="color:var(--primary)"></i> {% trans "Correct Hameeda's reply" %}</h3>
+<div class="hint" style="margin:-8px 0 8px">{% trans "Hameeda said:" %}</div><div class="orig" id="fixOrig"></div>
+<div class="fg"><label><i class="fas fa-check"></i>{% trans "The correct answer" %}</label>
+<textarea class="f" id="fixText" rows="3" maxlength="2000" placeholder="{% trans 'e.g. The Sector 20 flat has no covered parking, only open parking.' %}"></textarea></div>
+<div class="fg"><label><i class="fas fa-ban"></i>{% trans "Don't say this again (rule for Hameeda)" %}</label>
+<textarea class="f" id="fixRule" rows="2" maxlength="500" placeholder="{% trans 'e.g. Never say the Sector 20 flat has covered parking.' %}"></textarea>
+<p class="hint">{% trans "Hameeda will follow this in every chat from now on. You can switch it off any time in Corrections." %}</p></div>
+<label class="ck"><input type="checkbox" id="fixSend"> {% trans "Also send the correct answer to the buyer now" %}</label>
+<div class="err" id="fixErr" style="padding:0 0 10px"></div>
+<div class="acts"><button type="button" class="btn o" onclick="HG.modal('fixModal',false)">{% trans "Cancel" %}</button><button type="button" class="btn" id="fixOk"><i class="fas fa-save"></i> {% trans "Save correction" %}</button></div></div></div>
+{% endblock %}
+{% block js %}<script>
+const API="{% url 'api_thread' conv.id %}",SEND="{% url 'api_send' conv.id %}",AI="{% url 'api_conversation_ai' conv.id %}",FIX="{% url 'api_correct_reply' conv.id %}";let n=-1,sig='',paused=false,fixId='';
+const T={pause:"{% trans 'Pause Hameeda' as m %}{{ m|escapejs }}",resume:"{% trans 'Resume Hameeda' as m %}{{ m|escapejs }}",
+ pausedTxt:"{% trans 'Hameeda is paused in this chat. New buyer messages wait for you; reply below or press Resume Hameeda.' as m %}{{ m|escapejs }}",
+ handled:"{% trans 'Mark handled' as m %}{{ m|escapejs }}",alerted:"{% trans 'Alert sent by' as m %}{{ m|escapejs }}",notAlerted:"{% trans 'Alert not delivered yet (check your alert email / WhatsApp in AI Customization)' as m %}{{ m|escapejs }}",
+ correct:"{% trans 'Correct' as m %}{{ m|escapejs }}",corrected:"{% trans 'Corrected' as m %}{{ m|escapejs }}",you:"{% trans 'You' as m %}{{ m|escapejs }}",
+ fail:"{% trans 'Something went wrong. Please try again.' as m %}{{ m|escapejs }}"};
+const post=(url,data)=>fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded','X-CSRFToken':HG.csrf()},body:new URLSearchParams(data)}).then(r=>r.json());
+const when=iso=>new Date(iso).toLocaleString([], {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+function drawAI(p,hos){paused=p;aiBtn.innerHTML=p?`<i class="fas fa-play"></i> ${T.resume}`:`<i class="fas fa-pause"></i> ${T.pause}`;
+ let h=hos.map((x,i)=>`<div class="ho"><b><i class="fas fa-bell"></i> ${HG.esc(x.label)} <small>· ${when(x.when)}</small></b>${x.summary?`<p>${HG.esc(x.summary)}</p>`:''}<small>${x.alerted?T.alerted+' '+HG.esc((x.channels||'-').split(',').map(c=>c==='whatsapp'?'WhatsApp':c).join(', ')):T.notAlerted}</small>${i===0?`<div class="acts"><button type="button" class="btn o sm" id="hoDone"><i class="fas fa-check"></i> ${T.handled}</button></div>`:''}</div>`).join('');
+ if(p)h+=`<div class="ho p"><b><i class="fas fa-user-tie"></i> ${T.pausedTxt}</b></div>`;
+ hoBox.innerHTML=h;const d=document.getElementById('hoDone');if(d)d.onclick=()=>act('resolve')}
+async function act(a){try{const d=await post(AI,{action:a});if(d.success){drawAI(d.ai_paused,d.handovers);return}}catch(e){}err.textContent=T.fail}
+aiBtn.onclick=()=>act(paused?'resume':'pause');
+delConv.onclick=()=>HG.modal('delModal',true);
+delOk.onclick=async()=>{delOk.disabled=true;
+ try{const r=await fetch("{% url 'api_delete_conversations' %}",{method:'POST',credentials:'same-origin',headers:{'X-CSRFToken':hgLocCsrf.value},body:new URLSearchParams({ids:{{ conv.id }}})});
+  if(r.ok){location.href="{% url 'conversations' %}";return}}catch(e){}
+ HG.modal('delModal',false);err.textContent=T.fail;delOk.disabled=false};
+let last=[];
+HG.load(API,d=>{fu.innerHTML=d.followup?`<i class="fas fa-clock"></i> {% trans 'Follow-up scheduled' as m %}{{ m|escapejs }} ${when(d.followup.when)}: ${HG.esc(d.followup.message)}`:'';
+ drawAI(d.ai_paused,d.handovers||[]);
+ const s=d.messages.map(m=>m.id+(m.corrected?'c':'')).join();if(s===sig)return;const near=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<120||n<0;sig=s;n=d.messages.length;last=d.messages;
+ msgs.innerHTML=d.messages.map(m=>`<div class="b ${m.dir}${m.dir==='out'&&!m.ai?' human':''}">${HG.esc(m.text)}<small>${m.dir==='out'?(m.ai?'Hameeda':T.you)+' · ':''}${when(m.ts)}</small>${m.ai?`<div class="fx">${m.corrected?`<span class="done"><i class="fas fa-check"></i> ${T.corrected}</span>`:''}<button type="button" data-fix="${m.id}"><i class="fas fa-pen"></i> ${T.correct}</button></div>`:''}</div>`).join('')||'<div class="empty">{% trans "No messages yet" %}</div>';
+ lead.innerHTML=d.lead?`<span class="chip ${d.lead.toLowerCase()}">${HG.esc(d.lead)}</span>`:'';if(near)msgs.scrollTop=msgs.scrollHeight});
+msgs.addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;const m=last.find(x=>x.id===b.dataset.fix);if(!m)return;
+ fixId=m.id;fixOrig.textContent=m.text;fixText.value='';fixRule.value='';fixSend.checked=false;fixErr.textContent='';HG.modal('fixModal',true);fixText.focus()});
+fixOk.onclick=async()=>{fixOk.disabled=true;fixErr.textContent='';
+ try{const d=await post(FIX,{msg_id:fixId,corrected:fixText.value,rule:fixRule.value,send:fixSend.checked?'1':''});
+  if(d.success){HG.modal('fixModal',false);HG.refresh()}else fixErr.textContent=d.message||T.fail}catch(e){fixErr.textContent=T.fail}
+ fixOk.disabled=false};
+async function go(){const v=t.value.trim();if(!v)return;send.disabled=true;err.textContent='';
+ try{const d=await post(SEND,{text:v});
+ if(d.success){t.value='';HG.refresh()}else err.textContent=d.message}catch(e){err.textContent='{% trans "Network error" as m %}{{ m|escapejs }}'}send.disabled=false}
+send.onclick=go;t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}});
+</script>{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Listing Check" %} - Hameeda{% endblock %}{% block h1 %}{% trans "Listing Check" %}{% endblock %}
+{% block body %}
+<p class="sub">{% blocktrans count n=rows|length %}This listing hasn't been updated in {{ stale_days }} days. Still available?{% plural %}These {{ n }} listings haven't been updated in {{ stale_days }} days. Still available?{% endblocktrans %}
+ {% trans "Until you confirm, Hameeda tells buyers it will double-check availability before a visit." %}</p>
+<div class="card">{% if rows %}
+<div class="row" style="flex-wrap:wrap;margin-bottom:12px"><button type="button" class="btn" id="allOk"><i class="fas fa-check-double"></i> {% trans "All still available" %}</button>
+<span class="hint" style="margin:0" id="msg"></span></div>
+<div class="tscroll"><table class="t"><thead><tr><th>{% trans "Listing" %}</th><th>{% trans "Price" %}</th><th>{% trans "Last updated" %}</th><th></th></tr></thead><tbody>
+{% for p in rows %}<tr id="r{{ p.uuid }}"><td><a href="{% url 'property_edit' p.uuid %}"><b>{{ p.title }}</b></a><br><small style="color:var(--muted)">{{ p.city }}{% if p.bedrooms %} · {{ p.bedrooms }} BHK{% endif %} · {{ p.get_listing_type_display }}</small></td>
+<td>{{ p.price|floatformat:"0g" }}</td><td>{% blocktrans with d=p.days_old %}{{ d }} days ago{% endblocktrans %}</td>
+<td style="white-space:nowrap;text-align:end"><button type="button" class="btn sm" data-a="available" data-id="{{ p.uuid }}"><i class="fas fa-check"></i> {% trans "Still available" %}</button>
+<button type="button" class="btn o sm" data-a="{% if p.listing_type == 'rent' %}rented{% else %}sold{% endif %}" data-id="{{ p.uuid }}">{% if p.listing_type == 'rent' %}{% trans "Rented" %}{% else %}{% trans "Sold" %}{% endif %}</button></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><i class="fas fa-circle-check ok" style="font-size:22px;margin-bottom:8px;display:block"></i>{% trans "All your listings were confirmed in the last 30 days." %}</div>{% endif %}</div>
+{% endblock %}
+{% block js %}<script>
+const URL_="{% url 'api_listing_review' %}";
+async function send(data){const body=new URLSearchParams(data);
+ const r=await fetch(URL_,{method:'POST',credentials:'same-origin',headers:{'X-CSRFToken':HG.csrf()},body});if(!r.ok)throw 0;return r.json()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;b.disabled=true;
+ try{await send({action:b.dataset.a,ids:b.dataset.id});document.getElementById('r'+b.dataset.id).remove();if(!document.querySelector('tbody tr'))location.reload()}
+ catch(x){b.disabled=false;alert("{% trans 'Something went wrong. Please try again.' as m %}{{ m|escapejs }}")}});
+const all=document.getElementById('allOk');if(all)all.onclick=async()=>{all.disabled=true;try{await send({action:'available',all:'1'});location.reload()}catch(x){all.disabled=false}};
+</script>{% endblock %}

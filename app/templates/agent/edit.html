@@ -1,0 +1,92 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Public Profile — Hameeda" %}{% endblock %}{% block h1 %}<i class="fas fa-id-card" style="color:var(--primary);font-size:15px"></i> {% trans "Public Profile" %}{% endblock %}
+{% block css %}<style>
+.live{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border:1px solid #bbf7d0;background:rgba(22,163,74,.08);border-radius:12px;margin-bottom:18px}
+.live .u{flex:1;min-width:200px;word-break:break-all;color:var(--muted);font-size:13px}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rv{padding:14px 0;border-bottom:1px solid var(--border)}.rv:last-child{border:0}
+.rv p{margin:6px 0;line-height:1.55}.rv .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.rv .acts{display:flex;gap:8px}.st{color:var(--amber);letter-spacing:2px}
+.rv form{display:inline}
+</style>{% endblock %}
+{% block body %}
+<h2 style="font-size:20px;margin-bottom:4px">{% trans "Your public page" %}</h2>
+<p class="sub" style="margin-top:0">{% trans "One shareable page with your details, all your live properties and client reviews. Put the link in your Instagram bio or WhatsApp status." %}</p>
+
+<div class="live">
+  <span class="chip {% if profile.is_public %}green{% else %}gray{% endif %}">{% if profile.is_public %}{% trans "Live" %}{% else %}{% trans "Hidden" %}{% endif %}</span>
+  <div class="u" id="pubUrl">{{ public_url }}</div>
+  <button type="button" class="btn o sm" id="copyUrl"><i class="fas fa-copy"></i> {% trans "Copy link" %}</button>
+  <a class="btn sm" href="{{ public_url }}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> {% trans "View page" %}</a>
+</div>
+
+<form method="post" class="card" enctype="multipart/form-data">{% csrf_token %}
+  <div class="head"><div class="ico"><i class="fas fa-user-tie"></i></div><div><h3>{% trans "Profile details" %}</h3><p>{% blocktrans with n=n_props %}Your {{ n }} available properties are shown automatically.{% endblocktrans %}</p></div></div>
+
+  <div class="two">
+    <div class="fg"><label for="display_name">{% trans "Your name" %}</label><input class="f" id="display_name" name="display_name" maxlength="100" value="{{ profile.display_name }}"></div>
+    <div class="fg"><label for="agency">{% trans "Agency / company" %}</label><input class="f" id="agency" name="agency" maxlength="120" value="{{ profile.agency }}" placeholder="Demo Estates"></div>
+  </div>
+  <div class="fg"><label for="photo">{% trans "Your photo" %}</label>
+    <div class="row" style="align-items:center;flex-wrap:wrap;gap:16px">
+      <div id="phWrap" style="width:84px;height:84px;border-radius:22px;overflow:hidden;background:var(--glow);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:30px;font-weight:800;flex-shrink:0">{% if profile.photo_src %}<img id="phImg" src="{{ profile.photo_src }}" alt="" style="width:100%;height:100%;object-fit:cover">{% else %}<span id="phInit">{{ profile.display_name|default:request.user.username|slice:":1"|upper }}</span>{% endif %}</div>
+      <div style="flex:1;min-width:220px"><input class="f" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <p class="hint">{% trans "Choose a photo from your device (JPG, PNG or WEBP, square works best)." %}</p>
+        {% if profile.photo_src %}<label style="display:flex;gap:8px;align-items:center;font-weight:500;margin-top:8px"><input type="checkbox" name="remove_photo" value="1"> {% trans "Remove my photo" %}</label>{% endif %}</div>
+    </div></div>
+  <div class="fg"><label for="photo_url">{% trans "Photo link (optional)" %}</label><input class="f" id="photo_url" name="photo_url" type="url" maxlength="500" value="{{ profile.photo_url }}" placeholder="https://…"><p class="hint">{% trans "Only needed if you prefer a link. An uploaded photo is used first." %}</p></div>
+  <div class="fg"><label for="bio">{% trans "About you" %}</label><textarea class="f" id="bio" name="bio" maxlength="2000" rows="4" placeholder="{% trans 'Tell clients who you are, what you sell and how you work.' %}">{{ profile.bio }}</textarea></div>
+
+  <div class="two">
+    <div class="fg"><label for="city">{% trans "City" %}</label><input class="f" id="city" name="city" maxlength="100" value="{{ profile.city }}" placeholder="Chandigarh"></div>
+    <div class="fg"><label for="state">{% trans "State" %}</label><input class="f" id="state" name="state" maxlength="100" value="{{ profile.state }}" placeholder="Chandigarh"></div>
+  </div>
+  <p class="hint" style="margin:-8px 0 18px">{% trans "City and state are part of your page address. If you change them, the old link redirects to the new one." %}</p>
+
+  <div class="fg"><label for="areas">{% trans "Areas you cover" %}</label><input class="f" id="areas" name="areas" maxlength="300" value="{{ profile.areas }}" placeholder="Chandigarh, Mohali, Panchkula, Zirakpur"><p class="hint">{% trans "Separate with commas." %}</p></div>
+  <div class="two">
+    <div class="fg"><label for="languages">{% trans "Languages you speak" %}</label><input class="f" id="languages" name="languages" maxlength="200" value="{{ profile.languages }}" placeholder="Hindi, Punjabi, English"></div>
+    <div class="fg"><label for="experience_years">{% trans "Years of experience" %}</label><input class="f" id="experience_years" name="experience_years" inputmode="numeric" maxlength="2" value="{{ profile.experience_years|default_if_none:'' }}" placeholder="8"></div>
+  </div>
+  <div class="fg"><label for="phone">{% trans "Phone / WhatsApp number" %}</label><input class="f" id="phone" name="phone" type="tel" maxlength="40" value="{{ profile.phone }}" placeholder="98765 43210"><p class="hint">{% trans "Leave empty to use your connected WhatsApp number." %}</p></div>
+
+  <div class="tg"><div><b>{% trans "Show my page publicly" %}</b><small>{% trans "Turn off to hide the page. Property links keep working." %}</small></div>
+    <label class="sw"><input type="checkbox" name="is_public" {% if profile.is_public %}checked{% endif %}><span></span></label></div>
+
+  <button type="submit" class="btn" style="margin-top:14px"><i class="fas fa-save"></i> {% trans "Save" %}</button>
+</form>
+
+<div class="card">
+  <h3>{% trans "Reviews waiting for approval" %} <span class="chip {% if pending %}warm{% else %}gray{% endif %}">{{ pending|length }}</span></h3>
+  {% for r in pending %}
+  <div class="rv">
+    <div class="meta"><b>{{ r.name }}</b><span class="st">{% for i in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</span></div>
+    <p>{{ r.text }}</p>
+    <div class="acts">
+      <form method="post" action="{% url 'agent_review_moderate' r.id %}">{% csrf_token %}<input type="hidden" name="action" value="approve"><button class="btn sm"><i class="fas fa-check"></i> {% trans "Approve" %}</button></form>
+      <form method="post" action="{% url 'agent_review_moderate' r.id %}" onsubmit="return confirm('{% trans "Delete this review?" %}')">{% csrf_token %}<input type="hidden" name="action" value="delete"><button class="btn r sm"><i class="fas fa-trash"></i> {% trans "Delete" %}</button></form>
+    </div>
+  </div>
+  {% empty %}<p class="hint">{% trans "Nothing waiting. New reviews appear here first, so only the ones you approve go live." %}</p>{% endfor %}
+</div>
+
+<div class="card">
+  <h3>{% trans "Live reviews" %} <span class="chip green">{{ approved|length }}</span></h3>
+  {% for r in approved %}
+  <div class="rv">
+    <div class="meta"><b>{{ r.name }}</b><span class="st">{% for i in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</span></div>
+    <p>{{ r.text }}</p>
+    <form method="post" action="{% url 'agent_review_moderate' r.id %}" onsubmit="return confirm('{% trans "Delete this review?" %}')">{% csrf_token %}<input type="hidden" name="action" value="delete"><button class="btn r sm"><i class="fas fa-trash"></i> {% trans "Delete" %}</button></form>
+  </div>
+  {% empty %}<p class="hint">{% trans "No live reviews yet." %}</p>{% endfor %}
+</div>
+{% endblock %}
+{% block js %}<script>
+document.getElementById('photo').addEventListener('change',function(){const f=this.files[0];if(!f)return;
+  if(f.size>{{ max_image_mb }}*1048576){alert("{% trans 'This photo is too large. Maximum size:' as m %}{{ m|escapejs }} {{ max_image_mb }} MB");this.value='';return}
+  const w=document.getElementById('phWrap');w.innerHTML='<img alt="" style="width:100%;height:100%;object-fit:cover">';w.firstChild.src=URL.createObjectURL(f)});
+document.getElementById('copyUrl').addEventListener('click',async function(){
+  const u=document.getElementById('pubUrl').textContent.trim();
+  try{await navigator.clipboard.writeText(u);const t=this.innerHTML;this.innerHTML='<i class="fas fa-check"></i> {% trans "Copied" %}';setTimeout(()=>this.innerHTML=t,1600)}catch(e){window.prompt('{% trans "Copy this link" %}',u)}
+});
+</script>{% endblock %}

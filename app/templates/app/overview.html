@@ -1,0 +1,138 @@
+{% extends "app/base.html" %}{% load i18n %}
+{% block title %}{% trans "Dashboard - Hameeda" %}{% endblock %}{% block h1 %}{% trans "Dashboard" %}{% endblock %}
+{% block body %}
+<div class="grid g4" id="kpis">
+<div class="card kpi"><div class="l"><span class="ic"><i class="fas fa-comments"></i></span>{% trans "Conversations" %}</div><div class="v" id="k-conv">–</div></div>
+<div class="card kpi"><div class="l"><span class="ic"><i class="fas fa-bolt"></i></span>{% trans "Messages today" %}</div><div class="v" id="k-today">–</div></div>
+<div class="card kpi"><div class="l"><span class="ic"><i class="fas fa-reply"></i></span>{% trans "Reply rate" %}</div><div class="v" id="k-rate">–</div></div>
+<div class="card kpi"><div class="l"><span class="ic"><i class="fas fa-plug"></i></span>{% trans "Connected Channels" %}</div><div class="v" id="k-ch">–</div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>{% trans "Messages · last 7 days" %}<span class="leg"><span><i style="background:var(--blue)"></i>Email</span><span><i style="background:var(--pink)"></i>Instagram</span></span></h3><div class="bars" id="chart"></div></div>
+<div class="card"><h3>{% trans "Leads" %}</h3><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div id="donut"></div><div class="leg" style="flex-direction:column;gap:8px"><span><i style="background:var(--red)"></i>{% trans "Hot Leads" %} <b id="l-hot">0</b></span><span><i style="background:var(--amber)"></i>{% trans "Warm Leads" %} <b id="l-warm">0</b></span><span><i style="background:var(--blue)"></i>{% trans "Cold Leads" %} <b id="l-cold">0</b></span></div></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>{% trans "Booking Meets" %}<span class="leg"><span><b id="b-up">0</b> {% trans "upcoming" %}</span><span><b id="b-today">0</b> {% trans "today" %}</span><a class="btn o" href="{% url 'bookings' %}">{% trans "View all" %}</a></span></h3><div id="meets"></div></div>
+<div class="card" style="margin-top:16px"><h3>{% trans "Recent Leads" %}<a class="btn o" href="{% url 'conversations' %}">{% trans "View all" %}</a></h3><div class="fchips" id="rchips"></div><div id="recent"></div></div>
+<div class="card" style="margin-top:16px"><h3>{% trans "Follow-ups" %}<span class="leg"><span><b id="f-sch">0</b> {% trans "scheduled" %}</span><span><b id="f-sent">0</b> {% trans "sent" %}</span><span><b id="f-fail">0</b> {% trans "failed" %}</span></span></h3><div id="fups"></div></div>
+{% endblock %}
+
+{% block js %}
+<script>
+const U = "{% url 'conversation_view' 0 %}";
+const BK = "{% url 'bookings' %}";
+let recentChan = '';
+async function loadRecent() {
+
+    try {
+        const r = await fetch("{% url 'api_conversations' %}?per_page=8&platform=" + encodeURIComponent(recentChan), {credentials: 'same-origin'});
+        const j = await r.json();
+        document.getElementById('recent').innerHTML = HG.rows(j.rows, U);
+        HG.chips(document.getElementById('rchips'), j.counts, recentChan, k => { recentChan = k; loadRecent(); });
+    } catch (e) {}
+}
+
+HG.load("{% url 'api_live' %}?days=7", d => {
+    const s = d.stats;
+
+    document.getElementById('k-conv').textContent = s.conversations;
+    document.getElementById('k-today').textContent = s.today;
+    document.getElementById('k-rate').textContent = s.reply_rate + '%';
+    document.getElementById('k-ch').textContent = s.channels;
+
+    HG.bars(
+        document.getElementById('chart'),
+        d.series.labels,
+        [
+            {n: 'Email', c: 'var(--blue)', v: d.series.email},
+            {n: 'Instagram', c: 'var(--pink)', v: d.series.instagram},
+            {n: 'WhatsApp', c: 'var(--green)', v: d.series.whatsapp}
+        ]
+    );
+
+    HG.donut(
+        document.getElementById('donut'),
+        [
+            {v: d.leads.hot, c: 'var(--red)'},
+            {v: d.leads.warm, c: 'var(--amber)'},
+            {v: d.leads.cold, c: 'var(--blue)'}
+        ]
+    );
+
+    ['hot', 'warm', 'cold'].forEach(k => {
+        document.getElementById('l-' + k).textContent = d.leads[k];
+    });
+
+    if (recentChan) {
+        loadRecent();
+    } else {
+        document.getElementById('recent').innerHTML = HG.rows(d.recent, U);
+        HG.chips(document.getElementById('rchips'), d.channel_counts, '', k => { recentChan = k; loadRecent(); });
+    }
+
+    const B = d.bookings || {counts: {upcoming: 0, today: 0}, rows: []};
+    document.getElementById('b-up').textContent = B.counts.upcoming;
+    document.getElementById('b-today').textContent = B.counts.today;
+    const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    document.getElementById('meets').innerHTML = B.rows.length ? B.rows.map(b => {
+        const s = new Date(b.start);
+        return `<a class="li" href="${BK}">
+            <div class="pi ${b.platform || 'email'}" style="flex-direction:column;line-height:1.05;font-size:11px;font-weight:700">
+                <span>${MON[s.getMonth()]}</span><span style="font-size:15px">${s.getDate()}</span></div>
+            <div class="t"><b>${HG.esc(b.name)}</b>
+                <span>${s.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}${b.property ? ' · ' + HG.esc(b.property) : ''}${b.phone ? ' · ' + HG.esc(b.phone) : ''}</span></div>
+            <span class="chip green">${b.platform ? HG.pname(b.platform) : ''}</span>
+        </a>`;
+    }).join('') : '<div class="empty">{% trans "No meetings booked yet" %}</div>';
+
+    const F = d.followups || {
+        counts: {scheduled: 0, sent: 0, failed: 0},
+        rows: []
+    };
+
+    document.getElementById('f-sch').textContent = F.counts.scheduled;
+    document.getElementById('f-sent').textContent = F.counts.sent;
+    document.getElementById('f-fail').textContent = F.counts.failed;
+
+    const cls = {
+        scheduled: 'warm',
+        sent: 'green',
+        failed: 'hot'
+    };
+
+    const lbl = {
+        scheduled: "{% trans 'Scheduled' %}",
+        sent: "{% trans 'Sent' %}",
+        failed: "{% trans 'Failed' %}"
+    };
+
+    const fups = document.getElementById('fups');
+
+    fups.innerHTML = F.rows.length
+        ? F.rows.map(r => `
+            <a class="li" href="${U.replace('/0/', '/' + r.id + '/')}">
+                <div class="pi ${r.platform}">
+                    <i class="fa-brands fa-${HG.ic(r.platform)}"></i>
+                </div>
+                <div class="t">
+                    <b>${HG.esc(r.name)}</b>
+                    <span>${HG.esc(r.status === 'failed' && r.error ? r.error : r.message)}</span>
+                </div>
+                <span class="chip ${cls[r.status] || 'warm'}">
+                    ${lbl[r.status] || r.status}
+                </span>
+                <small>
+                    ${r.status === 'scheduled'
+                        ? new Date(r.when).toLocaleString([], {
+                            day: '2-digit',
+                            month: 'short',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })
+                        : HG.ago(r.when)}
+                </small>
+            </a>
+        `).join('')
+        : '<div class="empty">{% trans "No follow-ups yet" %}</div>';
+});
+</script>
+{% endblock %}

@@ -1,0 +1,993 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ LAYOUT_DIR }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% trans "Signup - Hameeda AI" %}</title>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Poppins, sans-serif;
+            background: #ffffff;
+            color: hsl(0, 0%, 0%);
+            overflow-x: hidden;
+        }
+
+        
+        .card {
+            width: 100%%;
+          
+      
+            border: 3px solid rgba(25, 0, 252, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #6A00FF, #16006A);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        
+        .input-group {
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .input-group input, .input-group select {
+            width: 85%;
+            padding: 15px 18px 15px 45px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(0, 0, 0, 0.06);
+            color: #000000;
+            font-size: 0.95rem;
+            outline: none;
+        }
+#whyUsing{
+width: 100% !important;
+}
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            margin-top: 25px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #6A00FF, #16006A);
+            color: white;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(106,0,255,0.4);
+        }
+
+        .google-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(0, 0, 0, 0.546);
+            color: #000000;
+        }
+
+        
+        .hidden { display: none; }
+
+        
+        .loading {
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0); }
+            100% { transform: rotate(360deg); }
+        }
+                body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: #ffffff;
+            color: #000;
+        }
+
+        
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveGrid 14s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveGrid {
+            from { transform: translateY(0); }
+            to   { transform: translateY(40px); }
+        }
+
+        
+        .card {
+            width: 420px;
+            padding: 35px;
+            margin: 10vh auto;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 22px;
+            border: 3px solid rgba(25, 0, 252, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #6A00FF, #16006A);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .input-group {
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 85%;
+            padding: 15px 18px 15px 45px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(0, 0, 0, 0.06);
+            color: #000;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            margin-top: 25px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #6A00FF, #16006A);
+            color: white;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(106,0,255,0.4);
+        }
+
+        .hidden { display: none; }
+
+        
+        .loading {
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-text a {
+            color: #6A00FF;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .login-section {
+  width: 100%;
+  height: 700px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.login-wrapper {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+
+.login-image {
+  width: 50%;
+  display: none;
+}
+
+.login-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.login-form-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-form {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.login-form h2 {
+  font-size: 36px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: rgba(107, 114, 128, 0.9);
+  margin-top: 12px;
+  text-align: center;
+}
+
+
+.google-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 32px;
+  background: rgba(107, 114, 128, 0.1);
+  border: none;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(209, 213, 219, 0.9);
+}
+
+.divider p {
+  font-size: 14px;
+  color: rgba(107, 114, 128, 0.9);
+  white-space: nowrap;
+}
+
+
+.input-group {
+  width: 100%;
+  height: 48px;
+  border: 1px solid rgba(209, 213, 219, 0.6);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 24px;
+  margin-top: 24px;
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  height: 100%;
+  font-size: 14px;
+  color: rgba(107, 114, 128, 0.8);
+}
+
+
+.options {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  font-size: 14px;
+  color: rgba(107, 114, 128, 0.8);
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.options a {
+  text-decoration: underline;
+  color: inherit;
+}
+
+
+.login-btn {
+  margin-top: 32px;
+  width: 100%;
+  height: 44px;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+}
+
+
+.signup {
+  margin-top: 16px;
+  font-size: 14px;
+  color: rgba(107, 114, 128, 0.9);
+}
+
+.signup a {
+  color: #818cf8;
+  text-decoration: none;
+}
+
+.signup a:hover {
+  text-decoration: underline;
+}
+
+
+@media (min-width: 768px) {
+  .login-image {
+    display: block;
+  }
+
+  .login-form {
+    width: 384px;
+  }
+}
+
+.showStep1{
+    display:flex; justify-content:center; align-items:center; width:100%; height:100vh;
+}
+
+
+.otp-section {
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+
+.otp-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+.otp-header {
+  text-align: center;
+}
+
+.icon-wrapper {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.08), transparent);
+}
+
+.icon-inner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e7eb;
+}
+
+.otp-header h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.otp-header p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+
+.divider {
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.divider.small {
+  margin: 16px 0 8px;
+}
+
+
+.otp-wrapper {
+  position: relative;
+}
+
+#otpInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  caret-color: transparent;
+}
+
+.otp-boxes {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.otp-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.otp-box.active {
+  border-color: #4f46e5;
+}
+
+
+.btn-primary {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #4338ca;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #4f46e5;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+
+.resend {
+  display: flex;
+  gap: 6px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+
+.error-text {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.hg-contact-section {
+  padding: 8rem 1rem;
+  background: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.hg-contact-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hg-contact-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.hg-contact-subtitle {
+  margin-top: 1rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+.hg-contact-card {
+  margin-top: 3rem;
+  padding: 2.5rem;
+  border-radius: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+}
+
+.hg-contact-card-header {
+  margin-bottom: 2rem;
+}
+
+.hg-contact-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.hg-contact-card-desc {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.hg-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hg-contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hg-contact-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.hg-contact-input,
+.hg-contact-select,
+.hg-contact-textarea {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 0.875rem;
+  outline: none;
+  background: #fff;
+}
+
+.hg-contact-input:focus,
+.hg-contact-select:focus,
+.hg-contact-textarea:focus {
+  border-color: #4f46e5;
+}
+
+.hg-contact-hint {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.hg-contact-button {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: none;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.hg-contact-button:hover {
+  background: #4338ca;
+}
+
+    </style>
+</head>
+
+<body>
+
+
+
+    
+    <div id="step1" >
+           <section class="login-section">
+  <div class="login-wrapper">
+
+    
+    <div class="login-image">
+      <img
+        src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/login/leftSideImage.png"
+        alt="{% trans 'leftSideImage' %}"
+      />
+    </div>
+
+    
+    <div class="login-form-wrapper">
+      <form class="login-form">
+        <h2>{% trans "Create Account" %}</h2>
+        <p class="subtitle">{% trans "Start your journey of automation!" %}</p>
+
+        
+        <button type="button" class="google-btn">
+          <img
+            src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/login/googleLogo.svg"
+            alt="{% trans 'googleLogo' %}"
+          />
+        </button>
+
+        
+        <div class="divider">
+          <span></span>
+          <p>{% trans "or sign up with email" %}</p>
+          <span></span>
+        </div>
+
+        {% csrf_token %}
+        <input type="hidden" id="csrfToken" value="{{ csrf_token }}">
+        
+        <div class="input-group">
+          <svg width="16" height="11" viewBox="0 0 16 11">
+            <path d="M0 .55.571 0H15.43l.57.55v9.9l-.571.55H.57L0 10.45zm1.143 1.138V9.9h13.714V1.69l-6.503 4.8h-.697zM13.749 1.1H2.25L8 5.356z"
+              fill="#6B7280"/>
+          </svg>
+          <input type="email" placeholder="{% trans 'Email id' %}" required  id="signupEmail"/>
+        </div>
+
+   
+        
+        <div class="options">
+          <a href="#">{% trans "By creating an account, you agree to our Terms of Service and Privacy Policy" %}</a>
+        </div>
+
+        
+        <button class="login-btn" onclick="sendOTP()" id="btnContinue">{% trans "Send OTP" %}</button>
+
+        <p class="signup">
+          {% trans "Have an account?" %}
+          <a href="{% url 'login_with_password' %}">{% trans "Sign in" %}</a>
+        </p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+        
+    </div>
+
+    
+    <div id="step2" class="hidden">
+
+<section class="otp-section">
+  <div class="otp-card">
+
+    
+    <div class="otp-header">
+      <div class="icon-wrapper">
+        <div class="icon-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+            <path fill="currentColor"
+              d="M13 19c0-3.31 2.69-6 6-6c1.1 0 2.12.3 3 .81V6a2 2 0 0 0-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h9.09c-.05-.33-.09-.66-.09-1M4 8V6l8 5l8-5v2l-8 5zm13.75 14.16l-2.75-3L16.16 18l1.59 1.59L21.34 16l1.16 1.41z"/>
+          </svg>
+        </div>
+      </div>
+
+      <h3>{% trans "Enter your one-time password" %}</h3>
+      <p>{% trans "We've sent a code to your email. Please enter it below." %}</p>
+    </div>
+
+    <div class="divider"></div>
+
+    
+   
+      <div class="otp-wrapper">
+        <input
+          id="otpInput"
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          autocomplete="one-time-code"
+        />
+
+        <div class="otp-boxes">
+          <div class="otp-box"></div>
+          <div class="otp-box"></div>
+          <div class="otp-box"></div>
+          <div class="otp-box"></div>
+          <div class="otp-box"></div>
+          <div class="otp-box"></div>
+        </div>
+      </div>
+
+      <p class="error-text" id="otpError"></p>
+
+      <button type="button" class="btn-primary" onclick="verifyOTP()" id="btnVerify">{% trans "Continue" %}</button>
+
+      <div class="divider small"></div>
+
+      <div class="resend">
+        <span>{% trans "Experiencing issues receiving the code?" %}</span>
+        <button type="button" class="btn-link" id="resendBtn">
+          {% trans "Resend Code" %}
+        </button>
+      </div>
+
+
+  </div>
+</section>
+        
+    </div>
+
+    
+    <div id="step3" class="hidden">
+        <section class="hg-contact-section">
+  <div class="hg-contact-container">
+
+    <div class="hg-contact-card">
+
+      <div class="hg-contact-card-header">
+        <h2 class="hg-contact-card-title">
+          {% trans "Complete your profile" %}
+        </h2>
+        <p class="hg-contact-card-desc">
+          {% trans "You're almost there! Please provide a few more details to set up your account." %}
+        </p>
+      </div>
+
+      <form id="hgContactForm" class="hg-contact-form">
+
+        <div class="hg-contact-field">
+          <label class="hg-contact-label" for="hgName">{% trans "Full name" %}</label>
+          <input class="hg-contact-input" type="text" id="firstName" required />
+        </div>
+
+        <div class="hg-contact-field">
+          <label class="hg-contact-label" for="hgEmail">{% trans "Company Name" %}</label>
+          <input class="hg-contact-input" type="text" id="lastName" required />
+        </div>
+
+        <div class="hg-contact-field">
+          <label class="hg-contact-label" for="hgCountry">{% trans "Country / Region" %}</label>
+          <select class="hg-contact-select" id="hgCountry" required>
+            <option value="">{% trans "Select Country / Region" %}</option>
+            <option value="in">{% trans "India" %}</option>
+            <option value="dxb">{% trans "Dubai" %}</option>
+          </select>
+        </div>
+
+        <div class="hg-contact-field">
+          <label class="hg-contact-label" for="hgWebsite">{% trans "Create a Password" %}</label>
+          <input
+            class="hg-contact-input"
+            type="text"
+            id="passwordd"
+            placeholder="{% trans 'password' %}"
+          />
+          <span class="hg-contact-hint">{% trans "This password will be used to log in to your account." %}</span>
+        </div>
+
+        <div class="hg-contact-field">
+          <label class="hg-contact-label" for="hgUsage">{% trans "Why are you using it?" %}</label>
+          <select class="hg-contact-select" id="whyUsing" required>
+            <option value="">{% trans "Select an option" %}</option>
+            <option>{% trans "Business automation" %}</option>
+            <option>{% trans "Customer support" %}</option>
+            <option>{% trans "Internal tools" %}</option>
+            <option>{% trans "AI experimentation" %}</option>
+            <option>{% trans "Other" %}</option>
+          </select>
+        </div>
+
+
+        <button type="button" class="hg-contact-button" id="btnCreate" onclick="createAccount()">
+          {% trans "SignUp" %}
+        </button>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+        
+    </div>
+
+</div>
+
+<script>
+
+let email = "";
+
+function getCSRF() {
+    return document.getElementById("csrfToken").value;
+}
+
+function setLoading(btn, state) {
+    btn.disabled = state;
+    if (state) {
+        btn.innerHTML = `<i class="fa-solid fa-spinner loading"></i>`;
+    }
+}
+
+function transition(from, to) {
+    document.getElementById(from).classList.add("hidden");
+    document.getElementById(to).classList.remove("hidden");
+}
+
+function sendOTP() {
+    email = document.getElementById("signupEmail").value;
+    let btn = document.getElementById("btnContinue");
+
+    setLoading(btn, true);
+
+    fetch("{{ country_prefix }}/signup/send-otp/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": getCSRF()
+        },
+        body: "email=" + encodeURIComponent(email)
+    })
+    .then(r => r.json())
+    .then(data => {
+        setLoading(btn, false);
+        if (data.success) {
+
+            transition("step1", "step2");
+        } else {
+            alert(data.message || "{% trans 'Something went wrong' as m %}{{ m|escapejs }}");
+        }
+    });
+}
+
+function verifyOTP() {
+    let otp = document.getElementById("otpInput").value;
+    let btn = document.getElementById("btnVerify");
+
+    setLoading(btn, true);
+
+    fetch("{{ country_prefix }}/signup/verify-otp/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": getCSRF()
+        },
+        body: "email=" + encodeURIComponent(email) + "&otp=" + encodeURIComponent(otp)
+    })
+    .then(r => r.json())
+    .then(data => {
+        setLoading(btn, false);
+        if (data.success) transition("step2", "step3");
+        else alert(data.message || "{% trans 'Invalid OTP' as m %}{{ m|escapejs }}");
+    });
+}
+
+function createAccount() {
+    let btn = document.getElementById("btnCreate");
+    setLoading(btn, true);
+
+    fetch("{{ country_prefix }}/signup/complete/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": getCSRF()
+        },
+        body: new URLSearchParams({
+            email: email,
+            first_name: document.getElementById("firstName").value,
+            why_using: document.getElementById("whyUsing").value,
+            company: document.getElementById("lastName").value,
+            password: document.getElementById("passwordd").value,
+            country: document.getElementById("hgCountry").value,
+        })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) window.location.href = data.redirect || "{{ country_prefix }}/dashboard/";
+        else { setLoading(btn, false); btn.textContent = "{% trans 'SignUp' %}"; alert(data.message || "{% trans 'Error creating account' as m %}{{ m|escapejs }}"); }
+    });
+}
+
+</script>
+
+
+
+<script>
+const otpInput = document.getElementById("otpInput");
+const boxes = document.querySelectorAll(".otp-box");
+const form = document.getElementById("otpForm");
+const error = document.getElementById("otpError");
+
+document.querySelector(".otp-boxes").addEventListener("click", () => {
+  otpInput.focus();
+});
+
+otpInput.addEventListener("input", () => {
+  let value = otpInput.value.replace(/\D/g, "").slice(0, 6);
+  otpInput.value = value;
+
+  boxes.forEach((box, i) => {
+    box.textContent = value[i] || "";
+    box.classList.toggle("active", i === value.length);
+  });
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  error.textContent = "";
+
+  if (otpInput.value.length !== 6) {
+    error.textContent = "Your one-time password must be 6 characters.";
+    return;
+  }
+
+  console.log("OTP Submitted:", otpInput.value);
+});
+
+document.getElementById("resendBtn").addEventListener("click", () => {
+  console.log("Resend OTP clicked");
+});
+</script>
+{% include "partials/locale_widgets.html" %}
+</body>
+</html>

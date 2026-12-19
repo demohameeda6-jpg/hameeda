@@ -1,0 +1,16 @@
+.env
+client_secret.json
+*.sqlite3
+filebrowser.db
+celerybeat-schedule*
+var/
+logs/
+__pycache__/
+*.pyc
+.DS_Store
+staticfiles/
+media/
+*.joblib
+.venv/
+deploy/nginx/certs/
+.pytest_cache/
